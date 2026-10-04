@@ -7,9 +7,9 @@ title: SP-02-Database
 Determine whether the Qatu Marketplace backend should use PostgreSQL, MongoDB, or another database, based on the project requirements, team skills, and long-term maintainability.
 
 ## Timebox
-Start: TBD
-End: TBD
-Duration: TBD
+Start: 22:50  
+End: 22:55  
+Duration: 5 Minutes  
 
 ## Participants
 - Agustin Mounier (@agusmounier)
@@ -68,7 +68,7 @@ This recommendation is preliminary and must be confirmed by the team during the 
 TBD
 
 ## Date
-TBD
+October 3, 2026
 
 ## References
 - ADR-002: Database
