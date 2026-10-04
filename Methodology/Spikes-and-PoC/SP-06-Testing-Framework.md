@@ -7,9 +7,9 @@ title: SP-06-Testing-Framework
 Determine the testing frameworks and tools for the Qatu Marketplace project across backend, frontend, integration, and performance testing, based on the confirmed technology stack (JavaScript, Node.js, Express.js, PostgreSQL, Sequelize, Supabase Auth, RabbitMQ) and the team's experience level.
 
 ## Timebox
-Start: 2026-10-03 23:45
-End: 2026-10-04 00:10
-Duration: 25 minutes
+Start: 2026-10-03 23:45  
+End: 2026-10-04 00:10  
+Duration: 25 minutes  
 
 ## Participants
 - Agustin Mounier (@agusmounier)
