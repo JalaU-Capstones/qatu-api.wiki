@@ -2,24 +2,26 @@
 title: Definition-of-Ready
 ---
 # Definition of Ready (DoR)
+**Status: Approved**  
+**Date: 2026-10-04**  
+**Team: Grupo 2 — Qatu Marketplace**  
 
-The Definition of Ready is a shared understanding among the team of the conditions that must be met before a user story can be accepted into a sprint.
+## Purpose
+The Definition of Ready establishes a shared understanding of the conditions that must be satisfied before a user story may be accepted into a sprint. These criteria ensure clarity, estimability, and alignment across the team.
 
-The team has not yet formally defined the DoR. The following is a proposed starting point based on common agile practices. It will be reviewed, adapted, and approved by the team during Sprint 1 planning.
-
-## Proposed Checklist
-
+## Ready Checklist
 A user story is considered Ready when:
+- The story follows the standard format: "As a [role], I want [feature], so that [benefit]."
+- Acceptance criteria are clearly defined, testable, and understood by all team members.
+- The story is sized to be completable within a single 1-week sprint.
+- Dependencies on other stories, components, or external systems are identified and documented.
+- The story has been estimated by the team using story points or ideal days.
+- The story is prioritized in the Product Backlog.
+- The technical approach is understood, or a supporting spike has been completed.
+- Relevant non-functional requirements — performance, security, usability, accessibility — are identified and recorded.
+- No ambiguities remain; the team reaches consensus that the story is ready to start.
 
-- The story is written in the standard format: "As a [role], I want [feature], so that [benefit]."
-- Acceptance criteria are defined and understood by the team.
-- The story is small enough to be completed within one sprint.
-- Dependencies on other stories or external systems are identified.
-- The story is estimated by the team (e.g., story points or ideal days).
-- The story is prioritized in the product backlog.
-- The necessary design or technical approach is understood, or a spike has been completed.
-- Non-functional requirements (performance, security, usability) are considered if relevant.
-- The story is free of ambiguities and the team agrees it is ready to be worked on.
-
-## Status
-Not yet approved. To be defined in Sprint 1 planning.
+## Notes
+- This definition applies to all user stories entering the sprint backlog starting with Sprint 1.
+- Items not meeting these criteria will remain in the product backlog until prepared in refinement sessions.
+- This definition may be reviewed and adjusted during sprint retrospectives as the team evolves.
