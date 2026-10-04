@@ -4,3 +4,4 @@ Architecture/ADR-001-Backend-Language: Architecture/ADR/ADR-001-Backend-Language
 Architecture/ADR-002-Database: Architecture/ADR/ADR-002-Database
 Architecture/ADR-003-Authentication-Provider: Architecture/ADR/ADR-003-Authentication-Provider
 Architecture/ADR-004-Messaging-System: Architecture/ADR/ADR-004-Messaging-System
+Architecture/ADR-005-Backend-Architecture: Architecture/ADR/ADR-005-Backend-Architecture
