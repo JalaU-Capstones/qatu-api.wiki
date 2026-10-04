@@ -7,9 +7,9 @@ title: SP-07-Frontend-Build-Tool
 Determine which build tool the Qatu Marketplace frontend should use for bundling, minification, development server, and hot module replacement, based on the confirmed frontend stack (HTML, CSS, Vanilla JavaScript) and the team's experience level.
 
 ## Timebox
-Start: 2026-10-03 23:50
-End: 2026-10-04 00:15
-Duration: 25 minutes
+Start: 2026-10-03 23:50  
+End: 2026-10-04 00:15  
+Duration: 25 minutes  
 
 ## Participants
 - Agustin Mounier (@agusmounier)
