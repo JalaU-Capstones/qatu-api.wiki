@@ -7,9 +7,9 @@ title: SP-04-Messaging-System
 Determine which messaging system the Qatu Marketplace backend should use for asynchronous communication, notifications, and event-driven integration, based on the project requirements, team skills, and operational constraints.
 
 ## Timebox
-Start: 23:20  
+Start: 23:15  
 End: 23:22  
-Duration: 2 Minutes
+Duration: 7 Minutes
 
 ## Participants
 - Agustin Mounier (@agusmounier)
