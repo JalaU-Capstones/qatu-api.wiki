@@ -1,14 +1,14 @@
 ---
 title: SP-01-Backend-Language
 ---
-# Spike SP-01: Backend Language
+# Spike SP-01 — Backend Language
 
 ## Objective
-Determine whether the Qatu Marketplace backend should be developed in C# or JavaScript/TypeScript, based on team skills, project constraints, and long-term maintainability.
+Determine whether the Qatu Marketplace backend should be developed in **C# (.NET / ASP.NET Core)** or **JavaScript / TypeScript (Node.js + Express.js)**, based on team skills, project constraints, timeline, and long-term maintainability.
 
 ## Timebox
-- Start: 22:40
-- End: 22:45
+- Start: 2026-10-03 22:40
+- End: 2026-10-03 22:45
 - Duration: 5 minutes
 
 ## Participants
@@ -18,40 +18,54 @@ Determine whether the Qatu Marketplace backend should be developed in C# or Java
 - Alejandro Botina (@CodeWithBotinaOficial)
 
 ## Options Considered
-1. C# (.NET / ASP.NET Core)
-2. JavaScript / TypeScript (Node.js with Express.js or equivalent)
+1. **C#** — .NET 8+ / ASP.NET Core
+2. **JavaScript** — Node.js + Express.js (plain JavaScript, no TypeScript initially)
+3. **TypeScript** — Node.js + Express.js with type safety (evaluated as a recommended enhancement)
 
-## Investigation
-The team has basic working knowledge of both JavaScript and C#. Confirmed proficiency in TypeScript has not yet been established. The following criteria guided the comparison:
+## Context & Constraints
+- Team: 4 members, 1-week sprints (Oct 6 – Nov 24, 2026), Scrumban methodology
+- Frontend: Vanilla JavaScript (no frameworks) → unified language potential
+- Timeline: ~7 sprints total; short cycles emphasize rapid iteration
+- Tooling: ESLint, Prettier, pre-commit hooks; GitLab CI/CD; Jest or equivalent for testing
+- Backend repo: `api` — https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api
 
-- Team familiarity and learning curve
-- Static typing and compile-time error detection
-- Performance profile for the expected workload
-- Ecosystem and library support for required features
-- Integration with the selected database and authentication system
-- Long-term maintainability for a production-grade marketplace
+## Comparison Criteria & Findings
 
-## Findings
-
-| Criterion | C# (.NET) | JavaScript / TypeScript (Node.js) |
+| Criterion | C# (.NET) | JavaScript (Node.js + Express) |
 |---|---|---|
-| Team Familiarity | Basic working knowledge confirmed | Basic knowledge confirmed; TypeScript proficiency unconfirmed |
-| Type Safety | Native compile-time static typing — entire classes of errors caught before deployment | TypeScript adds static typing, but types are erased at runtime; requires strict discipline |
-| Performance | Strong for CPU-bound and sustained workloads; predictable performance under heavy business logic | Excellent for I/O-bound operations, concurrent requests, and real-time traffic |
-| Ecosystem | Mature, opinionated framework (ASP.NET Core); robust ORM (Entity Framework); unified tooling | Broad, flexible ecosystem; Express.js/NestJS; multiple ORM options; faster iteration velocity |
-| Learning Curve | Moderate — concepts like async/await are familiar, but framework patterns differ | Lower — builds on existing JavaScript knowledge; TypeScript adds incremental learning |
-| Maintainability | Excellent for long-lived systems; compiler enforces consistency | Very good with TypeScript; lightweight and familiar frontend/backend patterns |
-
-> **Performance Note:** Benchmarks show both platforms easily support marketplace-scale traffic. C# typically leads in raw throughput for CPU-intensive tasks; Node.js excels at handling many concurrent connections and I/O-bound work — the dominant pattern in marketplaces (APIs, listings, user interactions).
+| Team familiarity | Basic knowledge across the team | Basic knowledge across the team; frontend uses Vanilla JS → shared language |
+| Type safety | Static at compile time; errors caught early; robust enforcement | Dynamic typing; runtime-only checks → higher risk of subtle type bugs; mitigated by strict linting & discipline |
+| Performance | Excellent for CPU-bound logic; strong throughput; consistent for long-lived systems | Excellent for I/O-bound workloads (API, DB, auth); matches Qatu’s profile well; event-driven model fits marketplace traffic patterns |
+| Ecosystem & tooling | Mature, cohesive stack: EF Core, built-in DI, auth, validation | Massive npm ecosystem; Express is minimal, widely documented; aligns with frontend tooling |
+| Learning curve | Moderate–steep: new language + ecosystem + different paradigms | Lower: team already writes JavaScript for frontend; shared concepts reduce context switching |
+| Maintainability | Excellent: compiler enforces contracts; refactors are safer | Good with strict discipline: ESLint, consistent conventions, code reviews; no compile-time type guard |
+| Frontend–backend alignment | Separate languages; higher cognitive load; duplicated tooling setup | Single language across stack; shared linting, patterns, and knowledge; faster onboarding |
+| Rapid iteration fit | More ceremony per change; slower prototyping | Minimal boilerplate; quick endpoint setup; aligns with 1-week sprint delivery pace |
 
 ## Recommendation
-**Select JavaScript/TypeScript with Node.js**, under the condition that the team adopts TypeScript as the standard from day one. This choice minimizes the learning curve, unifies the tech stack with the frontend (Vue.js), and supports rapid delivery — critical for a capstone with a fixed timeline. C# remains a valid alternative if the team prefers stronger compile-time guarantees and is willing to invest additional time in upskilling.
+**Choose JavaScript with Node.js + Express.js as the primary backend language.**
+
+### Rationale
+- **Frontend alignment**: Your frontend is Vanilla JavaScript — using the same language removes a major context-switch penalty and enables shared knowledge across the full stack.
+- **Timeline fit**: 1-week sprints demand fast delivery cycles. JavaScript + Express requires less boilerplate and lets you ship working endpoints faster.
+- **Team preference**: The team already prefers JavaScript; starting with consensus improves morale and collaboration.
+- **Risk mitigation**: TypeScript is valuable but not mandatory to start. You can adopt it incrementally once the core API is stable and the team is comfortable — the architecture should support gradual migration.
+- **Compensating for lack of TypeScript**: Enforce strict linting (`eslint:recommended` + `prettier` + pre-commit hooks), comprehensive unit/integration tests, and clear data validation on all inputs to catch errors early.
 
 ## Decision
-**JavaScript / TypeScript with Node.js** 
+**DECIDED: JavaScript with Node.js + Express.js**
 
-## Date
-October 3, 2026
+- Adopted: 2026-10-03
+- Team consensus: All members agree
+- Migration path: Evaluate TypeScript adoption after Sprint 3 or 4 as a quality improvement
+
+## Consequences
+- Unified language stack
+- Faster iteration & lower learning curve
+- Discipline required: linting, validation, tests compensate for lack of compile-time types
+- Plan for possible TypeScript adoption later as a separate improvement
+- Frontend patterns and tooling standards apply to backend too
 
 ## References
 - ADR-001: Backend Language
+- SD4 Course Materials — Qatu Marketplace Definition
