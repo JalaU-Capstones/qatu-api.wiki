@@ -7,7 +7,7 @@ title: ADR-001-Backend-Language
 Proposed
 
 ## Date
-TBD
+October 3, 2026
 
 ## Context
 The Qatu Marketplace project requires a backend language. The project constraints allow C# or JavaScript/TypeScript. The team has basic knowledge of both JavaScript and C#, but TypeScript experience is not confirmed. A spike (SP-01) was conducted to evaluate both options against criteria including team familiarity, type safety, performance, ecosystem, and maintainability.
