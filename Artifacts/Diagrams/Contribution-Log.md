@@ -20,7 +20,7 @@ This document records the individual contributions of each team member to the We
 ### Alejandro Botina (@CodeWithBotinaOficial)
 
 - **Assigned Diagram:** Level 1 - Context Diagram
-- **Contribution:** Authored the Context Diagram in Mermaid C4 syntax. Identified the four human actors (Buyer, Seller, Administrator, Practitioner) and the five external systems (Supabase Auth, RabbitMQ, Payment Gateway, Email Service, Render). Documented the design decisions behind treating Supabase Auth and RabbitMQ as external systems. Reviewed Agustin's Container Diagram for consistency with the Context Diagram.
+- **Contribution:** Authored the Context Diagram in Plantuml C4 syntax. Identified the four human actors (Buyer, Seller, Administrator, Practitioner) and the five external systems (Supabase Auth, RabbitMQ, Payment Gateway, Email Service, Render). Documented the design decisions behind treating Supabase Auth and RabbitMQ as external systems. Reviewed Agustin's Container Diagram for consistency with the Context Diagram.
 - **Evidence:** Diagram and design decisions in this Wiki page. Meeting recording link: TBD.
 - **Time Spent:** 2 hours.
 
