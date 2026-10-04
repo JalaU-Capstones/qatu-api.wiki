@@ -1,3 +1,3 @@
 ---
-title: Artifacts/Product-Backlog
+title: Product-Backlog
 ---
