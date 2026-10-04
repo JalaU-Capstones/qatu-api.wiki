@@ -7,9 +7,9 @@ title: SP-01-Backend-Language
 Determine whether the Qatu Marketplace backend should be developed in C# or JavaScript/TypeScript, based on the team's skills, project constraints, and long-term maintainability.
 
 ## Timebox
-Start: TBD
-End: TBD
-Duration: TBD
+Start: 22:40  
+End: 22:45  
+Duration: 5 Minutes
 
 ## Participants
 - Agustin Mounier (@agusmounier)
@@ -53,7 +53,7 @@ This recommendation is preliminary and must be confirmed by the team during the 
 TBD
 
 ## Date
-TBD
+October 3, 2026  
 
 ## References
 - ADR-001: Backend Language
