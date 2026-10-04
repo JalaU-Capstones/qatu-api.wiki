@@ -4,56 +4,54 @@ title: SP-01-Backend-Language
 # Spike SP-01: Backend Language
 
 ## Objective
-Determine whether the Qatu Marketplace backend should be developed in C# or JavaScript/TypeScript, based on the team's skills, project constraints, and long-term maintainability.
+Determine whether the Qatu Marketplace backend should be developed in C# or JavaScript/TypeScript, based on team skills, project constraints, and long-term maintainability.
 
 ## Timebox
-Start: 22:40  
-End: 22:45  
-Duration: 5 Minutes
+- Start: 22:40
+- End: 22:45
+- Duration: 5 minutes
 
 ## Participants
-- Agustin Mounier (@agusmounier)
+- Agustín Mounier (@agusmounier)
 - Gabriel Mamani (@Gadrilee)
 - Leonardo Pitre (@Leotopo)
 - Alejandro Botina (@CodeWithBotinaOficial)
 
 ## Options Considered
 1. C# (.NET / ASP.NET Core)
-2. JavaScript / TypeScript (Node.js with Express.js or similar)
+2. JavaScript / TypeScript (Node.js with Express.js or equivalent)
 
 ## Investigation
-The team has basic knowledge of both JavaScript and C#. TypeScript knowledge is not confirmed. The following criteria were used for comparison:
+The team has basic working knowledge of both JavaScript and C#. Confirmed proficiency in TypeScript has not yet been established. The following criteria guided the comparison:
 
 - Team familiarity and learning curve
 - Static typing and compile-time error detection
-- Performance characteristics for the expected workload
-- Ecosystem and library availability for the required features
-- Integration with the chosen database and authentication provider
-- Long-term maintainability for a project of this scope
+- Performance profile for the expected workload
+- Ecosystem and library support for required features
+- Integration with the selected database and authentication system
+- Long-term maintainability for a production-grade marketplace
 
 ## Findings
 
-| Criterion | C# | JavaScript / TypeScript |
-|-----------|----|-------------------------|
-| Team familiarity | Basic knowledge | Basic knowledge; TypeScript not confirmed |
-| Type safety | Statically typed at compiler level; catches whole classes of errors at compile time | TypeScript adds static typing but erases types at runtime |
-| Performance | High throughput for CPU-bound and I/O-bound workloads; strong for long-lived backend systems with complex business logic | Excellent for I/O-bound operations and concurrent network requests |
-| Ecosystem | Mature ecosystem with ASP.NET Core, Entity Framework, and strong tooling | Large ecosystem with Express.js, many ORMs, and rapid iteration |
-| Learning curve | Moderate; C# and TypeScript share syntax features like async/await | Lower if team already knows JavaScript |
-| Maintainability | Strong for long-lived systems; compiler catches regressions | Good with TypeScript; requires discipline in JavaScript |
+| Criterion | C# (.NET) | JavaScript / TypeScript (Node.js) |
+|---|---|---|
+| Team Familiarity | Basic working knowledge confirmed | Basic knowledge confirmed; TypeScript proficiency unconfirmed |
+| Type Safety | Native compile-time static typing — entire classes of errors caught before deployment | TypeScript adds static typing, but types are erased at runtime; requires strict discipline |
+| Performance | Strong for CPU-bound and sustained workloads; predictable performance under heavy business logic | Excellent for I/O-bound operations, concurrent requests, and real-time traffic |
+| Ecosystem | Mature, opinionated framework (ASP.NET Core); robust ORM (Entity Framework); unified tooling | Broad, flexible ecosystem; Express.js/NestJS; multiple ORM options; faster iteration velocity |
+| Learning Curve | Moderate — concepts like async/await are familiar, but framework patterns differ | Lower — builds on existing JavaScript knowledge; TypeScript adds incremental learning |
+| Maintainability | Excellent for long-lived systems; compiler enforces consistency | Very good with TypeScript; lightweight and familiar frontend/backend patterns |
 
-Performance benchmarks show that .NET (C#) and Node.js (JavaScript) are both capable of handling high-throughput APIs. C# often leads in raw throughput for CPU-bound workloads, while Node.js excels in I/O-bound scenarios. The practical difference depends on the workload profile of Qatu.
+> **Performance Note:** Benchmarks show both platforms easily support marketplace-scale traffic. C# typically leads in raw throughput for CPU-intensive tasks; Node.js excels at handling many concurrent connections and I/O-bound work — the dominant pattern in marketplaces (APIs, listings, user interactions).
 
 ## Recommendation
-Based on the team's current skills and the project's emphasis on rapid iteration within a short timeline, JavaScript/TypeScript with Node.js is recommended as the primary option, provided the team commits to using TypeScript for static typing. If the team prefers stronger compile-time guarantees and has the time to reinforce C# knowledge, C# with ASP.NET Core is a viable alternative.
-
-This recommendation is preliminary and must be confirmed by the team during the spike session.
+**Select JavaScript/TypeScript with Node.js**, under the condition that the team adopts TypeScript as the standard from day one. This choice minimizes the learning curve, unifies the tech stack with the frontend (Vue.js), and supports rapid delivery — critical for a capstone with a fixed timeline. C# remains a valid alternative if the team prefers stronger compile-time guarantees and is willing to invest additional time in upskilling.
 
 ## Decision
-TBD
+**JavaScript / TypeScript with Node.js** 
 
 ## Date
-October 3, 2026  
+October 3, 2026
 
 ## References
 - ADR-001: Backend Language
