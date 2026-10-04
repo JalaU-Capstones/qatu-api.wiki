@@ -2,8 +2,8 @@
 title: Definition-of-Done
 ---
 # Definition of Done (DoD)
-**Status: Approved**
-**Date: 2026-10-04**
+**Status: Approved**  
+**Date: 2026-10-04**  
 **Team: Grupo 2 — Qatu Marketplace**
 
 ## Purpose
