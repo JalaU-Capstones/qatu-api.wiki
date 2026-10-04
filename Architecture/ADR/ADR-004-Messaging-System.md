@@ -4,59 +4,76 @@ title: ADR-004-Messaging-System
 # ADR-004: Messaging System
 
 ## Status
-Proposed
+**Accepted**
 
 ## Date
 2026-10-03
 
 ## Context
-The Qatu Marketplace project requires a messaging system for asynchronous communication, notifications, and potentially event-driven integration between components. The project constraints allow a free choice of messaging system. The team considered RabbitMQ, Apache Kafka, and Redis Pub/Sub/Streams. No team member has prior production experience with these systems, except one member who has worked with Redis Pub/Sub and RabbitMQ. A spike (SP-04) was conducted to evaluate the options against criteria including use case fit, throughput, latency, durability, routing flexibility, operational complexity, and ecosystem maturity.
+The Qatu Marketplace requires an asynchronous messaging layer to decouple components, process orders in the background, distribute notifications, and enable future event-driven features. The team evaluated RabbitMQ, Apache Kafka, and Redis-based messaging. No member has deep production experience in these systems beyond one team member having used RabbitMQ and Redis Pub/Sub. The project has a short timeline and limited operational capacity.
 
 ## Decision
-TBD. Based on the spike findings, RabbitMQ is the preliminary recommendation, pending team confirmation.
+**Use RabbitMQ as the primary messaging and event bus.**
+
+### Rationale
+| Factor | Justification |
+|---|---|
+| Core fit | RabbitMQ is designed for work queues, task distribution, and service-to-service communication — exactly the marketplace's needs. |
+| Durability | Messages are persisted to disk by default when marked persistent; critical order events and notifications are not lost on restart. |
+| Routing flexibility | Topic, fanout, and header exchanges allow logical separation: order events, seller alerts, system notifications can follow different routes without coupling publishers and subscribers. |
+| Priority support | RabbitMQ alone offers native message priority, ensuring high-priority events (payment confirmations, fraud alerts) are processed before marketing or maintenance messages. |
+| Complexity balance | More capable than Redis for durability; far simpler to operate than Kafka. Built-in management UI provides visibility immediately. |
+| Ecosystem | amqplib is the standard Node.js client, widely documented and used. Learning resources are abundant. |
+| Team enablement | One member has working RabbitMQ experience and can guide implementation. |
+| Scope appropriateness | Kafka's extreme throughput and replay capability are unnecessary for this project's scale and introduce operational risk. Redis lacks the persistence guarantees required for order processing. |
 
 ## Consequences
 
-### If RabbitMQ is chosen:
-- Rich routing capabilities (topic, fanout, header exchanges) support flexible notification and event handling patterns.
-- Native priority queues allow critical messages to be processed before lower-priority ones.
-- Per-message persistence ensures messages are not lost on broker restart.
-- Moderate throughput (~50,000 msg/s) is more than sufficient for the project's expected message volume.
-- Moderate learning curve; the team must learn AMQP concepts (exchanges, queues, bindings) and the amqplib client library.
-- Requires running a RabbitMQ broker instance, which adds operational overhead compared to Redis (if already using Redis).
-- The team member with RabbitMQ experience can mentor others.
-- The system is not designed for extreme-scale event streaming or replay, but this is not a project requirement.
+### Positive
+- Reliable delivery ensures notifications and tasks are not lost
+- Rich routing model supports clean architecture evolution
+- Priority and delayed message plugins enable user experience improvements
+- Management UI simplifies debugging and monitoring
+- Standard AMQP protocol means future migration or integration is straightforward
+- Open source, self-hostable, no vendor lock-in
 
-### If Kafka is chosen:
-- Extremely high throughput (1M+ msg/s) and strong durability with configurable retention.
-- Strong per-partition ordering and replay capabilities.
-- Multiple independent consumer groups can read the same event stream.
-- Steep learning curve with complex cluster setup, ZooKeeper dependency, and partition management.
-- Overkill for the project's expected message volume and use cases.
-- Higher operational complexity than RabbitMQ for a small team.
-- Better suited for large-scale event streaming and analytics pipelines, which are not current project requirements.
+### Tradeoffs and Mitigations
+| Challenge | Mitigation |
+|---|---|
+| New concepts (exchanges, bindings, acknowledgments) to learn | Start with direct and topic exchanges; add patterns incrementally; follow official Node.js tutorials |
+| Additional service to run | Containerize RabbitMQ with Docker Compose for development; use managed service (CloudAMQP, Render) in production |
+| Single-node risk in development | Document cluster setup as a production readiness step; replication is built-in |
+| Message ordering semantics differ from simple queues | Design consumers to be idempotent; include event IDs in payloads |
 
-### If Redis Pub/Sub or Streams is chosen:
-- Sub-millisecond latency and extremely simple setup if Redis is already in use.
-- Very low learning curve with simple commands and rich client libraries.
-- Redis Pub/Sub offers no message persistence; messages are lost if no subscriber is connected.
-- Redis Streams provide configurable durability (AOF/RDB) but weaker than RabbitMQ or Kafka.
-- Not recommended as a durable system of record for critical order processing and notifications.
-- Could be considered for lightweight, ephemeral notifications if the team already operates Redis.
+### Alternatives Rejected
+| Alternative | Reason |
+|---|---|
+| Apache Kafka | Excessive throughput; steep learning curve; complex cluster operations; no priority queues; overkill for current requirements |
+| Redis Pub/Sub | Ephemeral — messages vanish if no subscriber is listening; unacceptable for order processing and notifications |
+| Redis Streams | Improved persistence but weaker guarantees than RabbitMQ; no routing exchanges; limited operational tooling; acceptable only for secondary real-time features |
+| NATS, AWS SQS | Outside project constraints; no team familiarity; no managed deployment path confirmed |
 
-## Alternatives Considered
-- Apache Kafka
-- Redis Pub/Sub
-- Redis Streams
-- NATS (noted but not deeply evaluated)
-- AWS SQS (not applicable due to infrastructure constraints)
+## Implementation Notes
+- Add RabbitMQ service to `docker-compose.yml` with management UI exposed on port 15672
+- Use `amqplib` as the client library
+- Establish standard patterns:
+  - One topic exchange for domain events (`qatu.events`)
+  - Dedicated queues per consumer service
+  - Explicit acknowledgment (`ack()`) on success; negative acknowledgment (`nack()`) with requeue on transient error
+  - Dead-letter queue for permanently failed messages
+- Environment variables: `RABBITMQ_URL`, `RABBITMQ_EXCHANGE`, retry/backoff configuration
+- Include connection error handling and reconnection logic
+- Document exchange and queue naming conventions in the architecture guide
+
+## Team
+- Agustin Mounier (@agusmounier)
+- Gabriel Mamani (@Gadrilee)
+- Leonardo Pitre (@Leotopo)
+- Alejandro Botina (@CodeWithBotinaOficial)
 
 ## References
 - Spike SP-04: Messaging System
-- RabbitMQ official documentation: https://www.rabbitmq.com/docs
-- Apache Kafka documentation: https://kafka.apache.org/documentation/
-- Redis Pub/Sub documentation: https://redis.io/docs/latest/develop/interact/pubsub/
-- Redis Streams documentation: https://redis.io/docs/latest/develop/data-types/streams/
-- Modern Data Tools: Kafka vs RabbitMQ vs Redis (2026)
-- PkgPulse: amqplib vs KafkaJS vs Redis Streams (2026)
-- Distributed System Docs: Broker Comparison
+- RabbitMQ Documentation https://www.rabbitmq.com/docs
+- Apache Kafka Documentation https://kafka.apache.org/documentation/
+- Redis Pub/Sub Documentation https://redis.io/docs/latest/develop/interact/pubsub/
+- Redis Streams Documentation https://redis.io/docs/latest/develop/data-types/streams/
