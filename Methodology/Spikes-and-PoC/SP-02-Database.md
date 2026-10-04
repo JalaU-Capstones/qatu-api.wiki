@@ -1,77 +1,72 @@
 ---
 title: SP-02-Database
 ---
-# Spike SP-02: Database
+# Spike SP-02 — Database
 
 ## Objective
-Determine whether the Qatu Marketplace backend should use PostgreSQL, MongoDB, or another database, based on the project requirements, team skills, and long-term maintainability.
+Determine the optimal database for the Qatu Marketplace backend, evaluating **PostgreSQL**, **MongoDB**, and other viable alternatives against project requirements, team skills, timeline, and long-term maintainability.
 
 ## Timebox
-Start: 22:50  
-End: 22:55  
-Duration: 5 Minutes  
+- Start: 2026-10-03 22:50
+- End: 2026-10-03 22:55
+- Duration: 5 minutes
 
 ## Participants
-- Agustin Mounier (@agusmounier)
+- Agustín Mounier (@agusmounier)
 - Gabriel Mamani (@Gadrilee)
 - Leonardo Pitre (@Leotopo)
 - Alejandro Botina (@CodeWithBotinaOficial)
 
+## Context & Constraints
+- **SQLite is explicitly prohibited** per project rules
+- Backend stack: JavaScript / Node.js + Express.js
+- ORM preference: Sequelize (aligned with course materials and team familiarity)
+- Core domain: marketplace with users, products, sellers, orders, payments, inventory, reviews, messaging — strongly transactional
+- Deployment target: Render or similar platform — PostgreSQL is first-class supported
+- Sprints: 1-week cadence — setup speed and developer experience matter
+
 ## Options Considered
-1. PostgreSQL (relational, with JSONB support for semi-structured data)
-2. MongoDB (document-oriented NoSQL)
-3. Other options (MySQL, MariaDB, Cassandra, Redis) were noted but not deeply evaluated
+1. **PostgreSQL** — Relational RDBMS with JSONB for semi-structured data
+2. **MongoDB** — Document-oriented NoSQL
+3. **Not selected**: MySQL, MariaDB, Cassandra, Redis (evaluated but not prioritized — Redis recommended only for caching, not primary persistence)
 
-## Investigation
-The team has initial preference for PostgreSQL, with MongoDB as a secondary option. SQLite is not allowed by the project constraints.
-
-The following criteria were used for comparison:
-
-- Data model fit for a marketplace (users, products, orders, payments, inventory)
-- ACID transactions and relational integrity
-- Query flexibility and performance for complex operations (joins, aggregations, reporting)
-- Schema evolution and flexibility
-- Scalability and horizontal scaling
-- Team familiarity and ecosystem maturity
-- Integration with the chosen backend language (JavaScript/TypeScript) and ORM/ODM options
-
-## Findings
+## Comparison Findings
 
 | Criterion | PostgreSQL | MongoDB |
-|-----------|------------|---------|
-| Data model | Relational with JSONB for semi-structured data. Natural fit for users, orders, line items, products, inventory. | Document model (BSON). Flexible for catalogs but requires application-level enforcement for relationships. |
-| ACID transactions | Full ACID, multi-table, native. No performance penalty for multi-table operations. | Multi-document transactions since 4.0, but with performance overhead and a 60-second time limit. |
-| Relational integrity | Foreign keys, constraints, cascades enforced at the database level. | Application-level enforcement only. Referential integrity is the developer's responsibility. |
-| Complex queries (joins, reporting, analytics) | Native JOINs, window functions, CTEs. Optimized query planner. | `$lookup` is limited and slow. Aggregation pipeline is powerful but verbose and has a steeper learning curve. |
-| Schema flexibility | JSONB columns provide document flexibility where needed, without sacrificing relational integrity elsewhere. | Native document flexibility. Schema-less by default, with optional validation. |
-| Horizontal scaling | Primarily vertical scaling with read replicas and partitioning. Horizontal scaling requires tools like Citus. | Native sharding with built-in load balancing. Designed for horizontal scaling. |
-| Full-text search | Built-in `tsvector`/`tsquery`. | Atlas Search (requires MongoDB Atlas, paid). |
-| Ecosystem maturity for e-commerce | Battle-tested in e-commerce (Shopify, Stripe). Mature ORM support (Prisma, TypeORM, Sequelize). | Common for catalogs and event logging, rare for transactional e-commerce. Mongoose ODM available. |
-| License | PostgreSQL License (permissive). Hosted on every cloud. | SSPL (restrictive). Hosting options limited outside MongoDB Atlas. |
-
-Performance studies show that for e-commerce workloads with multi-criteria queries and analytical operations involving joins and aggregations, PostgreSQL consistently maintains faster execution times than MongoDB[reference:0]. In one empirical study, PostgreSQL executed complex analytical queries 1.6 to 15.1 times faster than MongoDB, depending on the query type and data volume[reference:1]. While MongoDB can be faster for write-heavy, high-velocity ingestion and offers storage efficiency advantages, these benefits come at the expense of consistency and maintenance overhead for transactional systems[reference:2].
+|---|---|---|
+| **Domain fit** | Excellent — marketplace entities (users → orders → line items → inventory) are inherently relational; foreign keys model naturally | Document model fits catalog well but relationships need manual `$lookup` or embedded duplication |
+| **ACID & Transactions** | Full multi-table ACID native; no time limits; atomic order+payment+inventory updates out of the box | Multi-document transactions available since v4.0 — performance overhead; hard 60-second limit |
+| **Data Integrity** | DB-enforced FKs, constraints, cascades — prevents orphaned orders, mismatched inventory | Application-level enforcement only — developer must write consistency logic; higher bug risk |
+| **Complex Queries & Reporting** | Native JOINs, CTEs, window functions, aggregate functions — fast, readable, standard SQL | `$lookup` is limited/slower; aggregation pipeline is powerful but verbose, proprietary, steeper learning curve |
+| **Schema Flexibility** | Strict schema by default + **JSONB** columns for dynamic data (product specs, attributes, variants) — best of both worlds | Schema-less design — rapid iteration but implicit contracts drift; validation is app responsibility |
+| **Search** | Built-in `tsvector` / full-text indexing — fast product search without extra services | Atlas Search requires paid MongoDB Atlas; self-hosted options are limited |
+| **Scalability** | Vertical + read replicas + partitioning; Citus for distributed scale — more than enough for Qatu scope | Native sharding — designed for massive horizontal scale, overkill for this project |
+| **Stack Integration** | Sequelize, Prisma, TypeORM — all mature; first-class JSONB support; Render deploys in 1 click | Mongoose ODM — popular but schema enforcement is manual; Atlas-only features limit free hosting |
+| **License & Hosting** | PostgreSQL License (permissive) — every cloud, free tier available | SSPL — restrictive; production features locked to Atlas |
+| **Empirical Performance** | Faster for transactional & analytical queries in e-commerce studies — 1.6×–15.1× speedup on complex joins/reporting | Faster for simple document writes/reads — but marketplace workloads are *dominated* by relational operations |
 
 ## Recommendation
-PostgreSQL is recommended as the primary database for Qatu Marketplace, with JSONB columns used for semi-structured data such as product attributes and variant metadata. This recommendation is based on the following:
+**DECISION: PostgreSQL with JSONB columns**
 
-- The core domain (users, orders, line items, products, inventory) is fundamentally relational.
-- Order placement requires atomic multi-table transactions (decrement inventory, create order, process payment). PostgreSQL handles this natively.
-- Reporting and analytics requirements (revenue by category, order history, seller statistics) are handled directly with SQL joins, window functions, and CTEs.
-- JSONB provides document flexibility for product attributes without sacrificing relational integrity.
-- The team has initial preference for PostgreSQL, and the ecosystem maturity aligns with the chosen backend stack.
-
-MongoDB remains a viable alternative if the team prioritizes rapid schema evolution and horizontal scalability above transactional consistency and relational integrity. However, for a marketplace with payments and orders, these priorities are not recommended.
-
-This recommendation is preliminary and must be confirmed by the team during the spike session.
+### Rationale
+- Your core business logic — orders, payments, inventory deduction — **requires atomic multi-step transactions**. PostgreSQL does this natively and reliably.
+- JSONB gives you **document flexibility exactly where you need it** (product attributes, metadata) without sacrificing integrity everywhere else.
+- Reporting & seller analytics are straightforward in standard SQL — no proprietary pipeline syntax to learn.
+- Sequelize is your ORM — excellent PostgreSQL support, widely documented, matches course examples.
+- Render & free-tier hosting options are abundant and permissively licensed.
+- Team already prefers PostgreSQL — consensus accelerates implementation.
+- MongoDB’s strengths (massive horizontal scale, loose schema) are **not requirements** for your project scope; its weaknesses (integrity enforcement, transaction limits, licensing) are meaningful risks.
 
 ## Decision
-TBD
-
-## Date
-October 3, 2026
+**APPROVED: PostgreSQL**
+- Adopted: 2026-10-03
+- ORM: Sequelize
+- Pattern: normalized relational schema; JSONB for dynamic/variable attributes
+- Migration tooling: built into Sequelize
+- Caching layer: Redis may be added later as complementary, not primary
 
 ## References
 - ADR-002: Database
-- Kuszera et al. Comparative Read Performance Analysis of PostgreSQL and MongoDB in E-Commerce (MDPI)
-- OrchestKit ADR: Database Selection for E-Commerce Platform (GitHub)
-- Instaclustr: Postgres vs MongoDB: 10 Key Differences and How to Choose
+- Kuszera et al. — Comparative Read Performance Analysis of PostgreSQL and MongoDB in E-Commerce (MDPI)
+- Instaclustr — PostgreSQL vs MongoDB: 10 Key Differences
+- SD4 Course Materials — Qatu Marketplace Definition
