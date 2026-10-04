@@ -58,37 +58,56 @@ Each member must:
 ### Description
 The Context Diagram shows the Qatu Marketplace system as a single black box and its interactions with human users (Buyer, Seller, Administrator) and external systems (Supabase Auth, RabbitMQ, Payment Gateway, Email Service, Render).
 
-### Diagram (Mermaid)
+### Diagram (Plantuml)
 
-```mermaid
-C4Context
-    title System Context Diagram - Qatu Marketplace
+```plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 
-    Person(buyer, "Buyer", "Registered user who browses products, places orders, rates sellers, and communicates with sellers.")
-    Person(seller, "Seller", "Approved user who publishes products, manages store listings, and processes orders.")
-    Person(admin, "Administrator", "System manager who approves sellers, views reports, and maintains platform configuration.")
-    Person(supervisor, "Supervisor / Product Owner", "Academic supervisor who guides the team and evaluates deliverables.")
+LAYOUT_WITH_LEGEND()
 
-    System(qatu, "Qatu Marketplace", "Digital marketplace connecting buyers and sellers. Features: product catalog, search, cart, checkout, order management, ratings, messaging, and administration.")
+title System Context Diagram - Qatu Marketplace
 
-    System_Ext(supabase, "Supabase Auth", "External Identity and Access Management provider. Handles registration, login, social login, JWT issuance, and password recovery.")
-    System_Ext(rabbitmq, "RabbitMQ", "Message broker for asynchronous event communication. Routes order placement, seller approval, and notification events.")
-    System_Ext(payment, "Payment Gateway (Simulated)", "Processes payment transactions. Implemented as a simulated integration for this project.")
-    System_Ext(email, "Email Service", "Sends transactional notifications: order confirmations, password resets.")
-    System_Ext(render, "Render", "Cloud hosting platform. Hosts the frontend, API, PostgreSQL database, and RabbitMQ instance.")
+' ==============================================
+' PERSONS / ACTORS
+' ==============================================
+Person(buyer, "Buyer", "Registered user who browses products, places orders, rates sellers, and communicates with sellers.")
+Person(seller, "Seller", "Approved user who publishes products, manages store listings, and processes orders.")
+Person(admin, "Administrator", "System manager who approves sellers, views reports, and maintains platform configuration.")
+Person(supervisor, "Supervisor / Product Owner", "Academic supervisor who guides the team and evaluates deliverables.")
 
-    Rel(buyer, qatu, "Browses, searches, adds to cart, places orders, views order history, rates products/sellers, sends messages", "HTTPS / Browser")
-    Rel(seller, qatu, "Applies as seller, manages store, publishes products, fulfills orders, replies to messages", "HTTPS / Browser")
-    Rel(admin, qatu, "Approves sellers, reviews metrics, manages categories, moderates content", "HTTPS / Browser")
-    Rel(supervisor, qatu, "Reviews deliverables, validates functionality, provides feedback", "HTTPS / GitLab + Teams")
+' ==============================================
+' MAIN SYSTEM
+' ==============================================
+System(qatu, "Qatu Marketplace", "Digital marketplace connecting buyers and sellers. Features: product catalog, search, cart, checkout, order management, ratings, messaging, and administration.")
 
-    Rel(qatu, supabase, "Authenticates users, verifies JWT tokens, retrieves identity information", "HTTPS / REST + JWT")
-    Rel(qatu, rabbitmq, "Publishes and consumes domain events and notifications", "AMQP")
-    Rel(qatu, payment, "Initiates payment, receives transaction status", "HTTPS / Simulated API")
-    Rel(qatu, email, "Dispatches transactional messages", "HTTPS / SMTP")
-    Rel(qatu, render, "Deployment and runtime environment", "Platform APIs")
+' ==============================================
+' EXTERNAL SYSTEMS
+' ==============================================
+System_Ext(supabase, "Supabase Auth", "External Identity and Access Management provider. Handles registration, login, social login, JWT issuance, and password recovery.")
+System_Ext(rabbitmq, "RabbitMQ", "Message broker for asynchronous event communication. Routes order placement, seller approval, and notification events.")
+System_Ext(payment, "Payment Gateway (Simulated)", "Processes payment transactions. Implemented as a simulated integration for this project.")
+System_Ext(email, "Email Service", "Sends transactional notifications: order confirmations, password resets.")
+System_Ext(render, "Render", "Cloud hosting platform. Hosts the frontend, API, PostgreSQL database, and RabbitMQ instance.")
 
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="2")
+' ==============================================
+' RELATIONSHIPS — USERS → SYSTEM
+' ==============================================
+Rel(buyer, qatu, "Browses, searches, adds to cart, places orders, views history, rates, sends messages", "HTTPS / Browser")
+Rel(seller, qatu, "Applies as seller, manages store, publishes products, fulfills orders, replies to messages", "HTTPS / Browser")
+Rel(admin, qatu, "Approves sellers, reviews metrics, manages categories, moderates content", "HTTPS / Browser")
+Rel(supervisor, qatu, "Reviews deliverables, validates functionality, provides feedback", "HTTPS / GitLab + Teams")
+
+' ==============================================
+' RELATIONSHIPS — SYSTEM → EXTERNAL
+' ==============================================
+Rel(qatu, supabase, "Authenticates users, verifies JWT tokens, retrieves identity", "HTTPS / REST + JWT")
+Rel(qatu, rabbitmq, "Publishes and consumes domain events and notifications", "AMQP")
+Rel(qatu, payment, "Initiates payment, receives transaction status", "HTTPS / Simulated API")
+Rel(qatu, email, "Dispatches transactional messages", "HTTPS / SMTP")
+Rel(qatu, render, "Deployment and runtime environment", "Platform APIs")
+
+@enduml
 ```
 
 ### Design Decisions
