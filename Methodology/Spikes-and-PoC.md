@@ -1,3 +1,72 @@
 ---
 title: Spikes-and-PoC
 ---
+# Spikes and Proof of Concept (PoC)
+
+## Purpose
+Spikes are time-boxed investigations used to reduce uncertainty before making technical decisions. A spike answers a specific question, evaluates options, and produces a recommendation. A Proof of Concept (PoC) is a small implementation that demonstrates feasibility.
+
+## When to Use
+- When the team needs to choose between technologies (language, database, authentication provider, messaging system, architecture, testing framework, build tool).
+- When the team needs to validate an approach before committing to it.
+
+## Timebox
+Each spike must have a defined timebox. For this project, typical timeboxes are between 1 and 4 hours, depending on complexity.
+
+## Spike Template
+
+```markdown
+# Spike: [Title]
+
+## Objective
+What question are we trying to answer?
+
+## Timebox
+Start: YYYY-MM-DD HH:MM
+End: YYYY-MM-DD HH:MM
+
+## Participants
+List of team members involved.
+
+## Options Considered
+- Option 1
+- Option 2
+- Option 3
+
+## Investigation
+What was researched, tested, or prototyped?
+
+## Findings
+What were the results? Include evidence such as links, code snippets, benchmarks, or screenshots.
+
+## Recommendation
+Which option is recommended and why?
+
+## Decision
+Final decision made by the team.
+
+## Date
+YYYY-MM-DD
+```
+
+## Planned Spikes
+
+The following spikes are required by the project constraints:
+
+| ID | Topic | Question |
+|----|-------|----------|
+| SP-01 | Backend Language | Should we use C# or JavaScript/TypeScript? |
+| SP-02 | Database | Should we use PostgreSQL, MongoDB, or another database? |
+| SP-03 | Authentication | Should we use Firebase or Supabase? |
+| SP-04 | Messaging System | Should we use RabbitMQ, Kafka, Redis Pub/Sub, or another system? |
+| SP-05 | Backend Architecture | Should we use Onion, Clean, Hexagonal, or another architecture? |
+| SP-06 | Testing Framework | Which testing framework best fits the chosen backend and frontend stacks? |
+| SP-07 | Build Tool | Which build tool should we use for the frontend (Vite, esbuild, webpack, etc.)? |
+
+## PoC Guidelines
+- A PoC must be minimal and focused on demonstrating feasibility.
+- Code from a PoC is not production code and must not be merged into main branches.
+- Findings from a PoC must be documented in the corresponding spike page.
+
+## Storage
+All spike and PoC documentation must be stored in the Wiki under `Methodology/Spikes-and-PoC` or in the `Artifacts` section, linked from the relevant ADR.
