@@ -7,7 +7,7 @@ title: ADR-003-Authentication-Provider
 Proposed
 
 ## Date
-TBD
+October 3, 2026  
 
 ## Context
 The Qatu Marketplace project requires an external Identity and Access Management (IAM) provider for user authentication and authorization. The project constraints allow Firebase or Supabase. The team's initial preference is Supabase, based on one member's prior experience and the team's preference for PostgreSQL as the primary database. A spike (SP-03) was conducted to evaluate both options against criteria including authentication methods, authorization model, database integration, pricing, vendor lock-in, and team familiarity.
