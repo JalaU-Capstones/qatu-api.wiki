@@ -13,13 +13,13 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 
 | ID | Title | Status | Date |
 |----|-------|--------|------|
-| ADR-001 | Backend Language | Proposed | TBD |
-| ADR-002 | Database | Proposed | TBD |
-| ADR-003 | Authentication Provider | Proposed | TBD |
-| ADR-004 | Messaging System | Proposed | TBD |
-| ADR-005 | Backend Architecture | Proposed | TBD |
-| ADR-006 | Testing Framework | Proposed | TBD |
-| ADR-007 | Frontend Build Tool | Proposed | TBD |
+| ADR-001 | Backend Language | Accepted | 2026-10-03 |
+| ADR-002 | Database | Accepted | 2026-10-03 |
+| ADR-003 | Authentication Provider | Accepted | 2026-10-03 |
+| ADR-004 | Messaging System | Accepted | 2026-10-03 |
+| ADR-005 | Backend Architecture | Accepted | 2026-10-03 |
+| ADR-006 | Testing Framework | Accepted | 2026-10-03 |
+| ADR-007 | Frontend Build Tool | Accepted | 2026-10-03 |
 
 ## ADR Template
 
@@ -52,3 +52,26 @@ Links to spikes, PoCs, documentation, or other relevant material.
 - The status of each ADR must be updated as decisions are made.
 - When an ADR is superseded, a new ADR must be created and the old one marked as superseded.
 - All ADRs must be linked from the relevant spike documentation.
+
+## Accepted ADRs Summary
+
+### ADR-001: Backend Language
+The team adopts JavaScript with Node.js and Express.js. C# was rejected due to a steeper learning curve and misalignment with the frontend language. The unified JavaScript stack supports rapid iteration for weekly sprints. ESLint, Prettier, and tests compensate for the absence of static types.
+
+### ADR-002: Database
+The team adopts PostgreSQL with JSONB columns for semi-structured data. MongoDB was rejected due to application-level referential integrity, transaction limits, and the SSPL license. PostgreSQL naturally fits the relational domain of users, products, orders, payments, and inventory. Sequelize is used as the ORM.
+
+### ADR-003: Authentication Provider
+The team adopts Supabase Auth. Firebase was rejected due to misalignment with PostgreSQL, a separate rule system, and greater vendor lock-in. Supabase Auth integrates natively with PostgreSQL Row Level Security, issues standard JWTs, offers 50,000 free monthly active users, and provides predictable pricing.
+
+### ADR-004: Messaging System
+The team adopts RabbitMQ. Kafka was rejected due to excessive complexity for the project scope. Redis Pub/Sub was rejected due to lack of persistence; Redis Streams is a secondary alternative only. RabbitMQ provides work queues, notifications, asynchronous events, flexible routing, native priority queues, message persistence, and a built-in management interface.
+
+### ADR-005: Backend Architecture
+The team adopts Onion Architecture. Clean Architecture and Hexagonal Architecture were considered but rejected due to lack of team experience and additional conceptual overhead. Onion Architecture is functionally equivalent to Clean Architecture, and all team members have prior experience with it, eliminating learning curve risk.
+
+### ADR-006: Testing Framework
+The team adopts Vitest + Supertest for backend unit and integration testing, Jasmine for frontend unit testing, Testcontainers for integration with PostgreSQL and RabbitMQ, and k6 for performance testing. Jest and Mocha were considered but rejected due to slower ESM support and configuration overhead. Playwright can be added later for end-to-end testing if needed.
+
+### ADR-007: Frontend Build Tool
+The team adopts Vite. Webpack 5 was rejected due to slow development server startup and high configuration complexity. esbuild standalone was rejected due to lack of a built-in development server and HMR. Parcel was rejected due to smaller ecosystem and less relevance in 2026. Vite provides instant development server startup, near-instant HMR, first-class Vanilla JavaScript support, and excellent production builds.
