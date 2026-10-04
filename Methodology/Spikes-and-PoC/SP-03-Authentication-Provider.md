@@ -7,9 +7,9 @@ title: SP-03-Authentication-Provider
 Determine whether the Qatu Marketplace backend should use Firebase Authentication or Supabase Auth as the external Identity and Access Management (IAM) provider, based on project constraints, team experience, and integration with the chosen database and backend language.
 
 ## Timebox
-Start: TBD
-End: TBD
-Duration: TBD
+Start: 22:58  
+End: 23:02  
+Duration: 5 Minutes  
 
 ## Participants
 - Agustin Mounier (@agusmounier)
