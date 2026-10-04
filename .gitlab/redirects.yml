@@ -2,3 +2,4 @@
 High-Level-Requirements: Project/High-Level-Requirements
 Architecture/ADR-001-Backend-Language: Architecture/ADR/ADR-001-Backend-Language
 Architecture/ADR-002-Database: Architecture/ADR/ADR-002-Database
+Architecture/ADR-003-Authentication-Provider: Architecture/ADR/ADR-003-Authentication-Provider
