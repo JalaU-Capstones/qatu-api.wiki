@@ -64,28 +64,29 @@ The Context Diagram shows the Qatu Marketplace system as a single black box and 
 C4Context
     title System Context Diagram - Qatu Marketplace
 
-    Person(buyer, "Buyer", "A registered user who browses products, makes purchases, rates sellers, and communicates with sellers.")
-    Person(seller, "Seller", "A registered user approved by an administrator who publishes products, manages a store, and handles orders.")
-    Person(admin, "Administrator", "An internal user who approves seller applications, views reports, and manages the system.")
-    Person(practitioner, "Practitioner / Product Owner", "Academic supervisor who guides the team and evaluates deliverables.")
+    Person(buyer, "Buyer", "Registered user who browses products, places orders, rates sellers, and communicates with sellers.")
+    Person(seller, "Seller", "Approved user who publishes products, manages store listings, and processes orders.")
+    Person(admin, "Administrator", "System manager who approves sellers, views reports, and maintains platform configuration.")
+    Person(supervisor, "Supervisor / Product Owner", "Academic supervisor who guides the team and evaluates deliverables.")
 
-    System(qatu, "Qatu Marketplace", "An online digital marketplace where sellers offer products to buyers. Includes product catalog, cart, checkout, order management, ratings, messaging, and administration.")
+    System(qatu, "Qatu Marketplace", "Digital marketplace connecting buyers and sellers. Features: product catalog, search, cart, checkout, order management, ratings, messaging, and administration.")
 
-    System_Ext(supabase, "Supabase Auth", "External Identity and Access Management (IAM) provider. Handles registration, login, social login, JWT issuance, and password hashing.")
-    System_Ext(rabbitmq, "RabbitMQ", "Message broker for asynchronous events and notifications. Handles OrderPlaced, SellerApproved, MessageSent events.")
-    System_Ext(payment, "Payment Gateway (Simulated)", "Handles payment processing for orders. Simulated for this project.")
-    System_Ext(email, "Email Service (Optional)", "Sends transactional emails such as order confirmations and password resets. Optional for this project.")
-    System_Ext(render, "Render", "Cloud platform hosting the API, frontend, PostgreSQL database, and RabbitMQ.")
+    System_Ext(supabase, "Supabase Auth", "External Identity and Access Management provider. Handles registration, login, social login, JWT issuance, and password recovery.")
+    System_Ext(rabbitmq, "RabbitMQ", "Message broker for asynchronous event communication. Routes order placement, seller approval, and notification events.")
+    System_Ext(payment, "Payment Gateway (Simulated)", "Processes payment transactions. Implemented as a simulated integration for this project.")
+    System_Ext(email, "Email Service", "Sends transactional notifications: order confirmations, password resets.")
+    System_Ext(render, "Render", "Cloud hosting platform. Hosts the frontend, API, PostgreSQL database, and RabbitMQ instance.")
 
-    Rel(buyer, qatu, "Browses catalog, searches, adds to cart, checks out, views orders, rates products and sellers, sends messages", "HTTPS")
-    Rel(seller, qatu, "Applies as seller, manages store, publishes products, handles orders, replies to messages", "HTTPS")
-    Rel(admin, qatu, "Approves sellers, views reports, manages categories", "HTTPS")
-    Rel(practitioner, qatu, "Reviews deliverables, provides feedback", "HTTPS / Microsoft Teams")
+    Rel(buyer, qatu, "Browses, searches, adds to cart, places orders, views order history, rates products/sellers, sends messages", "HTTPS / Browser")
+    Rel(seller, qatu, "Applies as seller, manages store, publishes products, fulfills orders, replies to messages", "HTTPS / Browser")
+    Rel(admin, qatu, "Approves sellers, reviews metrics, manages categories, moderates content", "HTTPS / Browser")
+    Rel(supervisor, qatu, "Reviews deliverables, validates functionality, provides feedback", "HTTPS / GitLab + Teams")
 
-    Rel(qatu, supabase, "Delegates authentication, verifies JWTs, reads user identity", "HTTPS / JWT")
+    Rel(qatu, supabase, "Authenticates users, verifies JWT tokens, retrieves identity information", "HTTPS / REST + JWT")
     Rel(qatu, rabbitmq, "Publishes and consumes domain events and notifications", "AMQP")
-    Rel(qatu, payment, "Processes payments (simulated)", "HTTPS")
-    Rel(qatu, email, "Sends transactional emails (optional)", "HTTPS / SMTP")
+    Rel(qatu, payment, "Initiates payment, receives transaction status", "HTTPS / Simulated API")
+    Rel(qatu, email, "Dispatches transactional messages", "HTTPS / SMTP")
+    Rel(qatu, render, "Deployment and runtime environment", "Platform APIs")
 
     UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="2")
 ```
@@ -108,38 +109,6 @@ The Container Diagram shows the main containers that make up Qatu Marketplace: t
 ```mermaid
 C4Container
     title Container Diagram - Qatu Marketplace
-
-    Person(buyer, "Buyer", "Registered user who purchases products.")
-    Person(seller, "Seller", "Approved user who sells products.")
-    Person(admin, "Administrator", "Internal user who manages the system.")
-
-    System_Boundary(qatu, "Qatu Marketplace") {
-        Container(spa, "Single Page Application", "HTML, CSS, Vanilla JavaScript, Vite, MVVM", "Provides the user interface for buyers, sellers, and administrators. Communicates with the API via HTTPS and with Supabase Auth for authentication.")
-        Container(api, "Backend API", "Node.js, Express.js, Onion Architecture", "Exposes RESTful endpoints, enforces authentication and authorization, orchestrates use cases, publishes events to RabbitMQ, and persists data via Sequelize.")
-        ContainerDb(db, "PostgreSQL Database", "PostgreSQL 16, Sequelize ORM, JSONB", "Stores all application data: profiles, products, orders, payments, ratings, conversations, notifications, cart items. Enforces Row Level Security.")
-        Container(mq, "RabbitMQ Broker", "RabbitMQ 3, amqplib", "Handles asynchronous events and notifications. Exchanges: order.events, seller.events, message.events.")
-    }
-
-    System_Ext(supabase, "Supabase Auth", "External IAM. Issues JWTs, manages users, handles password hashing and social login.")
-    System_Ext(render, "Render", "Cloud platform hosting the SPA, API, PostgreSQL, and RabbitMQ.")
-
-    Rel(buyer, spa, "Uses", "HTTPS")
-    Rel(seller, spa, "Uses", "HTTPS")
-    Rel(admin, spa, "Uses", "HTTPS")
-
-    Rel(spa, supabase, "Authenticates, retrieves JWT", "HTTPS / OAuth 2.0 / OIDC")
-    Rel(spa, api, "Sends REST requests with JWT", "HTTPS / JSON")
-
-    Rel(api, supabase, "Verifies JWT, reads user identity", "HTTPS / JWT")
-    Rel(api, db, "Reads and writes data via Sequelize", "TCP / PostgreSQL protocol")
-    Rel(api, mq, "Publishes and consumes events", "AMQP 0-9-1")
-
-    Rel(render, spa, "Hosts", "Static site")
-    Rel(render, api, "Hosts", "Node.js web service")
-    Rel(render, db, "Hosts", "Managed PostgreSQL")
-    Rel(render, mq, "Hosts", "Managed RabbitMQ")
-
-    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
 ```
 
 ### Design Decisions
@@ -162,51 +131,6 @@ The Component Diagram zooms into the Backend API container and shows its interna
 ```mermaid
 C4Component
     title Component Diagram - Backend API (Onion Architecture)
-
-    Container_Boundary(api, "Backend API") {
-
-        Component(controllers, "Controllers", "Express.js", "Handle HTTP requests, validate input, call use cases, return responses.")
-        Component(routes, "Routes", "Express.js Router", "Define URL mappings and bind middleware to controllers.")
-        Component(middleware, "Middleware", "Express.js", "Authentication (JWT verification), authorization, validation, error handling, rate limiting, security headers.")
-
-        Component(useCases, "Use Cases", "JavaScript Classes", "Orchestrate domain logic for each application operation (e.g., RegisterUser, CreateProduct, PlaceOrder).")
-        Component(dtos, "DTOs", "JavaScript Objects", "Data Transfer Objects for input and output. Filter fields and prevent mass assignment.")
-        Component(appPorts, "Application Ports", "JavaScript Interfaces", "Ports for infrastructure services: MessagePublisher, AuthService, Logger.")
-
-        Component(entities, "Entities", "JavaScript Classes", "Domain entities: User, Product, Order, OrderItem, Payment, Rating, Conversation, Message, Notification, Category, SellerApplication.")
-        Component(valueObjects, "Value Objects", "JavaScript Classes", "Immutable value objects: Email, Money, Address, ProductAttributes.")
-        Component(domainServices, "Domain Services", "JavaScript Classes", "Business rules spanning multiple entities: OrderPricingService, InventoryService, RatingEligibilityService.")
-        Component(domainEvents, "Domain Events", "JavaScript Classes", "Events emitted by the domain: OrderPlaced, SellerApproved, MessageSent.")
-        Component(repoInterfaces, "Repository Interfaces", "JavaScript Interfaces", "Contracts for persistence: UserRepository, ProductRepository, OrderRepository, etc.")
-
-        Component(sequelizeRepos, "Sequelize Repositories", "Sequelize", "Implement repository interfaces using Sequelize models.")
-        Component(models, "Sequelize Models", "Sequelize", "Define table schemas, associations, and validation.")
-        Component(amqpPublisher, "RabbitMQ Publisher", "amqplib", "Publishes domain events to RabbitMQ exchanges.")
-        Component(amqpConsumer, "RabbitMQ Consumer", "amqplib", "Consumes events and triggers notifications or other side effects.")
-        Component(supabaseClient, "Supabase Client", "supabase-js", "Verifies JWTs and retrieves user identity.")
-        Component(logger, "Logger", "Pino", "Structured logging for requests, errors, and events.")
-        Component(config, "Configuration", "dotenv", "Loads and validates environment variables.")
-    }
-
-    Rel(routes, middleware, "Uses")
-    Rel(routes, controllers, "Routes to")
-    Rel(controllers, middleware, "Passes through")
-    Rel(controllers, useCases, "Calls")
-    Rel(useCases, dtos, "Uses")
-    Rel(useCases, entities, "Manipulates")
-    Rel(useCases, domainServices, "Delegates to")
-    Rel(useCases, repoInterfaces, "Depends on")
-    Rel(useCases, domainEvents, "Emits")
-    Rel(useCases, appPorts, "Depends on")
-
-    Rel(sequelizeRepos, repoInterfaces, "Implements")
-    Rel(sequelizeRepos, models, "Uses")
-    Rel(amqpPublisher, appPorts, "Implements")
-    Rel(supabaseClient, appPorts, "Implements")
-    Rel(logger, appPorts, "Implements")
-    Rel(config, useCases, "Provides configuration")
-
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
 
 ### Design Decisions
@@ -229,70 +153,19 @@ The Code Diagram provides a class-level view of the domain model, focusing on th
 ```mermaid
 classDiagram
     class User {
-        +UUID id
-        +String username
-        +String fullName
-        +String email
-        +String avatarUrl
-        +String bio
-        +Date createdAt
-        +Date updatedAt
-        +applyAsSeller()
-        +becomeSeller()
     }
 
     class Product {
-        +UUID id
-        +UUID sellerId
-        +UUID categoryId
-        +String name
-        +String description
-        +Money price
-        +Integer stock
-        +JSON attributes
-        +ProductState state
-        +publish()
-        +unpublish()
-        +decrementStock(quantity)
     }
 
     class Order {
-        +UUID id
-        +UUID buyerId
-        +OrderStatus status
-        +Money total
-        +Date createdAt
-        +addItem(product, quantity)
-        +calculateTotal()
-        +updateStatus(newStatus)
     }
 
     class OrderItem {
-        +UUID id
-        +UUID orderId
-        +UUID productId
-        +Integer quantity
-        +Money unitPrice
-        +subtotal()
     }
 
     class Payment {
-        +UUID id
-        +UUID orderId
-        +Money amount
-        +String method
-        +PaymentStatus status
-        +String transactionId
-        +complete()
-        +fail()
-        +refund()
     }
-
-    User "1" --> "*" Product : sells
-    User "1" --> "*" Order : places
-    Order "1" --> "*" OrderItem : contains
-    Order "1" --> "1" Payment : has
-    Product "1" --> "*" OrderItem : referenced by
 ```
 
 ### Design Decisions
