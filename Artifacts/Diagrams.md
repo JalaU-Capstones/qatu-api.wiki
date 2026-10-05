@@ -148,9 +148,6 @@ The Component Diagram zooms into the Backend API container and shows its interna
 ### Diagram (Mermaid)
 
 ```mermaid
-C4Component
-    title Component Diagram - Backend API (Onion Architecture)
-
 flowchart TB
     subgraph FRONTEND ["FRONTEND (Vite + Patrón MVVM)"]
         direction TB
