@@ -151,6 +151,7 @@ The Component Diagram zooms into the Backend API container and shows its interna
 C4Component
     title Component Diagram - Backend API (Onion Architecture)
 ```
+![image](uploads/0ed09366389bd8e35bafdc2ee7ebe999/image.png){width=400 height=541}
 
 ### Design Decisions
 
