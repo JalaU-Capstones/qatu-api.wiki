@@ -167,24 +167,281 @@ The RabbitMQ publisher and consumer are separated to distinguish between produci
 ### Description
 The Code Diagram provides a class-level view of the domain model, focusing on the entities, value objects, and their relationships. It is optional and will be included if time permits.
 
-### Diagram (Mermaid - placeholder)
+### Diagram 
 
-```mermaid
-classDiagram
+
+```plantuml
+@startuml
+title Code Diagram - Domain Model (src/domain)
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "Value Objects" {
+    class Email <<ValueObject>> {
+        - value : string
+        + {static} create(raw : string) : Email
+        + toString() : string
+    }
+
+    class Money <<ValueObject>> {
+        - amount : number
+        - currency : string
+        + add(other : Money) : Money
+        + multiply(factor : number) : Money
+        + isNegative() : boolean
+    }
+
+    class ProductAttributes <<ValueObject>> {
+        - values : Map<string, any>
+        + get(key : string) : any
+        + toJSON() : object
+    }
+}
+
+package "Enumerations" {
+    enum Role {
+        BUYER
+        SELLER
+        ADMIN
+    }
+
+    enum ProductState {
+        DRAFT
+        PUBLISHED
+        UNPUBLISHED
+    }
+
+    enum OrderStatus {
+        PENDING
+        CONFIRMED
+        SHIPPED
+        DELIVERED
+        CANCELLED
+    }
+
+    enum PaymentStatus {
+        PENDING
+        COMPLETED
+        FAILED
+        REFUNDED
+    }
+
+    enum ApplicationStatus {
+        PENDING
+        APPROVED
+        REJECTED
+    }
+}
+
+package "Entities" {
     class User {
+        - id : UUID
+        - email : Email
+        - username : string
+        - fullName : string
+        - roles : Role[]
+        + hasRole(role : Role) : boolean
+        + assignRole(role : Role) : void
+    }
+
+    class SellerApplication {
+        - id : UUID
+        - applicantId : UUID
+        - status : ApplicationStatus
+        - reviewedBy : UUID
+        - reviewedAt : Date
+        + approve(adminId : UUID) : SellerApproved
+        + reject(adminId : UUID) : void
+    }
+
+    class Category {
+        - id : UUID
+        - name : string
+        - parentId : UUID
     }
 
     class Product {
+        - id : UUID
+        - sellerId : UUID
+        - categoryId : UUID
+        - name : string
+        - description : string
+        - price : Money
+        - stock : number
+        - attributes : ProductAttributes
+        - state : ProductState
+        + publish() : void
+        + unpublish() : void
+        + decreaseStock(quantity : number) : void
+        + isAvailable(quantity : number) : boolean
+    }
+
+    class CartItem {
+        - id : UUID
+        - buyerId : UUID
+        - productId : UUID
+        - quantity : number
+        + changeQuantity(quantity : number) : void
     }
 
     class Order {
+        - id : UUID
+        - buyerId : UUID
+        - items : OrderItem[]
+        - status : OrderStatus
+        - total : Money
+        + {static} place(buyerId : UUID, items : OrderItem[]) : Order
+        + confirm() : void
+        + ship() : void
+        + deliver() : void
+        + cancel() : void
+        + calculateTotal() : Money
     }
 
     class OrderItem {
+        - id : UUID
+        - productId : UUID
+        - quantity : number
+        - unitPrice : Money
+        + subtotal() : Money
     }
 
     class Payment {
+        - id : UUID
+        - orderId : UUID
+        - amount : Money
+        - method : string
+        - status : PaymentStatus
+        - transactionId : string
+        + complete(transactionId : string) : void
+        + fail() : void
+        + refund() : void
     }
+
+    class Rating {
+        - id : UUID
+        - buyerId : UUID
+        - productId : UUID
+        - sellerId : UUID
+        - score : number
+        - comment : string
+        + {static} create(...) : Rating
+    }
+
+    class Conversation {
+        - id : UUID
+        - buyerId : UUID
+        - sellerId : UUID
+        - productId : UUID
+        + addMessage(senderId : UUID, content : string) : Message
+        + isParticipant(userId : UUID) : boolean
+    }
+
+    class Message {
+        - id : UUID
+        - senderId : UUID
+        - content : string
+        - createdAt : Date
+    }
+
+    class Notification {
+        - id : UUID
+        - recipientId : UUID
+        - type : string
+        - payload : object
+        - readAt : Date
+        + markAsRead() : void
+    }
+}
+
+package "Domain Services" {
+    class OrderPricingService <<DomainService>> {
+        + calculateTotal(items : OrderItem[]) : Money
+    }
+
+    class InventoryService <<DomainService>> {
+        + reserve(product : Product, quantity : number) : void
+    }
+}
+
+package "Domain Events" {
+    class OrderPlaced <<DomainEvent>> {
+        - eventId : UUID
+        - orderId : UUID
+        - buyerId : UUID
+        - occurredAt : Date
+    }
+
+    class SellerApproved <<DomainEvent>> {
+        - eventId : UUID
+        - userId : UUID
+        - occurredAt : Date
+    }
+}
+
+package "Repository Interfaces" {
+    interface UserRepository {
+        + findById(id : UUID) : User
+        + save(user : User) : void
+    }
+
+    interface ProductRepository {
+        + findById(id : UUID) : Product
+        + search(filters : object) : Product[]
+        + save(product : Product) : void
+    }
+
+    interface OrderRepository {
+        + findById(id : UUID) : Order
+        + findByBuyer(buyerId : UUID) : Order[]
+        + save(order : Order) : void
+    }
+}
+
+
+' RELATIONSHIPS
+User "1" --> "*" Role : has
+User --> Email
+User "1" -- "*" SellerApplication : submits >
+SellerApplication --> ApplicationStatus
+SellerApplication ..> SellerApproved : raises
+
+User "1" -- "*" Product : sells >
+Category "1" -- "*" Product : classifies >
+Category "0..1" -- "*" Category : parent of >
+Product --> Money
+Product --> ProductAttributes
+Product --> ProductState
+
+User "1" -- "*" CartItem : owns >
+CartItem "*" --> "1" Product
+
+User "1" -- "*" Order : places >
+Order "1" *-- "1..*" OrderItem : contains
+OrderItem "*" --> "1" Product
+Order --> OrderStatus
+Order "1" -- "1" Payment : paid by >
+Payment --> PaymentStatus
+Order ..> OrderPlaced : raises
+
+User "1" -- "*" Rating : writes >
+Rating "*" --> "0..1" Product
+
+Conversation "*" --> "1" User : buyer
+Conversation "*" --> "1" User : seller
+Conversation "1" *-- "*" Message : contains
+User "1" -- "*" Notification : receives >
+
+OrderPricingService ..> OrderItem : uses
+InventoryService ..> Product : uses
+
+UserRepository ..> User
+ProductRepository ..> Product
+OrderRepository ..> Order
+
+@enduml
 ```
 
 ### Design Decisions
