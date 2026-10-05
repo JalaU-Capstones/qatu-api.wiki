@@ -150,8 +150,81 @@ The Component Diagram zooms into the Backend API container and shows its interna
 ```mermaid
 C4Component
     title Component Diagram - Backend API (Onion Architecture)
+
+flowchart TB
+    subgraph FRONTEND ["FRONTEND (Vite + Patrón MVVM)"]
+        direction TB
+        subgraph Vistas ["Capa de Vistas (Views - UI)"]
+            V_Catalog["CatalogView"]
+            V_Cart["CartView"]
+            V_Checkout["CheckoutView"]
+        end
+
+        subgraph ViewModels ["Capa ViewModel"]
+            VM_Catalog["CatalogViewModel"]
+            VM_Cart["CartViewModel"]
+            VM_Checkout["CheckoutViewModel"]
+        end
+
+        subgraph FE_Services ["Capa Model & Servicios Frontend"]
+            HTTP_Client["ApiClient (Axios / Fetch)"]
+            FE_State["State Store / Local Storage"]
+        end
+
+        Vistas -->|"Data Binding & Eventos"| ViewModels
+        ViewModels -->|"Consulta / Actualiza"| FE_State
+        ViewModels -->|"Invoca"| HTTP_Client
+    end
+
+    HTTP_Client -->|"Peticiones HTTP/REST (JSON)"| API_Layer
+
+    subgraph BACKEND ["BACKEND INTERNO (Node.js + Express.js - Arquitectura Onion)"]
+        direction TB
+
+        subgraph API_Layer ["1. Capa de Presentación / API (Express.js)"]
+            Ctrl_Product["ProductsController"]
+            Ctrl_Order["OrdersController"]
+            Ctrl_Auth["AuthController"]
+            Middlewares["Middlewares (Supabase Auth Check, Error Handling, CORS)"]
+        end
+
+        subgraph INFRA ["4. Capa de Infraestructura (Adapters)"]
+            Sequelize_Repos["Sequelize Repositories (PostgreSQL)"]
+            RabbitMQ_Adapter["RabbitMQ Adapter (Publish / Subscribe)"]
+            Supabase_Adapter["Supabase Auth Adapter / SDK"]
+        end
+
+        subgraph APP ["2. Capa de Aplicación (Casos de Uso)"]
+            Order_UseCase["CreateOrderUseCase"]
+            Catalog_UseCase["GetCatalogUseCase"]
+            IRepo_Intf["Interfaces de Repositorio (IOrderRepository)"]
+            IMsg_Intf["Interfaces de Mensajería (IMessagePublisher)"]
+        end
+
+        subgraph DOMAIN ["3. Capa de Dominio (Core de Negocio - JS Puro)"]
+            Entity_Order["Order & OrderItem (Entidades)"]
+            Entity_Product["Product (Entidad con atributos JSONB)"]
+            VO_Money["Money & Address (Value Objects)"]
+            Domain_Events["OrderPlacedEvent"]
+            Domain_Services["PricingDomainService"]
+        end
+
+        API_Layer -->|"Pasa DTOs & Invocación"| APP
+        APP -->|"Reglas de Negocio & Eventos"| DOMAIN
+        INFRA -.->|"Implementa Interfaces (DIP)"| APP
+        INFRA -.->|"Mapea Modelos Sequelize a Entidades"| DOMAIN
+    end
+
+    subgraph EXTERNAL ["INFRAESTRUCTURA Y SERVICIOS EXTERNOS"]
+        DB[("PostgreSQL (Tablas Relacionales + JSONB)")]
+        RabbitMQ["RabbitMQ (Broker de Mensajes / Eventos)"]
+        Supabase["Supabase Auth (Identidad & Tokens JWT)"]
+    end
+
+    Sequelize_Repos --> DB
+    RabbitMQ_Adapter --> RabbitMQ
+    Supabase_Adapter --> Supabase
 ```
-![image](uploads/0ed09366389bd8e35bafdc2ee7ebe999/image.png){width=400 height=541}
 
 ### Design Decisions
 
