@@ -126,42 +126,49 @@ The Container Diagram shows the main containers that make up Qatu Marketplace: t
 ### Diagram (Mermaid)
 
 ```mermaid
-C4Container
-    title Container Diagram - Qatu Marketplace
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-    Person(buyer, "Buyer", "Registered user who browses products, places orders, rates sellers, and communicates with sellers.")
-    Person(seller, "Seller", "Approved user who publishes products, manages store listings, and processes orders.")
-    Person(admin, "Administrator", "System manager who approves sellers, views reports, and maintains platform configuration.")
-    Person(supervisor, "Supervisor / Product Owner", "Academic supervisor who guides the team and evaluates deliverables.")
+LAYOUT_WITH_LEGEND()
 
-    System_Ext(supabase, "Supabase Auth", "External Identity and Access Management provider.")
-    System_Ext(rabbitmq, "RabbitMQ", "Message broker for asynchronous event communication.")
-    System_Ext(payment, "Payment Gateway", "Simulated integration for processing payment transactions.")
-    System_Ext(email, "Email Service", "Sends transactional notifications like order confirmations.")
-    
-    System_Boundary(c1, "Qatu Marketplace") {
-        Container(spa, "Single-Page Application", "Vanilla JS, Vite", "Provides the UI following the MVVM pattern. Rendered in the client's browser.")
-        Container(api, "Backend API", "Node.js, Express.js", "Orchestrates business logic via Onion Architecture. Exposes RESTful endpoints.")
-        ContainerDb(db, "Primary Database", "PostgreSQL, Sequelize", "Stores profiles, orders, and inventory. Uses JSONB for flexible product attributes.")
-    }
+title Container Diagram - Qatu Marketplace
 
-    System_Ext(render, "Render", "Cloud hosting platform (PaaS). Hosts the frontend, API, PostgreSQL database, and RabbitMQ instance.")
+' ACTORES
+Person(buyer, "Buyer", "Registered user who browses products, places orders, rates sellers, and communicates with sellers.")
+Person(seller, "Seller", "Approved user who publishes products, manages store listings, and processes orders.")
+Person(admin, "Administrator", "System manager who approves sellers, views reports, and maintains platform configuration.")
+Person(supervisor, "Supervisor / Product Owner", "Academic supervisor who guides the team and evaluates deliverables.")
 
-    Rel(buyer, spa, "Browses, orders, messages", "HTTPS / Browser")
-    Rel(seller, spa, "Manages catalog, fulfills orders", "HTTPS / Browser")
-    Rel(admin, spa, "Moderates platform", "HTTPS / Browser")
-    Rel(supervisor, spa, "Reviews UI deliverables", "HTTPS / Browser")
+' SISTEMAS EXTERNOS
+System_Ext(supabase, "Supabase Auth", "External Identity and Access Management provider.")
+System_Ext(rabbitmq, "RabbitMQ", "Message broker for asynchronous event communication.")
+System_Ext(payment, "Payment Gateway", "Simulated integration for processing payment transactions.")
+System_Ext(email, "Email Service", "Sends transactional notifications like order confirmations.")
+System_Ext(render, "Render", "Cloud hosting platform (PaaS). Hosts the frontend, API, PostgreSQL database, and RabbitMQ instance.")
 
-    Rel(spa, supabase, "Authenticates user, retrieves JWT", "HTTPS / REST")
-    Rel(spa, api, "Makes API calls via Fetch", "JSON / HTTPS")
+' CONTENEDORES DEL SISTEMA
+System_Boundary(c1, "Qatu Marketplace") {
+    Container(spa, "Single-Page Application", "Vanilla JS, Vite", "Provides the UI following the MVVM pattern. Rendered in the client's browser.")
+    Container(api, "Backend API", "Node.js, Express.js", "Orchestrates business logic via Onion Architecture. Exposes RESTful endpoints.")
+    ContainerDb(db, "Primary Database", "PostgreSQL, Sequelize", "Stores profiles, orders, and inventory. Uses JSONB for flexible product attributes.")
+}
 
-    Rel(api, supabase, "Verifies JWT tokens", "HTTPS")
-    Rel(api, db, "Reads and writes data", "Sequelize / TCP")
-    Rel(api, rabbitmq, "Publishes and consumes domain events", "AMQP (amqplib)")
-    Rel(api, payment, "Initiates payment, receives status", "HTTPS / Simulated API")
-    Rel(api, email, "Dispatches transactional messages", "HTTPS / SMTP")
+' RELACIONES
+Rel(buyer, spa, "Browses, orders, messages", "HTTPS / Browser")
+Rel(seller, spa, "Manages catalog, fulfills orders", "HTTPS / Browser")
+Rel(admin, spa, "Moderates platform", "HTTPS / Browser")
+Rel(supervisor, spa, "Reviews UI deliverables", "HTTPS / Browser")
 
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+Rel(spa, supabase, "Authenticates user, retrieves JWT", "HTTPS / REST")
+Rel(spa, api, "Makes API calls via Fetch", "JSON / HTTPS")
+
+Rel(api, supabase, "Verifies JWT tokens", "HTTPS")
+Rel(api, db, "Reads and writes data", "Sequelize / TCP")
+Rel(api, rabbitmq, "Publishes and consumes domain events", "AMQP (amqplib)")
+Rel(api, payment, "Initiates payment, receives status", "HTTPS / Simulated API")
+Rel(api, email, "Dispatches transactional messages", "HTTPS / SMTP")
+
+@enduml
 ```
 
 ### Design Decisions
