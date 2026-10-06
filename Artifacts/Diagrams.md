@@ -123,9 +123,9 @@ The diagram distinguishes four human actors: Buyer, Seller, Administrator, and t
 ### Description
 The Container Diagram shows the main containers that make up Qatu Marketplace: the frontend SPA, the backend API, the PostgreSQL database, the RabbitMQ broker, and the Supabase Auth service. It also shows the technology choices for each container and the communication protocols between them.
 
-### Diagram (Mermaid)
+### Diagram (PlantUML)
 
-```mermaid
+```plantuml
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
