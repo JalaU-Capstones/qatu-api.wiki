@@ -186,9 +186,9 @@ The diagram does not include the frontend and backend build pipelines, as those 
 ### Description
 The Component Diagram zooms into the Backend API container and shows its internal components: the presentation layer (controllers, routes, middleware), the application layer (use cases, DTOs), the domain layer (entities, value objects, domain services, repository interfaces), and the infrastructure layer (Sequelize repositories, RabbitMQ publisher, Supabase client).
 
-### Diagram (Mermaid)
+### Diagram (Plantuml)
 
-```mermaid
+```plantuml
 flowchart TB
     subgraph FRONTEND ["FRONTEND (Vite + Patrón MVVM)"]
         direction TB
