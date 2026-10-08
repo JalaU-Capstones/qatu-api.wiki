@@ -19,7 +19,7 @@ The Qatu Marketplace frontend is a Single Page Application (SPA) built with HTML
 | Pre-commit | Husky + lint-staged |
 | HTTP Client | Fetch API |
 | Routing | Lightweight client-side router (e.g., Navigo or custom) |
-| CSS Framework | TBD (spike required) |
+| CSS Framework | Bulma CSS |
 | State Management | Custom observable store or pub/sub pattern |
 
 ## MVVM Pattern
@@ -112,7 +112,7 @@ The authenticated user's JWT is attached to all API requests. The backend verifi
 
 ## Responsive Design
 
-The frontend is responsive using CSS Grid, Flexbox, and media queries. A mobile-first approach is used. The CSS framework is TBD; a spike will evaluate options such as Pico.css, Bulma, or plain CSS with custom properties.
+The frontend uses Bulma CSS as the primary CSS framework (ADR-008). Bulma is imported in `main.js` and provides responsive components, a Flexbox grid, and Sass/CSS variable customization. Dark mode is implemented using Bulma's native theme support.
 
 ## Testing
 
