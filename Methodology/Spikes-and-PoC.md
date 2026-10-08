@@ -62,6 +62,7 @@ The following spikes are required by the project constraints:
 | SP-05 | Backend Architecture | Should we use Onion, Clean, Hexagonal, or another architecture? |
 | SP-06 | Testing Framework | Which testing framework best fits the chosen backend and frontend stacks? |
 | SP-07 | Build Tool | Which build tool should we use for the frontend (Vite, esbuild, webpack, etc.)? |
+| SP-08 | CSS Framework | Which CSS framework should we use for the frontend? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.
