@@ -20,6 +20,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-005 | Backend Architecture | Accepted | 2026-10-03 |
 | ADR-006 | Testing Framework | Accepted | 2026-10-03 |
 | ADR-007 | Frontend Build Tool | Accepted | 2026-10-03 |
+| ADR-008 | CSS Framework | Accepted | 2026-10-08 |
 
 ## ADR Template
 
@@ -75,3 +76,6 @@ The team adopts Vitest + Supertest for backend unit and integration testing, Jas
 
 ### ADR-007: Frontend Build Tool
 The team adopts Vite. Webpack 5 was rejected due to slow development server startup and high configuration complexity. esbuild standalone was rejected due to lack of a built-in development server and HMR. Parcel was rejected due to smaller ecosystem and less relevance in 2026. Vite provides instant development server startup, near-instant HMR, first-class Vanilla JavaScript support, and excellent production builds.
+
+### ADR-008: CSS Framework
+The team adopts Bulma CSS. Tailwind CSS was rejected due to PostCSS configuration overhead and lack of pre-built components. Bootstrap 5 was rejected due to unnecessary JavaScript components and larger bundle size. Plain CSS was rejected due to high development effort. Bulma is pure CSS with no JavaScript, aligns perfectly with Vanilla JS and MVVM, provides a comprehensive component library, supports responsive design, and offers Sass and CSS variable customization including native dark mode.
