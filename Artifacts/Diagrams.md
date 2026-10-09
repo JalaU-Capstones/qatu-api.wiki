@@ -573,6 +573,12 @@ The following diagrams are not part of the C4 model but are maintained in this s
 - Data model: See `Architecture/Data-Model`.
 - Deployment architecture: See `Architecture/Overview`.
 
+## Design and Mockups
+
+Mockups are documented in [Artifacts/Design/Mockups-Guide](Artifacts/Design/Mockups-Guide). They are the visual reference for the frontend implementation and are created in Lovable before coding begins.
+
+Use case diagrams are maintained in [Project/Use-Cases](Project/Use-Cases).
+
 ## References
 - SD4-Semana-1.pdf
 - Laboratorio-Semana-1-actividad-2.pdf
