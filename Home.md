@@ -40,6 +40,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Testing Strategy](Architecture/Testing-Strategy)
 - [Deployment and Environments](Architecture/Deployment-and-Environments)
 - [Architecture Decision Records](Architecture/ADR)
+- [Backend Implementation Guide](Architecture/Backend-Implementation-Guide)
 
 ## Sprints
 - [Sprint 01](Sprints/Sprint-01)
@@ -58,6 +59,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Meeting Notes](Artifacts/Meeting-Notes)
 - [Retrospectives](Artifacts/Retrospectives)
 - [Reports](Artifacts/Reports)
+- [Design/Mockups Guide](Artifacts/Design/Mockups-Guide)
 
 ## Resources
 - [Repositories](Resources/Repositories)
