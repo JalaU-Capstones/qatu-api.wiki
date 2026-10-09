@@ -173,6 +173,7 @@ In production, these are managed through GitLab CI/CD protected variables and th
 - RabbitMQ is provisioned as a managed service or via Docker in development.
 - Supabase Auth is a managed service.
 - The OpenAPI specification is served at `/api-docs`.
+> **See also:** [Backend Implementation Guide](Architecture/Backend-Implementation-Guide) for the build order, sprint mapping, and common patterns.
 
 ## References
 - ADR-001: Backend Language
