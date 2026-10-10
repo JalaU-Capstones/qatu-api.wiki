@@ -160,9 +160,9 @@ Every Sprint 1 story must meet the following to be considered Done:
 
 | Date | Time | Duration | Location |
 |------|------|----------|----------|
-| 2026-10-07 | TBD | 15 min | Microsoft Teams |
-| 2026-10-08 | TBD | 15 min | Microsoft Teams |
-| 2026-10-09 | TBD | 15 min | Microsoft Teams |
+| 2026-10-07 | 09:45 | 15 min | Microsoft Teams |
+| 2026-10-08 | 08:45 | 15 min | Microsoft Teams |
+| 2026-10-09 | 14:40 | 15 min | Microsoft Teams |
 | 2026-10-12 | TBD | 15 min | Microsoft Teams |
 
 **Note:** Daily Scrums are held Monday to Friday. Since Sprint 1 starts on Tuesday, the first Daily is Wednesday. There is no Daily on Saturday or Sunday.
@@ -225,35 +225,35 @@ This checklist ensures everything is ready before Sprint Planning.
 
 ### Before the Ceremony
 
-- [ ] Verify all 14 Epics are created at the subgroup level.
-- [ ] Verify all 9 Milestones are created at the subgroup level (Sprint 1 to Sprint 7, Midterm Release, Final Release).
-- [ ] Verify all labels are created at the subgroup level (see `Methodology/Labels`).
-- [ ] Verify the Qatu - Kanban Issue Board is created with `status::` scopes.
-- [ ] Verify the Qatu - Epic Roadmap and Qatu - Epic Health Epic Boards are created.
-- [ ] Create US-01, US-02, US-29, US-30 as Issues in the API repository.
-- [ ] Create US-01 and US-02 as linked references in the Client repository (child tasks or linked issues).
-- [ ] Create T-01 to T-06 as Issues with `type::task` labels.
-- [ ] Assign each Issue to the EP-01, EP-12, or EP-09 Epic as appropriate.
-- [ ] Do not assign Milestone or Assignee yet; that is done during planning.
-- [ ] Prepare the DoR and DoD drafts to present during the ceremony.
-- [ ] Prepare the Sprint 1 Planning notes page in the Wiki.
-- [ ] Open the Sprint 1 page in the Wiki for reference during the ceremony.
+- [x] Verify all 14 Epics are created at the subgroup level.
+- [x] Verify all 9 Milestones are created at the subgroup level (Sprint 1 to Sprint 7, Midterm Release, Final Release).
+- [x] Verify all labels are created at the subgroup level (see `Methodology/Labels`).
+- [x] Verify the Qatu - Kanban Issue Board is created with `status::` scopes.
+- [x] Verify the Qatu - Epic Roadmap and Qatu - Epic Health Epic Boards are created.
+- [x] Create US-01, US-02, US-29, US-30 as Issues in the API repository.
+- [x] Create US-01 and US-02 as linked references in the Client repository (child tasks or linked issues).
+- [x] Create T-01 to T-06 as Issues with `type::task` labels.
+- [x] Assign each Issue to the EP-01, EP-12, or EP-09 Epic as appropriate.
+- [x] Do not assign Milestone or Assignee yet; that is done during planning.
+- [x] Prepare the DoR and DoD drafts to present during the ceremony.
+- [x] Prepare the Sprint 1 Planning notes page in the Wiki.
+- [x] Open the Sprint 1 page in the Wiki for reference during the ceremony.
 
 ### During the Ceremony
 
-- [ ] Facilitate Sprint Planning following the agenda above.
-- [ ] Confirm Sprint Backlog and assign owners.
-- [ ] Obtain Product Owner approval of the DoR and DoD.
-- [ ] Record decisions, action items, and blockers in the Planning notes.
-- [ ] Assign Milestones and Assignees to the committed Issues in GitLab.
-- [ ] Confirm the Qatu - Kanban board reflects the committed Sprint Backlog.
+- [x] Facilitate Sprint Planning following the agenda above.
+- [x] Confirm Sprint Backlog and assign owners.
+- [x] Obtain Product Owner approval of the DoR and DoD.
+- [x] Record decisions, action items, and blockers in the Planning notes.
+- [x] Assign Milestones and Assignees to the committed Issues in GitLab.
+- [x] Confirm the Qatu - Kanban board reflects the committed Sprint Backlog.
 
 ### After the Ceremony
 
-- [ ] Publish Sprint 1 Planning notes in the Wiki.
-- [ ] Update the Sprint 1 page with the confirmed backlog and owners.
-- [ ] Send a summary to the team via Microsoft Teams.
-- [ ] Ensure the first Daily Scrum is scheduled for 2026-10-07.
+- [x] Publish Sprint 1 Planning notes in the Wiki.
+- [x] Update the Sprint 1 page with the confirmed backlog and owners.
+- [x] Send a summary to the team via Microsoft Teams.
+- [x] Ensure the first Daily Scrum is scheduled for 2026-10-07.
 
 ## Notes
 
