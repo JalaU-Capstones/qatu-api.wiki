@@ -151,6 +151,15 @@ app.use(cors({
 - A post-mortem is conducted within 24 hours.
 - Findings are documented and preventive measures are implemented.
 
+## Storage RLS Policies
+
+Supabase Storage uses Row Level Security on the `storage.objects` table. Policies are defined for the `avatars` and `product-images` buckets (ADR-010).
+
+- **Avatars:** Public read. Authenticated users can insert, update, and delete only their own avatar (`storage.foldername(name))[1] = auth.uid()`).
+- **Product images:** Public read. Authenticated sellers can insert, update, and delete images only for their own products (verified via a `products` table lookup).
+
+See ADR-010 for the full policy definitions.
+
 ## References
 - ADR-003: Authentication Provider
 - ADR-005: Backend Architecture
