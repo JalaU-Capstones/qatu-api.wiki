@@ -21,6 +21,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-006 | Testing Framework | Accepted | 2026-10-03 |
 | ADR-007 | Frontend Build Tool | Accepted | 2026-10-03 |
 | ADR-008 | CSS Framework | Accepted | 2026-10-08 |
+| ADR-009 | Database ID Format | Accepted | 2026-10-09 |
 
 ## ADR Template
 
@@ -79,3 +80,6 @@ The team adopts Vite. Webpack 5 was rejected due to slow development server star
 
 ### ADR-008: CSS Framework
 The team adopts Bulma CSS. Tailwind CSS was rejected due to PostCSS configuration overhead and lack of pre-built components. Bootstrap 5 was rejected due to unnecessary JavaScript components and larger bundle size. Plain CSS was rejected due to high development effort. Bulma is pure CSS with no JavaScript, aligns perfectly with Vanilla JS and MVVM, provides a comprehensive component library, supports responsive design, and offers Sass and CSS variable customization including native dark mode.
+
+### ADR-009: Database ID Format
+The team adopts UUID v4 with `gen_random_uuid()` for all tables. UUID v7 was deferred due to the `pg_uuidv7` extension dependency. BIGINT was rejected for incompatibility with `auth.uid()` and enumeration risk. ULID was rejected due to third-party extension dependency. UUID v4 is natively compatible with Supabase Auth and RLS, requires no additional extensions, and provides a migration path to UUID v7 if performance requires it.
