@@ -22,6 +22,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-007 | Frontend Build Tool | Accepted | 2026-10-03 |
 | ADR-008 | CSS Framework | Accepted | 2026-10-08 |
 | ADR-009 | Database ID Format | Accepted | 2026-10-09 |
+| ADR-010 | Image Storage | Accepted | 2026-10-09 |
 
 ## ADR Template
 
