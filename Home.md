@@ -3,9 +3,10 @@ title: Home
 ---
 # Qatu Marketplace - Software Development 4
 
-This Wiki documents the software development lifecycle for the Qatu Marketplace capstone project.
+This Wiki documents the software development lifecycle for the Qatu Marketplace capstone project at Jala University.
 
 ## Project
+
 - [Overview](Project/Overview)
 - [High-Level Requirements](Project/High-Level-Requirements)
 - [Scope and Constraints](Project/Scope-and-Constraints)
@@ -17,51 +18,72 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Risk Register](Project/Risk-Register)
 
 ## Team
+
 - [Members and Roles](Team/Members-and-Roles)
-- [Working Agreements](Team/Working-Agreements)
-- [Communication Channels](Team/Communication-Channels)
-- [Onboarding Guide](Team/Onboarding-Guide)
 
 ## Methodology
+
 - [Scrum and Scrumban](Methodology/Scrum-and-Scrumban)
-- [Ceremonies](Methodology/Ceremonies)
-- [Sprint Calendar](Methodology/Sprint-Calendar)
-- [Metrics and Progress](Methodology/Metrics-and-Progress)
 - [Spikes and PoC](Methodology/Spikes-and-PoC)
-- [Decision Making](Methodology/Decision-Making)
+- [Epics and Milestones](Methodology/Epics-and-Milestones)
+- [Labels](Methodology/Labels-)
+- [Boards](Methodology/Boards)
+
+### Spikes
+
+- [SP-01: Backend Language](Methodology/Spikes-and-PoC/SP-01-Backend-Language)
+- [SP-02: Database](Methodology/Spikes-and-PoC/SP-02-Database)
+- [SP-03: Authentication Provider](Methodology/Spikes-and-PoC/SP-03-Authentication-Provider)
+- [SP-04: Messaging System](Methodology/Spikes-and-PoC/SP-04-Messaging-System)
+- [SP-05: Backend Architecture](Methodology/Spikes-and-PoC/SP-05-Backend-Architecture)
+- [SP-06: Testing Framework](Methodology/Spikes-and-PoC/SP-06-Testing-Framework)
+- [SP-07: Frontend Build Tool](Methodology/Spikes-and-PoC/SP-07-Frontend-Build-Tool)
+- [SP-08: CSS Framework](Methodology/Spikes-and-PoC/SP-08-CSS-Framework)
+- [SP-09: Database ID Format](Methodology/Spikes-and-PoC/SP-09-Database-ID-Format)
+- [SP-10: Image Storage](Methodology/Spikes-and-PoC/SP-10-Image-Storage)
 
 ## Architecture
+
 - [Overview](Architecture/Overview)
 - [Backend](Architecture/Backend)
+- [Backend Implementation Guide](Architecture/Backend-Implementation-Guide)
 - [Frontend](Architecture/Frontend)
 - [API Design](Architecture/API-Design)
 - [Data Model](Architecture/Data-Model)
 - [Security](Architecture/Security)
 - [Testing Strategy](Architecture/Testing-Strategy)
 - [Deployment and Environments](Architecture/Deployment-and-Environments)
-- [Architecture Decision Records](Architecture/ADR)
-- [Backend Implementation Guide](Architecture/Backend-Implementation-Guide)
+
+### Architecture Decision Records
+
+- [ADR Index](Architecture/ADR)
+- [ADR-001: Backend Language](Architecture/ADR/ADR-001-Backend-Language)
+- [ADR-002: Database](Architecture/ADR/ADR-002-Database)
+- [ADR-003: Authentication Provider](Architecture/ADR/ADR-003-Authentication-Provider)
+- [ADR-004: Messaging System](Architecture/ADR/ADR-004-Messaging-System)
+- [ADR-005: Backend Architecture](Architecture/ADR/ADR-005-Backend-Architecture)
+- [ADR-006: Testing Framework](Architecture/ADR/ADR-006-Testing-Framework)
+- [ADR-007: Frontend Build Tool](Architecture/ADR/ADR-007-Frontend-Build-Tool)
+- [ADR-008: CSS Framework](Architecture/ADR/ADR-008-CSS-Framework)
+- [ADR-009: Database ID Format](Architecture/ADR/ADR-009-Database-ID-Format)
+- [ADR-010: Image Storage](Architecture/ADR/ADR-010-Image-Storage)
 
 ## Sprints
+
 - [Sprint 01](Sprints/Sprint-01)
-- [Sprint 02](Sprints/Sprint-02)
-- [Sprint 03](Sprints/Sprint-03)
-- [Sprint 04](Sprints/Sprint-04)
-- [Sprint 05](Sprints/Sprint-05)
-- [Sprint 06](Sprints/Sprint-06)
-- [Sprint 07](Sprints/Sprint-07)
 
 ## Artifacts
+
 - [Product Backlog](Artifacts/Product-Backlog)
 - [User Stories](Artifacts/User-Stories)
+- [User Stories as Work Items](Artifacts/User-Stories-Work-Items)
 - [Epics](Artifacts/Epics)
 - [Diagrams](Artifacts/Diagrams)
+- [C4 Contribution Log](Artifacts/Diagrams/Contribution-Log)
 - [Meeting Notes](Artifacts/Meeting-Notes)
 - [Retrospectives](Artifacts/Retrospectives)
-- [Reports](Artifacts/Reports)
-- [Design/Mockups Guide](Artifacts/Design/Mockups-Guide)
+- [Mockups Guide](Artifacts/Design/Mockups-Guide)
 
 ## Resources
+
 - [Repositories](Resources/Repositories)
-- [References](Resources/References)
-- [Templates](Resources/Templates)
