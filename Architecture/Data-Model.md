@@ -3,6 +3,8 @@ title: Data-Model
 ---
 # Data Model
 
+> **ID Format:** All tables use `uuid` primary keys with `gen_random_uuid()` (ADR-009). Foreign keys to `auth.users(id)` are `uuid`. RLS policies use `auth.uid()` directly. See ADR-009 for details and the migration path to UUID v7.
+
 ## Overview
 The Qatu Marketplace data model is implemented in PostgreSQL. It uses a relational schema with JSONB columns for semi-structured data. Authentication data is managed by Supabase Auth in the `auth.users` table. Application-specific user data is stored in a `profiles` table that references `auth.users`.
 
