@@ -63,6 +63,7 @@ The following spikes are required by the project constraints:
 | SP-06 | Testing Framework | Which testing framework best fits the chosen backend and frontend stacks? |
 | SP-07 | Build Tool | Which build tool should we use for the frontend (Vite, esbuild, webpack, etc.)? |
 | SP-08 | CSS Framework | Which CSS framework should we use for the frontend? |
+| SP-09 | Database ID Format | Which primary key format should we use (UUID v4, UUID v7, BIGINT, ULID)? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.
