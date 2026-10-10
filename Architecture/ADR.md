@@ -84,3 +84,6 @@ The team adopts Bulma CSS. Tailwind CSS was rejected due to PostCSS configuratio
 
 ### ADR-009: Database ID Format
 The team adopts UUID v4 with `gen_random_uuid()` for all tables. UUID v7 was deferred due to the `pg_uuidv7` extension dependency. BIGINT was rejected for incompatibility with `auth.uid()` and enumeration risk. ULID was rejected due to third-party extension dependency. UUID v4 is natively compatible with Supabase Auth and RLS, requires no additional extensions, and provides a migration path to UUID v7 if performance requires it.
+
+### ADR-010: Image Storage
+The team adopts Supabase Storage with two public buckets (`avatars` and `product-images`). JPEG, PNG, and WebP are accepted for upload; WebP and AVIF are served via Supabase image transformation. Uploads are server-mediated via the Express API using the `SERVICE_ROLE_KEY`. RLS policies enforce owner-based write access for avatars and seller-based write access for product images. The database stores image paths, not full URLs.
