@@ -1343,6 +1343,201 @@ RLS policies on `storage.objects` follow the same pattern as the tables above.
 - **RLS in migrations:** Every migration that creates a table must enable RLS and add the policies defined in this document. Policies are part of the schema and must be versioned.
 - **Rollback:** Every migration must have a working `down` step.
 
+## DIAGRAM
+```mermaid
+erDiagram
+    AUTH_USERS ||--|| PROFILES : "1:1 identidad"
+    PROFILES ||--o{ USER_ROLES : "posee"
+    ROLES ||--o{ USER_ROLES : "asignado"
+    PROFILES |o--o{ USER_ROLES : "assigned_by"
+    
+    PROFILES ||--o{ SELLER_APPLICATIONS : "solicita"
+    PROFILES |o--o{ SELLER_APPLICATIONS : "reviewed_by"
+
+    CATEGORIES |o--o{ CATEGORIES : "subcategoría (parent_id)"
+    CATEGORIES |o--o{ PRODUCTS : "clasifica"
+    PROFILES ||--o{ PRODUCTS : "vende (seller_id)"
+    PRODUCTS ||--o{ PRODUCT_IMAGES : "galería"
+
+    PROFILES ||--o{ CART_ITEMS : "agrega"
+    PRODUCTS ||--o{ CART_ITEMS : "en_carrito"
+
+    PROFILES ||--o{ ORDERS : "compra (buyer_id)"
+    ORDERS ||--|{ ORDER_ITEMS : "contiene"
+    PRODUCTS |o--o{ ORDER_ITEMS : "referencia"
+    ORDERS ||--|| PAYMENTS : "1:1 transacción"
+
+    ORDERS ||--o{ RATINGS : "orden verificada"
+    PROFILES ||--o{ RATINGS : "califica (buyer_id)"
+    PRODUCTS |o--o{ RATINGS : "producto evaluado"
+    PROFILES |o--o{ RATINGS : "vendedor evaluado"
+
+    PROFILES ||--o{ CONVERSATIONS : "comprador"
+    PROFILES ||--o{ CONVERSATIONS : "vendedor"
+    PRODUCTS |o--o{ CONVERSATIONS : "tema"
+    CONVERSATIONS ||--|{ MESSAGES : "hilo"
+    PROFILES ||--o{ MESSAGES : "remitente"
+
+    PROFILES ||--o{ NOTIFICATIONS : "recibe"
+    PROFILES |o--o{ AUDIT_LOGS : "ejecuta (actor_id)"
+
+    AUTH_USERS {
+        uuid id PK
+        string email
+    }
+
+    PROFILES {
+        uuid id PK,FK "auth.users(id)"
+        string username UK
+        string full_name
+        string email
+        string avatar_path
+        string bio
+        string locale
+    }
+
+    ROLES {
+        smallint id PK
+        string name UK
+        string description
+    }
+
+    USER_ROLES {
+        uuid profile_id PK,FK
+        smallint role_id PK,FK
+        uuid assigned_by FK
+        timestamptz assigned_at
+    }
+
+    SELLER_APPLICATIONS {
+        uuid id PK
+        uuid profile_id FK
+        string business_name
+        string status
+        uuid reviewed_by FK
+        timestamptz reviewed_at
+    }
+
+    CATEGORIES {
+        uuid id PK
+        uuid parent_id FK
+        string name
+        string slug UK
+        boolean is_active
+        integer position
+    }
+
+    PRODUCTS {
+        uuid id PK
+        uuid seller_id FK
+        uuid category_id FK
+        string name
+        string slug
+        numeric price
+        integer stock
+        jsonb attributes
+        string state
+        numeric average_rating
+        integer ratings_count
+        tsvector search_vector
+        timestamptz deleted_at
+    }
+
+    PRODUCT_IMAGES {
+        uuid id PK
+        uuid product_id FK
+        string path
+        integer position
+    }
+
+    CART_ITEMS {
+        uuid id PK
+        uuid profile_id FK
+        uuid product_id FK
+        integer quantity
+        boolean saved_for_later
+    }
+
+    ORDERS {
+        uuid id PK
+        string order_number UK
+        uuid buyer_id FK
+        string status
+        numeric subtotal
+        numeric shipping_cost
+        numeric tax
+        numeric total
+        jsonb shipping_address
+    }
+
+    ORDER_ITEMS {
+        uuid id PK
+        uuid order_id FK
+        uuid product_id FK
+        string product_name
+        string product_image_path
+        integer quantity
+        numeric unit_price
+        numeric subtotal
+    }
+
+    PAYMENTS {
+        uuid id PK
+        uuid order_id FK,UK
+        numeric amount
+        string method
+        string status
+        jsonb metadata
+    }
+
+    RATINGS {
+        uuid id PK
+        uuid buyer_id FK
+        uuid order_id FK
+        uuid product_id FK
+        uuid seller_id FK
+        smallint rating
+        string title
+        string comment
+    }
+
+    CONVERSATIONS {
+        uuid id PK
+        uuid buyer_id FK
+        uuid seller_id FK
+        uuid product_id FK
+        timestamptz last_message_at
+    }
+
+    MESSAGES {
+        uuid id PK
+        uuid conversation_id FK
+        uuid sender_id FK
+        string content
+        timestamptz read_at
+        timestamptz deleted_at
+    }
+
+    NOTIFICATIONS {
+        uuid id PK
+        uuid profile_id FK
+        string type
+        string title
+        jsonb payload
+        timestamptz read_at
+    }
+
+    AUDIT_LOGS {
+        bigint id PK
+        uuid actor_id FK
+        string action
+        string entity_type
+        uuid entity_id
+        jsonb changes
+        inet ip_address
+    }
+```
+
 ## Future Extension Points
 
 The following extension points are reserved for future iterations. They are documented here to keep the data model stable and avoid disruptive migrations.
@@ -1378,3 +1573,4 @@ The following extension points are reserved for future iterations. They are docu
 - Supabase Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security
 - PostgreSQL Generated Columns: https://www.postgresql.org/docs/current/ddl-generated-columns.html
 - PostgreSQL Row Security Policies: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+
