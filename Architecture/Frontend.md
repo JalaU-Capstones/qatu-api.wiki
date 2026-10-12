@@ -3,6 +3,8 @@ title: Frontend
 ---
 # Frontend Architecture
 
+> **Design System:** The visual design system, including tokens, typography, colors, spacing, and component alignment with Bulma, is documented in [Architecture/UI-Design-System](Architecture/UI-Design-System). The Figma source is the authoritative reference for all visual decisions.
+
 ## Overview
 The Qatu Marketplace frontend is a Single Page Application (SPA) built with HTML, CSS, and Vanilla JavaScript. It follows the MVVM (Model-View-ViewModel) pattern and uses Vite as the build tool.
 
@@ -19,7 +21,7 @@ The Qatu Marketplace frontend is a Single Page Application (SPA) built with HTML
 | Pre-commit | Husky + lint-staged |
 | HTTP Client | Fetch API |
 | Routing | Lightweight client-side router (e.g., Navigo or custom) |
-| CSS Framework | Bulma CSS |
+| CSS Framework | Bulma CSS + Custom Tokens (ADR-008) |
 | State Management | Custom observable store or pub/sub pattern |
 
 ## MVVM Pattern
