@@ -64,10 +64,10 @@ The following User Stories are the **committed** Sprint 1 backlog. Selection is 
 
 | Story ID | Title | Estimate (SP) | Owner | Status | Priority |
 |----------|-------|---------------|-------|--------|----------|
-| US-01 | Buyer Registration | 3 | @Leotopo  | In progress | Must |
-| US-02 | Buyer Login | 2 | @agusmounier  | In progress | Must |
-| US-29 | CI/CD Pipeline | 5 | @Gadrilee  | In progress | Must |
-| US-30 | Automated Migrations | 3 | @CodeWithBotinaOficial  | In progress | Must |
+| US-01 | Buyer Registration | 3 | @Leotopo  | Done | Must |
+| US-02 | Buyer Login | 2 | @agusmounier  | Done | Must |
+| US-29 | CI/CD Pipeline | 5 | @Gadrilee  | Done | Must |
+| US-30 | Automated Migrations | 3 | @CodeWithBotinaOficial  | Done | Must |
 | **Total Committed** | | **13 SP** | | | |
 
 ### Stretch Stories
