@@ -74,9 +74,9 @@ The following User Stories are the **proposed** Sprint 2 backlog. Final commitme
 
 | Story ID | Title | Estimate (SP) | Owner | Priority |
 |----------|-------|---------------|-------|----------|
-| US-05 | Browse Catalog | 3 | TBD | Must |
-| US-06 | Search Products | 5 | TBD | Must |
-| US-07 | View Product Detail | 3 | TBD | Must |
+| US-05 | Browse Catalog | 3 | @CodeWithBotinaOficial | Must |
+| US-06 | Search Products | 5 | @Gadrilee | Must |
+| US-07 | View Product Detail | 3 | @agusmounier | Must |
 
 **Subtotal:** 11 SP
 
@@ -84,7 +84,7 @@ The following User Stories are the **proposed** Sprint 2 backlog. Final commitme
 
 | Story ID | Title | Estimate (SP) | Owner | Priority |
 |----------|-------|---------------|-------|----------|
-| US-24 | Input Validation | 5 | TBD | Must |
+| US-24 | Input Validation | 5 | @Leotopo | Must |
 | US-25 | Row Level Security Policies | 8 | TBD | Must |
 | US-26 | Rate Limiting and Secure Headers | 3 | TBD | Must |
 
