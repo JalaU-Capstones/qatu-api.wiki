@@ -107,12 +107,12 @@ The following setup tasks must be completed but are not counted as story points.
 
 | Task ID | Title | Estimate (hours) | Owner |
 |---------|-------|------------------|-------|
-| T-01 | Scaffold API repository (Onion Architecture folders, ESLint, Prettier, Vitest) | 2 | TBD |
-| T-02 | Scaffold client repository (Vite, MVVM folders, ESLint, Prettier, Jasmine) | 2 | TBD |
-| T-03 | Configure Supabase projects (dev, staging) and JWT secret | 1 | TBD |
-| T-04 | Configure GitLab CI/CD variables and protected branches | 1 | TBD |
-| T-05 | Create initial Wiki structure and pages | 2 | Alejandro |
-| T-06 | Configure GitLab labels, milestones, epics, and boards | 2 | Alejandro |
+| T-01 | Scaffold API repository (Onion Architecture folders, ESLint, Prettier, Vitest) | 2 | @CodeWithBotinaOficial |
+| T-02 | Scaffold client repository (Vite, MVVM folders, ESLint, Prettier, Jasmine) | 2 | @CodeWithBotinaOficial |
+| T-03 | Configure Supabase projects (dev, staging) and JWT secret | 1 | @CodeWithBotinaOficial |
+| T-04 | Configure GitLab CI/CD variables and protected branches | 1 | @CodeWithBotinaOficial |
+| T-05 | Create initial Wiki structure and pages | 2 | @CodeWithBotinaOficial |
+| T-06 | Configure GitLab labels, milestones, epics, and boards | 2 | @CodeWithBotinaOficial |
 
 These tasks are created as Issues in the appropriate repository with the `type::task` label and linked to the relevant epic.
 
