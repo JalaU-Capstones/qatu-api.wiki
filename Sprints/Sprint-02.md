@@ -145,11 +145,11 @@ The following tasks must be completed but are not counted as story points. They 
 
 | Task ID | Title | Estimate (hours) | Owner |
 |---------|-------|------------------|-------|
-| T-07 | Handover notes from Sprint 1 (Sprint 1 retrospective actions) | 1 | Alejandro |
+| T-07 | Handover notes from Sprint 1 (Sprint 1 retrospective actions) | 1 | @CodeWithBotinaOficial |
 | T-08 | Publish Sprint 2 Planning notes | 1 | Agustin |
-| T-09 | Update Wiki with Sprint 1 retrospective outcomes | 1 | Alejandro |
-| T-10 | Configure k6 scripts baseline for performance tests | 2 | TBD |
-| T-11 | Prepare mockups in Lovable for catalog screens (SC-04, SC-05, SC-06) | 3 | TBD |
+| T-09 | Update Wiki with Sprint 1 retrospective outcomes | 1 | @CodeWithBotinaOficial |
+| T-10 | Configure k6 scripts baseline for performance tests | 2 | @CodeWithBotinaOficial |
+| T-11 | Prepare mockups in Figma for catalog screens (SC-04, SC-05, SC-06) | 3 | @CodeWithBotinaOficial, @Gadrilee |
 
 These tasks are created as Issues in the appropriate repository with the `type::task` label.
 
@@ -274,7 +274,7 @@ This checklist ensures everything is ready before the Sprint 2 Planning ceremony
 - [ ] Confirm Sprint 1 Review notes are documented in `Artifacts/Meeting-Notes/Sprint-01-Review`.
 - [ ] Confirm Sprint 1 Retrospective notes are documented in `Artifacts/Retrospectives/Sprint-01-Retrospective`.
 - [ ] Confirm Sprint 1 outcomes (completed stories, carryover, velocity) are captured.
-- [ ] Verify Sprint 1 stories are moved to `status::done` in the Qatu - Kanban board.
+- [x] Verify Sprint 1 stories are moved to `status::done` in the Qatu - Kanban board.
 - [ ] Verify carryover stories (US-24, US-25 if applicable) remain in `status::todo` or `status::in-progress`.
 - [ ] Prepare the Sprint 2 Planning notes page in the Wiki: `Artifacts/Meeting-Notes/Sprint-02-Planning`.
 - [ ] Prepare the Sprint 2 Retrospective placeholder page: `Artifacts/Retrospectives/Sprint-02-Retrospective`.
