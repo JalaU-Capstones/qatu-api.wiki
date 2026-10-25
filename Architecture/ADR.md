@@ -23,6 +23,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-008 | CSS Framework | Accepted | 2026-10-08 |
 | ADR-009 | Database ID Format | Accepted | 2026-10-09 |
 | ADR-010 | Image Storage | Accepted | 2026-10-09 |
+| ADR-011 | Session Persistence | Accepted | 2026-10-24 |
 
 ## ADR Template
 
@@ -87,3 +88,6 @@ The team adopts UUID v4 with `gen_random_uuid()` for all tables. UUID v7 was def
 
 ### ADR-010: Image Storage
 The team adopts Supabase Storage with two public buckets (`avatars` and `product-images`). JPEG, PNG, and WebP are accepted for upload; WebP and AVIF are served via Supabase image transformation. Uploads are server-mediated via the Express API using the `SERVICE_ROLE_KEY`. RLS policies enforce owner-based write access for avatars and seller-based write access for product images. The database stores image paths, not full URLs.
+
+### ADR-011: Session Persistence
+The team adopts client-side `localStorage` persistence under the key `qatu.auth.session` for the MVP release. Cookies with `httpOnly`, `sessionStorage`, Supabase browser SDK, and server rehydration via `GET /v1/auth/me` were considered but rejected or deferred due to UX limitations, backend scope constraints in Sprint 3, and missing backend endpoints. Synchronous bootstrapping in `main.js` rehydrates `AuthStore` on load, preserving user profiles and roles across page reloads. A logout flow in `HeaderView` enables explicit session termination.

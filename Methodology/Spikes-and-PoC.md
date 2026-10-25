@@ -65,6 +65,7 @@ The following spikes are required by the project constraints:
 | SP-08 | CSS Framework | Which CSS framework should we use for the frontend? |
 | SP-09 | Database ID Format | Which primary key format should we use (UUID v4, UUID v7, BIGINT, ULID)? |
 | SP-10 | Image Storage | How should we store and serve product images and user avatars? |
+| SP-11 | Session Persistence | How should we persist frontend sessions across reloads and restarts? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.
