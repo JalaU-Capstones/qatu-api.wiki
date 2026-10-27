@@ -66,6 +66,7 @@ The following spikes are required by the project constraints:
 | SP-09 | Database ID Format | Which primary key format should we use (UUID v4, UUID v7, BIGINT, ULID)? |
 | SP-10 | Image Storage | How should we store and serve product images and user avatars? |
 | SP-11 | Session Persistence | How should we persist frontend sessions across reloads and restarts? |
+| SP-12 | Auth Session Strategy | How should we migrate the auth session from localStorage to HttpOnly cookies while preserving Supabase Auth? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

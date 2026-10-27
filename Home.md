@@ -42,6 +42,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-09: Database ID Format](Methodology/Spikes-and-PoC/SP-09-Database-ID-Format)
 - [SP-10: Image Storage](Methodology/Spikes-and-PoC/SP-10-Image-Storage)
 - [SP-11: Session Persistence](Methodology/Spikes-and-PoC/SP-11-Session-Persistence)
+- [SP-12: Auth Session Strategy](Methodology/Spikes-and-PoC/SP-12-Auth-Session-HttpOnly)
 
 ## Architecture
 
@@ -70,6 +71,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-009: Database ID Format](Architecture/ADR/ADR-009-Database-ID-Format)
 - [ADR-010: Image Storage](Architecture/ADR/ADR-010-Image-Storage)
 - [ADR-011: Session Persistence](Architecture/ADR/ADR-011-Session-Persistence)
+- [ADR-012: Auth Session (HttpOnly Cookies)](Architecture/ADR/ADR-012-Auth-Session-HttpOnly)
 
 ## Sprints
 

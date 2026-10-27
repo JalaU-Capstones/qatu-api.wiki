@@ -24,6 +24,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-009 | Database ID Format | Accepted | 2026-10-09 |
 | ADR-010 | Image Storage | Accepted | 2026-10-09 |
 | ADR-011 | Session Persistence | Accepted | 2026-10-24 |
+| ADR-012 | Auth Session (HttpOnly Cookies) | Accepted | 2026-10-27 |
 
 ## ADR Template
 
@@ -91,3 +92,6 @@ The team adopts Supabase Storage with two public buckets (`avatars` and `product
 
 ### ADR-011: Session Persistence
 The team adopts client-side `localStorage` persistence under the key `qatu.auth.session` for the MVP release. Cookies with `httpOnly`, `sessionStorage`, Supabase browser SDK, and server rehydration via `GET /v1/auth/me` were considered but rejected or deferred due to UX limitations, backend scope constraints in Sprint 3, and missing backend endpoints. Synchronous bootstrapping in `main.js` rehydrates `AuthStore` on load, preserving user profiles and roles across page reloads. A logout flow in `HeaderView` enables explicit session termination.
+
+### ADR-012: Auth Session (HttpOnly Cookies)
+The team migrates the auth session from `localStorage` bearer tokens to HttpOnly cookies set by the backend. Login and register endpoints set `access_token` and `refresh_token` cookies with `HttpOnly; Secure; SameSite=Strict`. New endpoints `GET /v1/auth/me`, `POST /v1/auth/logout`, and `POST /v1/auth/refresh` complete the flow. CSRF is mitigated with a double-submit cookie pattern. This supersedes the MVP decision in ADR-011 and closes the XSS token-exposure gap.
