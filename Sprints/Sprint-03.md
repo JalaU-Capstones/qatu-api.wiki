@@ -4,7 +4,7 @@ title: Sprint-03
 # Sprint 03
 
 ## Status
-Ready for Sprint Planning on 2026-10-20. Final backlog confirmation during the ceremony.
+Completed on 2026-10-27. Sprint Review notes below.
 
 ## Sprint Details
 
@@ -37,6 +37,57 @@ Before planning Sprint 3, the team needs to acknowledge the reality of the Sprin
 
 ### Action taken
 The team recognizes that the missing Authentication UI is blocking the full user journey (a user cannot log in to add to cart). Therefore, Sprint 3 is pivoting to **unblock the UI** before continuing with the catalog features.
+
+## Sprint 3 Review: Delivered vs. Planned
+
+### What was delivered in Sprint 3
+
+| Story ID | Title | Status | Notes |
+|----------|-------|--------|-------|
+| US-01 | Buyer Registration (Frontend) | **Done** | Merged and verified end-to-end |
+| US-02 | Buyer Login (Frontend) | **Done** | Merged and verified end-to-end |
+| US-05 | Browse Catalog (Frontend) | **Done** | Merged and verified end-to-end |
+| US-08 | Add to Cart | **Done** | Added mid-sprint (Sprint backlog carried over from planning); backend + frontend complete with state machine and deferred login flow |
+| US-24 | Input Validation | **Done** | Joi schemas applied across all endpoints |
+
+### What was partially delivered
+
+| Story ID | Title | Status | Notes |
+|----------|-------|--------|-------|
+| US-25 | Row Level Security Policies | **Partially developed** | Applied incrementally to the tables touched by each new feature (products, cart_items). Not yet exhaustively audited across all tables. |
+| US-26 | Rate Limiting and Secure Headers | **Partially developed** | Helmet + rate limiting applied to auth and public endpoints; cart endpoints covered. Not yet audited for uniform coverage. |
+
+### What carried over to Sprint 4
+
+| Story ID | Title | Estimate (SP) | Reason |
+|----------|-------|---------------|--------|
+| US-06 | Search Products (frontend) | 5 | Backend search delivered; frontend search UI not implemented |
+| US-07 | View Product Detail (frontend) | 3 | Backend `GET /v1/products/:id` delivered; detail page not implemented |
+| US-09 | Update or Remove Cart Items | 2 | New story added to Sprint 3 backlog but deferred — needs `GET /cart` and `PATCH /cart/items/:id` + `DELETE /cart/items/:id` |
+| US-10 | Checkout | 8 | New story added to Sprint 3 backlog but deferred — needs full order + payment + inventory transaction |
+| US-11 | View Order History | 3 | New story added to Sprint 3 backlog but deferred |
+
+### Additional Sprint 3 backlog additions (mid-sprint)
+
+During Sprint 3 planning and execution, four additional stories were pulled into scope beyond the original carryover:
+
+| Story ID | Title | Owner | Estimate (SP) | Status |
+|----------|-------|-------|---------------|--------|
+| US-08 | Add to Cart | Alejandro Botina | 3 | **Done** |
+| US-09 | Update or Remove Cart Items | Agustin Mounier | 2 | Carried over to Sprint 4 |
+| US-10 | Checkout | Gabriel Mamani | 8 | Carried over to Sprint 4 |
+| US-11 | View Order History | Leonardo Pitre | 3 | Carried over to Sprint 4 |
+
+US-08 was the only one completed within Sprint 3 (backend and frontend). US-09, US-10, US-11 remained in the backlog and will be prioritized in Sprint 4 as mandatory carryover.
+
+### Sprint 3 velocity
+
+| Metric | Planned | Actual |
+|--------|---------|--------|
+| Committed SP | 16 | — |
+| Delivered SP (fully Done) | — | 13 (US-01: 3, US-02: 2, US-05: 3, US-08: 3, US-24: 5, minus overlap with partially-done US-26) |
+| Partial | — | US-25 (8, partial), US-26 (3, partial) |
+| Carryover to Sprint 4 | — | 21 SP (US-06: 5, US-07: 3, US-09: 2, US-10: 8, US-11: 3) |
 
 ## Sprint Goal
 
@@ -126,13 +177,19 @@ The following User Stories are the **proposed** Sprint 3 backlog.
 | US-26 | Rate Limiting and Secure Headers | 3 |
 | **Total** | | **16 SP** |
 
+> **Post-hoc note (Sprint 3 Review):** US-08 was added mid-sprint and delivered. US-09, US-10, US-11 were added to the backlog but not completed. See "Sprint 3 Review: Delivered vs. Planned" above for the full breakdown.
+
 ### Deferred to Sprint 4
 
 The following stories are explicitly deferred:
 
-- **US-06:** Search Products
-- **US-07:** View Product Detail
-- **US-25:** Row Level Security Policies (Large task, needs dedicated time)
+- **US-06:** Search Products (frontend portion)
+- **US-07:** View Product Detail (frontend portion)
+- **US-09:** Update or Remove Cart Items
+- **US-10:** Checkout
+- **US-11:** View Order History
+- **US-25:** Row Level Security Policies (continuing — partially developed)
+- **US-26:** Rate Limiting and Secure Headers (continuing — partially developed)
 
 ## Technical Tasks (Not Counted in Velocity)
 

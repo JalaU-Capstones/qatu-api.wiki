@@ -41,6 +41,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-08: CSS Framework](Methodology/Spikes-and-PoC/SP-08-CSS-Framework)
 - [SP-09: Database ID Format](Methodology/Spikes-and-PoC/SP-09-Database-ID-Format)
 - [SP-10: Image Storage](Methodology/Spikes-and-PoC/SP-10-Image-Storage)
+- [SP-11: Session Persistence](Methodology/Spikes-and-PoC/SP-11-Session-Persistence)
 
 ## Architecture
 
@@ -68,10 +69,13 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-008: CSS Framework](Architecture/ADR/ADR-008-CSS-Framework)
 - [ADR-009: Database ID Format](Architecture/ADR/ADR-009-Database-ID-Format)
 - [ADR-010: Image Storage](Architecture/ADR/ADR-010-Image-Storage)
+- [ADR-011: Session Persistence](Architecture/ADR/ADR-011-Session-Persistence)
 
 ## Sprints
 
 - [Sprint 01](Sprints/Sprint-01)
+- [Sprint 02](Sprints/Sprint-02)
+- [Sprint 03](Sprints/Sprint-03)
 
 ## Artifacts
 
@@ -83,6 +87,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [C4 Contribution Log](Artifacts/Diagrams/Contribution-Log)
 - [Meeting Notes](Artifacts/Meeting-Notes)
 - [Retrospectives](Artifacts/Retrospectives)
+- [Sprint 1 Retrospective](Artifacts/Retrospectives/Sprint-01-Retrospective)
+- [Sprint 2 Retrospective](Artifacts/Retrospectives/Sprint-02-Retrospective)
 - [Mockups Guide](Artifacts/Design/Mockups-Guide)
 
 ## Resources
