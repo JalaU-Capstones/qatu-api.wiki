@@ -171,6 +171,89 @@ Scenario: Update with invalid data
 
 ---
 
+### US-35: Auth Session Refactor (HttpOnly Cookies)
+
+**As a** security-conscious developer, **I want** the authentication session to use HttpOnly cookies instead of `localStorage` **so that** XSS attacks cannot exfiltrate the session token, and so that the platform meets pre-release security standards.
+
+**Priority:** Must
+**Estimate:** 5 SP
+**Epic:** EP-01
+**Repository:** api, client
+
+**Acceptance Criteria:**
+
+```gherkin
+Scenario: Login sets HttpOnly cookie
+  Given I am a registered buyer on the login page
+  When I submit valid credentials
+  Then the backend responds with Set-Cookie headers containing the access and refresh tokens
+  And the cookies are HttpOnly, Secure, and SameSite=Strict (or Lax)
+  And no token is exposed in the JSON response body
+  And the frontend stores no token in localStorage or sessionStorage
+
+Scenario: Authenticated requests use the cookie
+  Given I am authenticated with a valid HttpOnly cookie
+  When I make a request to a protected endpoint
+  Then the browser automatically includes the cookie
+  And the backend extracts the token from the cookie instead of the Authorization header
+  And the request succeeds with the correct user identity
+
+Scenario: Access token refresh
+  Given my access token has expired
+  And my refresh token is still valid
+  When I make a request to a protected endpoint
+  Then the backend returns 401 with a REFRESH_REQUIRED code
+  And the frontend calls POST /v1/auth/refresh
+  And the backend issues new access and refresh cookies
+  And the original request is retried automatically
+
+Scenario: Logout clears the session
+  Given I am authenticated with a valid HttpOnly cookie
+  When I call POST /v1/auth/logout
+  Then the backend invalidates the session on Supabase
+  And the response clears both cookies (Set-Cookie with Max-Age=0)
+  And subsequent requests to protected endpoints return 401
+
+Scenario: Current user endpoint
+  Given I have a valid HttpOnly cookie
+  When I call GET /v1/auth/me
+  Then I receive my user profile and roles
+  And the response contains no token (the token lives only in the cookie)
+
+Scenario: Cookie flags are enforced
+  Given a response that sets a session cookie
+  Then the cookie has HttpOnly; Secure; SameSite=Strict; Path=/
+  And the cookie value is not readable from document.cookie
+```
+
+**Technical Notes:**
+- Backend: add `POST /v1/auth/logout`, `GET /v1/auth/me`, `POST /v1/auth/refresh` endpoints.
+- Backend: replace `authMiddleware` bearer-token extraction with cookie-based extraction (with a fallback to Bearer for backward compatibility during migration).
+- Frontend: remove `localStorage` usage from `authStore` (or repurpose it for non-sensitive UI state).
+- Frontend: use `credentials: 'include'` on all authenticated requests (`apiFetch` helper).
+- Frontend: automatically call `/refresh` on 401 with `REFRESH_REQUIRED` (retry once, then redirect to `/login`).
+- Requires CORS update: `Access-Control-Allow-Credentials: true` + specific origin (no wildcard).
+- CSRF protection required: either double-submit cookie or Origin/Referer validation.
+- See ADR-012 for the decision rationale and SP-12 for the design analysis.
+
+**Definition of Done:**
+- Code reviewed and merged.
+- Unit tests pass (backend + frontend).
+- Integration test with a real browser (Puppeteer) verifying the full login → refresh → logout cycle.
+- Cookie flags verified in DevTools (HttpOnly, Secure, SameSite).
+- No token present in `localStorage`, `sessionStorage`, or JSON response bodies.
+- OWASP Top 10 CSRF + XSS mitigations verified.
+- API documentation (OpenAPI) updated with the new endpoints and cookie security scheme.
+- Wiki updated with ADR-012 and SP-12.
+
+**References:**
+- [ADR-012: Auth Session Strategy](../Architecture/ADR/ADR-012-Auth-Session-HttpOnly)
+- [SP-12: Auth Session Spike](../Methodology/Spikes-and-PoC/SP-12-Auth-Session-HttpOnly)
+- [ADR-003: Authentication Provider](../Architecture/ADR/ADR-003-Authentication-Provider)
+- [ADR-011: Session Persistence](../Architecture/ADR/ADR-011-Session-Persistence) — this story supersedes ADR-011's MVP decision
+
+---
+
 ## EP-02: Product Catalog and Search
 
 ### US-05: Browse Catalog
@@ -1186,7 +1269,7 @@ Scenario: Integration tests in CI
 
 | Epic | Stories | Total SP |
 |------|---------|----------|
-| EP-01: Authentication and User Management | 4 | 13 |
+| EP-01: Authentication and User Management | 5 | 18 |
 | EP-02: Product Catalog and Search | 3 | 11 |
 | EP-03: Shopping Cart and Checkout | 3 | 13 |
 | EP-04: Order Management | 3 | 11 |
@@ -1200,7 +1283,7 @@ Scenario: Integration tests in CI
 | EP-12: Infrastructure and DevOps | 2 | 8 |
 | EP-13: Documentation and API Contract | 2 | 7 |
 | EP-14: Testing and Quality | 2 | 16 |
-| **Total** | **34** | **154** |
+| **Total** | **35** | **159** |
 
 *Note: Total story points will be refined during Sprint Planning. Some stories may be split further if they exceed 8 SP.*
 

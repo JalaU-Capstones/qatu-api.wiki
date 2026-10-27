@@ -76,6 +76,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Sprint 01](Sprints/Sprint-01)
 - [Sprint 02](Sprints/Sprint-02)
 - [Sprint 03](Sprints/Sprint-03)
+- [Sprint 04](Sprints/Sprint-04)
 
 ## Artifacts
 
