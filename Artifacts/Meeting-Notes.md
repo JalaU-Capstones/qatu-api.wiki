@@ -94,12 +94,12 @@ Set up the project foundation and deliver the first vertical slice of authentica
 
 | Story ID | Title | Estimate (SP) | Owner |
 |----------|-------|---------------|-------|
-| US-01 | Buyer Registration | 3 | TBD |
-| US-02 | Buyer Login | 2 | TBD |
-| US-24 | Input Validation | 5 | TBD |
-| US-25 | Row Level Security Policies | 8 | TBD |
-| US-29 | CI/CD Pipeline | 5 | TBD |
-| US-30 | Automated Migrations | 3 | TBD |
+| US-01 | Buyer Registration | 3 | @Leotopo  |
+| US-02 | Buyer Login | 2 | @agusmounier  |
+| US-24 | Input Validation | 5 | @Gadrilee  |
+| US-25 | Row Level Security Policies | 8 | @Gadrilee  |
+| US-29 | CI/CD Pipeline | 5 | @CodeWithBotinaOficial, @Gadrilee |
+| US-30 | Automated Migrations | 3 | @CodeWithBotinaOficial |
 
 **Total Proposed:** 26 SP
 
