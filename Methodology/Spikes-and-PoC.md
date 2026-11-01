@@ -67,6 +67,8 @@ The following spikes are required by the project constraints:
 | SP-10 | Image Storage | How should we store and serve product images and user avatars? |
 | SP-11 | Session Persistence | How should we persist frontend sessions across reloads and restarts? |
 | SP-12 | Auth Session Strategy | How should we migrate the auth session from localStorage to HttpOnly cookies while preserving Supabase Auth? |
+| SP-13 | OAuth Social Login | How should Google OAuth via Supabase hand off to the HttpOnly cookie session? |
+| SP-14 | Message Broker Reliability | How should RabbitMQ events be persisted, retried, deduplicated, and dead-lettered? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

@@ -49,7 +49,7 @@ See [Sprint 3](Sprints/Sprint-03) for the full review.
 | US-06 | Search Products (frontend) | 5 | Feature | Backend delivered. Frontend search UI + filter integration not implemented. |
 | US-07 | View Product Detail (frontend) | 3 | Feature | Backend `GET /v1/products/:id` delivered. Detail page not implemented. |
 | US-09 | Update or Remove Cart Items | 2 | Feature | Needs `GET /cart` frontend integration (backend `PATCH`/`DELETE` already exist) |
-| US-10 | Checkout | 8 | Feature | Full checkout transaction (order + items + payment + inventory) |
+| US-10 | Checkout | 8 | Feature | Full checkout transaction (order + items + payment + inventory) — see [SP-14](Methodology/Spikes-and-PoC/SP-14-Message-Broker), [ADR-014](Architecture/ADR/ADR-014-Message-Broker), [Checkout-and-Messaging](Architecture/Checkout-and-Messaging). |
 | US-11 | View Order History | 3 | Feature | Needs `GET /orders` integration |
 
 **Total carryover estimate:** 21 SP
@@ -69,7 +69,7 @@ These stories were partially delivered in previous sprints. Sprint 4 completes t
 
 | Story ID | Title | Estimate (SP) | Priority | Notes |
 |----------|-------|---------------|----------|-------|
-| US-03 | Social Login | 5 | Could | Google OAuth via Supabase. Deferred from Sprint 1. |
+| US-03 | Social Login | 5 | Could | Google OAuth via Supabase. Deferred from Sprint 1 — see [SP-13](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login), [ADR-013](Architecture/ADR/ADR-013-OAuth-Social-Login), [OAuth-Flow](Architecture/OAuth-Flow). |
 | US-04 | Profile Management | 3 | Should | View/edit profile. Deferred from Sprint 1. |
 
 Both are pending stories from the original backlog and complete the EP-01 Authentication epic.

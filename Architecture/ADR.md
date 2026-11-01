@@ -25,6 +25,8 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-010 | Image Storage | Accepted | 2026-10-09 |
 | ADR-011 | Session Persistence | Accepted | 2026-10-24 |
 | ADR-012 | Auth Session (HttpOnly Cookies) | Accepted | 2026-10-27 |
+| ADR-013 | OAuth Social Login | Accepted | 2026-10-31 |
+| ADR-014 | Message Broker (RabbitMQ + Transactional Outbox) | Accepted | 2026-10-31 |
 
 ## ADR Template
 

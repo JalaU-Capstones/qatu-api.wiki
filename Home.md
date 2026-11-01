@@ -5,6 +5,15 @@ title: Home
 
 This Wiki documents the software development lifecycle for the Qatu Marketplace capstone project at Jala University.
 
+## Documentation added in Sprint 4
+
+- [SP-13: OAuth Social Login](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login) — spike for US-03
+- [ADR-013: OAuth Social Login](Architecture/ADR/ADR-013-OAuth-Social-Login) — decision (Accepted)
+- [OAuth-Flow](Architecture/OAuth-Flow) — implementation guide for US-03 (Pattern A: frontend-mediated)
+- [SP-14: Message Broker](Methodology/Spikes-and-PoC/SP-14-Message-Broker) — spike for US-10
+- [ADR-014: Message Broker](Architecture/ADR/ADR-014-Message-Broker) — decision (Accepted; extends ADR-004)
+- [Checkout-and-Messaging](Architecture/Checkout-and-Messaging) — implementation guide for US-10 (transactional outbox)
+
 ## Project
 
 - [Overview](Project/Overview)
