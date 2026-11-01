@@ -17,6 +17,8 @@ The challenge: **OAuth is initiated in the browser**, but the session must end u
 
 Spike SP-13 evaluated four options: frontend-mediated (Pattern A), fully backend-mediated (Pattern B), implicit flow, and custom OAuth client. Only Pattern A and Pattern B were viable; Pattern A was selected for the MVP given Sprint 4's timebox.
 
+> **Note on US-03's original technical notes:** The user story (see `Artifacts/User-Stories`) says "Backend: No additional endpoint; JWT is verified as usual." That assumption predates ADR-012. Under the HttpOnly cookie contract, the frontend cannot simply keep the OAuth-issued token — it must be transferred to backend-managed cookies. A single handoff endpoint (`POST /v1/auth/oauth/exchange`) is required. This is a contract change to `auth.yaml` and requires the companion backend MR before frontend implementation. See the full implementation guide at [`OAuth-Flow.md`](../OAuth-Flow).
+
 ## Decision
 
 **The team adopts Pattern A: frontend-mediated Supabase OAuth with immediate token handoff and SDK session cleanup.**
@@ -60,12 +62,24 @@ Spike SP-13 evaluated four options: frontend-mediated (Pattern A), fully backend
   );
   ```
 - **New backend endpoint `POST /v1/auth/oauth/exchange`:**
-  - Body: `{ access_token: string }`
-  - Verifies via `supabase.auth.getUser(access_token)`.
-  - On valid user → `setSessionCookies(res, { accessToken, refreshToken, csrfToken })`. Note: the access token is the same one Supabase issued; we do NOT re-issue.
-  - **Refresh token** must come from `supabase.auth.refreshSession()` or the OAuth callback response — verify the concrete mechanism during implementation. If the SDK session has a `refresh_token` available at exchange time, use it; if not, issue a `signOut` and let the user re-login on next access.
-  - Rate-limited: 10 requests/min/IP.
-  - Error handling: 401 on invalid token; 429 on rate limit; 500 on unexpected.
+  - Body: `{ access_token: string, refresh_token: string }` — both required.
+    Both fields are available client-side after the Supabase PKCE exchange
+    (`session.access_token` and `session.refresh_token`).
+  - Verifies `access_token` via `supabase.auth.getUser(access_token)` — reuses
+    the `authMiddleware` logic, no new Supabase call path.
+  - On valid user → `setSessionCookies(res, { accessToken, refreshToken, csrfToken })`
+    using the values from the request body. Do NOT re-issue tokens — Supabase
+    already issued them, and the backend must trust only what `getUser` returns.
+  - Returns `{ data: { user, profile, roles }, meta: { timestamp } }` — identical
+    shape to `/auth/login`. The frontend reuses `authStore.setSession`.
+  - Rate-limited: dedicated `oauthExchangeLimiter`, 10 req/min/IP.
+  - CSRF: exempt — matches the `/auth/*` prefix in `csrfMiddleware`. No config
+    change needed.
+  - Error codes:
+    - `400 VALIDATION_ERROR` — missing or invalid `access_token` / `refresh_token`
+    - `401 UNAUTHORIZED` — Supabase rejects the access token
+    - `429 TOO_MANY_REQUESTS` — rate limit
+    - `500 INTERNAL_SERVER_ERROR` — unexpected
 - **Field mapping (from Google user_metadata):**
   - `email` ✅ — from `user.email`
   - `full_name` ✅ — from `user.user_metadata.full_name` or `user.user_metadata.name`
@@ -123,7 +137,15 @@ The OAuth redirect flow has no AJAX. The only Ajax call is `/oauth/exchange`, wh
 
 - **~500ms token-in-JS window** during the handoff. An XSS in that window could steal the token. Mitigations: (a) CSP from `helmet` on the backend, (b) the token is immediately superseded by cookies, (c) the token TTL is 1h. Documented in SP-13. Phase 3 path: fully backend-mediated OAuth (Pattern B).
 - **`username` requires a fallback** in the trigger. Adds a small schema/trigger change.
-- **`refresh_token` availability at exchange time** depends on Supabase SDK internals. If the SDK session doesn't expose the refresh token client-side, the backend may need to trigger `supabase.auth.admin.refreshSession` or accept that cookies are short-lived (1h access, no long refresh). Verify during implementation. If `refresh_token` is unavailable, the fallback is: the user re-authenticates via `/oauth/exchange` when the access token expires (via the boot `/me` + `/auth/refresh` cycle that already exists — but `/auth/refresh` needs a refresh token in the cookie. If it's absent, `/me` will fail with `REFRESH_REQUIRED` at TTL — prompting a re-login). This is acceptable for the MVP; US-04 profile flow will smooth it further.
+- **`refresh_token` exposure in the request body:** the frontend sends both
+  `access_token` and `refresh_token` to `/oauth/exchange` over HTTPS. Both
+  transit through JS for ~500ms during the handoff (same window as the access
+  token). This is a strict subset of the ~500ms window already documented above
+  and does not increase the token's exposure duration. Mitigations: HTTPS is
+  required in prod (`secure: true` cookie flag), `helmet` enforces CSP on the
+  frontend, and `/oauth/exchange` is rate-limited to 10 req/min/IP to prevent
+  brute-force replay. If the window is ever deemed unacceptable, Pattern B
+  (Phase 3 evolution) closes it entirely.
 - **Two Supabase projects** (dev + prod) require separate Google OAuth clients. Slightly more ops work.
 
 ### Neutral
@@ -157,6 +179,7 @@ When the team decides to eliminate the ~500ms token-in-JS window:
 This is documented in the ADR so future maintainers know the compromise exists and the path forward.
 
 ## References
+- [OAuth Flow Implementation Guide](../OAuth-Flow) — step-by-step guide for US-03 implementation
 - [Spike SP-13: OAuth Social Login](../../Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login)
 - [ADR-003: Authentication Provider](ADR-003-Authentication-Provider)
 - [ADR-012: Auth Session (HttpOnly Cookies)](ADR-012-Auth-Session-HttpOnly)
