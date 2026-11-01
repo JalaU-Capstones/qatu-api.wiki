@@ -138,7 +138,7 @@ create unique index idx_notifications_event_id on public.notifications (event_id
 
 | Var | Dev | Prod |
 |---|---|---|
-| `RABBITMQ_URL` | `******localhost:5672` | `amqps://<user>:<pass>@<host>/qatu-prod` (TLS) |
+| `RABBITMQ_URL` | `amqp://guest:guest@localhost:5672` | `amqps://<user>:<pass>@<host>/qatu-prod` (TLS) |
 | `RABBITMQ_VHOST` | `qatu-dev` | `qatu-prod` |
 | `RABBITMQ_EXCHANGE` | `qatu.events` | `qatu.events` |
 | `RABBITMQ_NOTIFICATIONS_QUEUE` | `qatu.notifications` | `qatu.notifications` |

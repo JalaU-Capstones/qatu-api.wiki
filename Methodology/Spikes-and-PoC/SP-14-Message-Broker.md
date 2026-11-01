@@ -149,7 +149,7 @@ create unique index idx_notifications_event_id
   - Volume: `rabbitmq-data` for persistence.
 - Backend env:
   ```env
-  RABBITMQ_URL=******localhost:5672
+  RABBITMQ_URL=amqp://guest:guest@localhost:5672
   RABBITMQ_VHOST=qatu-dev
   RABBITMQ_EXCHANGE=qatu.events
   RABBITMQ_NOTIFICATIONS_QUEUE=qatu.notifications
