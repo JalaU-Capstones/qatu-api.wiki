@@ -497,6 +497,8 @@ $$;
 
 Creates a `profiles` row and assigns the `buyer` role after a new user signs up via Supabase Auth.
 
+> **Note:** The `handle_new_user` trigger was updated in Sprint 4 to support OAuth signups. It sanitizes the email prefix (removing dots, plus signs, etc.) and truncates it to ensure the generated username always fits the `^[a-zA-Z0-9_]{3,30}$` constraint.
+
 ```sql
 create or replace function public.handle_new_user()
 returns trigger
@@ -505,20 +507,28 @@ security definer
 set search_path = public
 as $$
 declare
+  username_source text;
   base_username text;
   candidate_username text;
   suffix integer := 0;
   buyer_role_id smallint;
 begin
-  base_username := coalesce(
-    new.raw_user_meta_data->>'username',
-    'user_' || substring(replace(new.id::text, '-', '') from 1 for 10)
+  username_source := coalesce(
+    nullif(new.raw_user_meta_data->>'username', ''),
+    split_part(coalesce(new.email, ''), '@', 1)
   );
+  base_username := regexp_replace(username_source, '[^a-zA-Z0-9_]', '', 'g');
+
+  if length(base_username) < 3 then
+    base_username := 'user_' || substring(replace(new.id::text, '-', '') from 1 for 10);
+  end if;
+
+  base_username := left(base_username, 20);
   candidate_username := base_username;
 
   while exists (select 1 from public.profiles where lower(username) = lower(candidate_username)) loop
     suffix := suffix + 1;
-    candidate_username := base_username || '_' || suffix::text;
+    candidate_username := left(base_username, 20 - length(suffix::text) - 1) || '_' || suffix::text;
   end loop;
 
   insert into public.profiles (id, username, full_name, email, avatar_path)
@@ -1573,4 +1583,3 @@ The following extension points are reserved for future iterations. They are docu
 - Supabase Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security
 - PostgreSQL Generated Columns: https://www.postgresql.org/docs/current/ddl-generated-columns.html
 - PostgreSQL Row Security Policies: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
-

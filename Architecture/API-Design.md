@@ -25,11 +25,11 @@ During development: `http://localhost:3000/v1`
 The API version is included in the URL path (`/v1`). Breaking changes will result in a new version (`/v2`). Non-breaking changes (additive) are introduced without changing the version.
 
 ## Authentication
-All protected endpoints require a valid JWT issued by Supabase Auth. The token is sent in the `Authorization` header:
+Protected endpoints authenticate with the Supabase Auth session stored in backend-set cookies. The `access_token` and `refresh_token` cookies are HttpOnly; state-changing requests also send the readable `csrf_token` cookie value in the `X-CSRF-Token` header. During migration, the backend also accepts a bearer token in the `Authorization` header as a transitional fallback (ADR-012):
 ```http
 Authorization: Bearer <jwt>
 ```
-Public endpoints (e.g., product catalog, registration, login) do not require authentication.
+Public endpoints (e.g., product catalog, registration, login, and OAuth exchange) do not require an existing session.
 
 ## Authorization
 Authorization is enforced at the database level using PostgreSQL Row Level Security (RLS). The API layer validates the JWT and passes the user context to the database, where RLS policies determine which rows are accessible. This ensures that even if an endpoint is misconfigured, data access remains restricted.
@@ -40,9 +40,16 @@ Authorization is enforced at the database level using PostgreSQL Row Level Secur
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
 | POST | /auth/register | Register a new user | No |
-| POST | /auth/login | Login and receive JWT | No |
-| POST | /auth/logout | Logout (client-side token discard) | Yes |
+| POST | /auth/login | Login and set session cookies | No |
+| POST | /auth/logout | Invalidate session and clear cookies | Yes |
 | GET | /auth/me | Get current user profile | Yes |
+
+### `POST /v1/auth/oauth/exchange`
+- **Description:** Handles the OAuth token handoff from the frontend after a Google login. Verifies the Supabase access token, sets the HttpOnly session cookies, and returns the user profile.
+- **Request Body:** `{ access_token: string, refresh_token: string }`
+- **Response:** `{ data: { user, profile, roles }, meta }`
+- **Security:** Public endpoint (the token in the body is the authentication). Rate-limited to 10 req/min/IP.
+- **Cookies:** Sets `access_token`, `refresh_token`, and `csrf_token`.
 
 ### Profiles
 | Method | Endpoint | Description | Auth Required |
