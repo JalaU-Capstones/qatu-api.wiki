@@ -59,13 +59,13 @@ The team recognizes that the missing Authentication UI is blocking the full user
 
 ### What carried over to Sprint 4
 
-| Story ID | Title | Estimate (SP) | Reason |
-|----------|-------|---------------|--------|
-| US-06 | Search Products (frontend) | 5 | Backend search delivered; frontend search UI not implemented |
-| US-07 | View Product Detail (frontend) | 3 | Backend `GET /v1/products/:id` delivered; detail page not implemented |
-| US-09 | Update or Remove Cart Items | 2 | New story added to Sprint 3 backlog but deferred — needs `GET /cart` and `PATCH /cart/items/:id` + `DELETE /cart/items/:id` |
-| US-10 | Checkout | 8 | New story added to Sprint 3 backlog but deferred — needs full order + payment + inventory transaction |
-| US-11 | View Order History | 3 | New story added to Sprint 3 backlog but deferred |
+| Story ID | Title | Estimate (SP) | Current Status |
+|----------|-------|---------------|----------------|
+| US-06 | Search Products (frontend) | 5 | **Done** |
+| US-07 | View Product Detail (frontend) | 3 | **Done** |
+| US-09 | Update or Remove Cart Items | 2 | **Done** |
+| US-10 | Checkout | 8 | Backend in Review, Frontend pending |
+| US-11 | View Order History | 3 | **Done** |
 
 ### Additional Sprint 3 backlog additions (mid-sprint)
 
@@ -74,9 +74,9 @@ During Sprint 3 planning and execution, four additional stories were pulled into
 | Story ID | Title | Owner | Estimate (SP) | Status |
 |----------|-------|-------|---------------|--------|
 | US-08 | Add to Cart | Alejandro Botina | 3 | **Done** |
-| US-09 | Update or Remove Cart Items | Agustin Mounier | 2 | Carried over to Sprint 4 |
-| US-10 | Checkout | Gabriel Mamani | 8 | Carried over to Sprint 4 |
-| US-11 | View Order History | Leonardo Pitre | 3 | Carried over to Sprint 4 |
+| US-09 | Update or Remove Cart Items | Agustin Mounier | 2 | **Done** |
+| US-10 | Checkout | Gabriel Mamani | 8 | Backend in Review, Frontend pending |
+| US-11 | View Order History | Leonardo Pitre | 3 | **Done** |
 
 US-08 was the only one completed within Sprint 3 (backend and frontend). US-09, US-10, US-11 remained in the backlog and will be prioritized in Sprint 4 as mandatory carryover.
 

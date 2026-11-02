@@ -4,7 +4,7 @@ title: Sprint-02
 # Sprint 02
 
 ## Status
-Ready for Sprint Planning on 2026-10-13. Final backlog confirmation during the ceremony.
+Completed on 2026-10-20. Current story status: US-05, US-06, US-07, and US-24 are **Done**.
 
 ## Sprint Details
 
@@ -39,7 +39,7 @@ The following items may carry over from Sprint 1 depending on the outcome of the
 
 | Story ID | Title | Estimate (SP) | Reason |
 |----------|-------|---------------|--------|
-| US-24 | Input Validation | 5 | Stretch story in Sprint 1; likely deferred |
+| US-24 | Input Validation | 5 | **Done** — completed in Sprint 3 |
 | US-25 | Row Level Security Policies | 8 | Stretch story in Sprint 1; likely deferred |
 
 These stories are prioritized in Sprint 2 if not completed. If both carry over, they consume 13 SP of the sprint capacity.

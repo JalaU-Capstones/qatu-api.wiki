@@ -4,7 +4,7 @@ title: Sprint-01
 # Sprint 01
 
 ## Status
-Ready for Sprint Planning. Final backlog confirmation will occur during the Sprint Planning ceremony on 2026-10-06.
+Completed on 2026-10-13. Current story status: US-01, US-02, US-24, US-29, and US-30 are **Done**.
 
 ## Sprint Details
 
@@ -76,7 +76,7 @@ If capacity permits, the following stories may be pulled into Sprint 1 during th
 
 | Story ID | Title | Estimate (SP) | Priority | Notes |
 |----------|-------|---------------|----------|-------|
-| US-24 | Input Validation | 5 | Must | Pull only if committed stories are complete and passing DoD |
+| US-24 | Input Validation | 5 | Must | **Done** — delivered in Sprint 3 |
 | US-25 | Row Level Security Policies | 8 | Must | Recommended for Sprint 2 instead |
 
 **Deferred to Sprint 2:**

@@ -4,7 +4,7 @@ title: Sprint-04
 # Sprint 04
 
 ## Status
-Ready for Sprint Planning on 2026-10-27. Final backlog confirmation during the ceremony.
+In Progress. US-06, US-07, US-09, US-11, and US-35 are **Done**; US-10 backend is in review and frontend is pending; US-03 is in planning; US-04 is in development.
 
 ## Sprint Details
 
@@ -44,13 +44,13 @@ See [Sprint 3](Sprints/Sprint-03) for the full review.
 
 ## Carryover from Sprint 3
 
-| Story ID | Title | Estimate (SP) | Type | Reason |
+| Story ID | Title | Estimate (SP) | Type | Status |
 |----------|-------|---------------|------|--------|
-| US-06 | Search Products (frontend) | 5 | Feature | Backend delivered. Frontend search UI + filter integration not implemented. |
-| US-07 | View Product Detail (frontend) | 3 | Feature | Backend `GET /v1/products/:id` delivered. Detail page not implemented. |
-| US-09 | Update or Remove Cart Items | 2 | Feature | Needs `GET /cart` frontend integration (backend `PATCH`/`DELETE` already exist) |
-| US-10 | Checkout | 8 | Feature | Full checkout transaction (order + items + payment + inventory) — see [SP-14](Methodology/Spikes-and-PoC/SP-14-Message-Broker), [ADR-014](Architecture/ADR/ADR-014-Message-Broker), [Checkout-and-Messaging](Architecture/Checkout-and-Messaging). |
-| US-11 | View Order History | 3 | Feature | Needs `GET /orders` integration |
+| US-06 | Search Products (frontend) | 5 | Feature | **Done** |
+| US-07 | View Product Detail (frontend) | 3 | Feature | **Done** |
+| US-09 | Update or Remove Cart Items | 2 | Feature | **Done** |
+| US-10 | Checkout | 8 | Feature | Backend in Review, Frontend pending |
+| US-11 | View Order History | 3 | Feature | **Done** |
 
 **Total carryover estimate:** 21 SP
 
@@ -67,14 +67,16 @@ These stories were partially delivered in previous sprints. Sprint 4 completes t
 
 ## New Features (Sprint 4)
 
-| Story ID | Title | Estimate (SP) | Priority | Notes |
-|----------|-------|---------------|----------|-------|
-| US-03 | Social Login | 5 | Could | Google OAuth via Supabase. Deferred from Sprint 1 — see [SP-13](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login), [ADR-013](Architecture/ADR/ADR-013-OAuth-Social-Login), [OAuth-Flow](Architecture/OAuth-Flow). |
-| US-04 | Profile Management | 3 | Should | View/edit profile. Deferred from Sprint 1. |
+| Story ID | Title | Estimate (SP) | Priority | Status |
+|----------|-------|---------------|----------|--------|
+| US-03 | Social Login | 5 | Could | In Planning — Google OAuth via Supabase. See [SP-13](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login), [ADR-013](Architecture/ADR/ADR-013-OAuth-Social-Login), [OAuth-Flow](Architecture/OAuth-Flow). |
+| US-04 | Profile Management | 3 | Should | In Development — view/edit profile. |
 
-Both are pending stories from the original backlog and complete the EP-01 Authentication epic.
+These stories complete the EP-01 Authentication epic.
 
 ## New Technical Story — Auth Session Refactor
+
+**Current status: Done.**
 
 | Story ID | Title | Estimate (SP) | Priority | Notes |
 |----------|-------|---------------|----------|-------|
