@@ -58,6 +58,7 @@ By the end of Sprint 5, the team will have:
 
 ## Technical Notes & Dependencies
 - **OAuth / Account Management:** The decision in ADR-015 means US-04 (Profile) will only handle profile fields, not account linking. No extra UI is needed.
+- **US-04 (Profile):** Includes editing `full_name`, `bio`, `locale`, and `avatar_path` via `PATCH /v1/profiles/me`. It ALSO requires a new endpoint `PATCH /v1/auth/password` (see ADR-015 addendum) to handle password changes securely without exposing JWTs to the frontend.
 - **US-10 (Checkout):** Requires backend to be merged. Frontend needs to integrate the `/v1/orders` endpoint and the `?include=product` cart flow.
 - **US-14 / US-15:** Requires a new `Admin` view. The team should leverage the `.q-btn` and `.q-glass-panel` design system.
 

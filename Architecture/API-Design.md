@@ -51,11 +51,17 @@ Authorization is enforced at the database level using PostgreSQL Row Level Secur
 - **Security:** Public endpoint (the token in the body is the authentication). Rate-limited to 10 req/min/IP.
 - **Cookies:** Sets `access_token`, `refresh_token`, and `csrf_token`.
 
+### `PATCH /v1/auth/password`
+- **Description:** Allows an authenticated user to change their password. Required because the frontend cannot use the Supabase SDK directly (the session is in HttpOnly cookies).
+- **Request Body:** `{ current_password: string, new_password: string }`
+- **Security:** Requires authentication (session cookie). The backend verifies the `current_password` using Supabase Auth before updating to `new_password`.
+- **Response:** `200 OK` or `401 Unauthorized` (if current password is wrong).
+
 ### Profiles
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
 | GET | /profiles/:id | Get public profile | No |
-| PATCH | /profiles/me | Update own profile | Yes |
+| PATCH | /profiles/me | Update own profile (full_name, bio, locale, avatar_path) | Yes |
 
 ### Seller Applications
 | Method | Endpoint | Description | Auth Required |
