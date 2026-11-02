@@ -69,6 +69,7 @@ The following spikes are required by the project constraints:
 | SP-12 | Auth Session Strategy | How should we migrate the auth session from localStorage to HttpOnly cookies while preserving Supabase Auth? |
 | SP-13 | OAuth Social Login | How should Google OAuth via Supabase hand off to the HttpOnly cookie session? |
 | SP-14 | Message Broker Reliability | How should RabbitMQ events be persisted, retried, deduplicated, and dead-lettered? |
+| SP-15 | Account Management | How should we handle user identities when supporting both Email/Password and Google OAuth? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

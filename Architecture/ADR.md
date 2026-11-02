@@ -27,6 +27,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-012 | Auth Session (HttpOnly Cookies) | Accepted | 2026-10-27 |
 | ADR-013 | OAuth Social Login | Accepted | 2026-10-31 |
 | ADR-014 | Message Broker (RabbitMQ + Transactional Outbox) | Accepted | 2026-10-31 |
+| ADR-015 | Account Management | Accepted | 2026-11-02 |
 
 ## ADR Template
 
@@ -97,3 +98,6 @@ The team adopts client-side `localStorage` persistence under the key `qatu.auth.
 
 ### ADR-012: Auth Session (HttpOnly Cookies)
 The team migrates the auth session from `localStorage` bearer tokens to HttpOnly cookies set by the backend. Login and register endpoints set `access_token` and `refresh_token` cookies with `HttpOnly; Secure; SameSite=Strict`. New endpoints `GET /v1/auth/me`, `POST /v1/auth/logout`, and `POST /v1/auth/refresh` complete the flow. CSRF is mitigated with a double-submit cookie pattern. This supersedes the MVP decision in ADR-011 and closes the XSS token-exposure gap.
+
+### ADR-015: Account Management
+The team adopts Supabase's automatic identity linking for matching verified email addresses and excludes manual account linking from the MVP. `auth.users` is the single source of truth. Supabase may link identities with matching verified email addresses to the same user, so the `handle_new_user` trigger only runs on the initial `INSERT` and linked identities share one `profiles` row. Linking does not create a password credential for a Google-only account. Profile Management (US-04) covers editing profile fields, not account linking.

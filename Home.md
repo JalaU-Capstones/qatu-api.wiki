@@ -5,15 +5,6 @@ title: Home
 
 This Wiki documents the software development lifecycle for the Qatu Marketplace capstone project at Jala University.
 
-## Documentation added in Sprint 4
-
-- [SP-13: OAuth Social Login](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login) — spike for US-03
-- [ADR-013: OAuth Social Login](Architecture/ADR/ADR-013-OAuth-Social-Login) — decision (Accepted)
-- [OAuth-Flow](Architecture/OAuth-Flow) — implementation guide for US-03 (Pattern A: frontend-mediated)
-- [SP-14: Message Broker](Methodology/Spikes-and-PoC/SP-14-Message-Broker) — spike for US-10
-- [ADR-014: Message Broker](Architecture/ADR/ADR-014-Message-Broker) — decision (Accepted; extends ADR-004)
-- [Checkout-and-Messaging](Architecture/Checkout-and-Messaging) — implementation guide for US-10 (transactional outbox)
-
 ## Project
 
 - [Overview](Project/Overview)
@@ -52,6 +43,9 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-10: Image Storage](Methodology/Spikes-and-PoC/SP-10-Image-Storage)
 - [SP-11: Session Persistence](Methodology/Spikes-and-PoC/SP-11-Session-Persistence)
 - [SP-12: Auth Session Strategy](Methodology/Spikes-and-PoC/SP-12-Auth-Session-HttpOnly)
+- [SP-13: OAuth Social Login](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login)
+- [SP-14: Message Broker](Methodology/Spikes-and-PoC/SP-14-Message-Broker)
+- [SP-15: Account Management OAuth](Methodology/Spikes-and-PoC/SP-15-Account-Management-OAuth)
 
 ## Architecture
 
@@ -81,6 +75,9 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-010: Image Storage](Architecture/ADR/ADR-010-Image-Storage)
 - [ADR-011: Session Persistence](Architecture/ADR/ADR-011-Session-Persistence)
 - [ADR-012: Auth Session (HttpOnly Cookies)](Architecture/ADR/ADR-012-Auth-Session-HttpOnly)
+- [ADR-013: OAuth Social Login](Architecture/ADR/ADR-013-OAuth-Social-Login)
+- [ADR-014: Message Broker](Architecture/ADR/ADR-014-Message-Broker)
+- [ADR-015: Account Management](Architecture/ADR/ADR-015-Account-Management)
 
 ## Sprints
 
@@ -88,6 +85,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Sprint 02](Sprints/Sprint-02)
 - [Sprint 03](Sprints/Sprint-03)
 - [Sprint 04](Sprints/Sprint-04)
+- [Sprint 05](Sprints/Sprint-05)
 
 ## Artifacts
 
@@ -101,6 +99,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Retrospectives](Artifacts/Retrospectives)
 - [Sprint 1 Retrospective](Artifacts/Retrospectives/Sprint-01-Retrospective)
 - [Sprint 2 Retrospective](Artifacts/Retrospectives/Sprint-02-Retrospective)
+- [Sprint 3 Retrospective](Artifacts/Retrospectives/Sprint-03-Retrospective)
 - [Mockups Guide](Artifacts/Design/Mockups-Guide)
 
 ## Resources
