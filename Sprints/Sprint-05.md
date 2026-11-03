@@ -200,16 +200,115 @@ GitLab issue: [#37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.
 - **US-14 / US-15:** Requires a new `Admin` view. The team should leverage the `.q-btn` and `.q-glass-panel` design system.
 - **US-36 (Containerization):** Non-negotiable deliverable for DevOps Lab Week 2 (deadline 2026-11-08, before the Sprint 5 Review). Design decisions fully specified in SP-16 + ADR-016. No cross-story dependency. Must ship before Sprint 5 Review regardless of other stories' status.
 
+## Sprint Risk and Impediments
+
+| Risk | Likelihood | Impact | Mitigation | Status |
+|------|------------|--------|------------|--------|
+| 34 SP is more than double the historical velocity (13–16 SP) | High | High | Use the drop order documented in Backlog Summary: US-03 → US-15 → US-14. US-36 and US-04 are non-negotiable (external deadline + pre-release security). | Open |
+| US-36 deadline is 2026-11-08 (before Sprint Review on 2026-11-10) | High | High | Alejandro owns US-36 exclusively (no parallel work). Milestone tagged to Sprint 5. T-63 to T-72 are sequential with clear cutoffs. | Open |
+| US-04 (Profile) depends on `PATCH /v1/auth/password` and `POST /v1/profiles/me/avatar` being implemented in `api/` | Medium | High | These endpoints are contract-only as of 2026-11-02. If they slip, drop the password change form and avatar upload from US-04; ship the profile edit (name, bio, locale) independently. | Open |
+| Gabriel takes the full Orders seller module (US-12 + US-13) for the first time | Medium | Medium | Leonardo owns the Orders module context from US-11. Pair programming on Day 1. Code review by Leonardo. | Open |
+| Agustín has the highest load (10 SP: US-03 + US-14) | Medium | Medium | Both stories are form-heavy with shared patterns (AuthApi, ProfileApi). Agustín can reuse the login/register form logic for US-14. | Open |
+| "Sprint 5" milestone exists at group level but not at project level | Low | Low | The group milestone is inherited by the `api` repo (issue #37 already assigned). If filtering breaks, fall back to milestone label filtering. | Resolved |
+| GHCR write access requires org-level permissions | Low | High | Alejandro owns the GitHub org and can grant `write:packages` to the workflow. Verify with a `v0.1.0-test` tag before the Sprint Review. | Open |
+| Sprint Review (2026-11-10) must demo 7 stories in 20 minutes | Medium | Low | Pre-record demos during the sprint. Prioritize US-36 (external stakeholder) + US-12 (visible seller workflow) + US-04 (user-facing profile). | Open |
+
 ## Ceremonies
+
 ### Sprint Planning - 2026-11-03
-- 85 minutes total.
-- Review Sprint 4, Retrospective, Plan Sprint 5.
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-11-03 |
+| Time | Within the 85-minute laboratory slot |
+| Duration | 85 minutes total for Sprint 4 Review, Sprint 4 Retrospective, Sprint 5 Planning, and Daily |
+| Location | Microsoft Teams |
+| Facilitator | Alejandro Botina (@CodeWithBotinaOficial) |
+| Participants | All members + Product Owner |
+
+The 85-minute slot covers four ceremonies:
+
+1. **Sprint 4 Review** (20 min): Demo US-06, US-07, US-09, US-10, US-11, US-35. Confirm US-03 and US-04 slipped to Sprint 5.
+2. **Sprint 4 Retrospective** (20 min): Padlet board review (Gabriel to share link).
+3. **Sprint 5 Planning** (30 min): Confirm backlog (34 SP), assign owners, review capacity reality (34 SP vs 13–16 historic velocity), review US-36 (DevOps Lab deadline 2026-11-08).
+4. **Daily Scrum** (15 min): First daily for Sprint 5.
+
+### Daily Scrums
+
+| Date | Time | Duration | Location |
+|------|------|----------|----------|
+| 2026-11-04 | TBD | 15 min | Microsoft Teams |
+| 2026-11-05 | TBD | 15 min | Microsoft Teams |
+| 2026-11-06 | TBD | 15 min | Microsoft Teams |
+| 2026-11-09 | TBD | 15 min | Microsoft Teams |
 
 ### Sprint Review - 2026-11-10
-- Demo of Seller Workflow + Checkout.
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-11-10 |
+| Duration | 20 minutes |
+| Location | Microsoft Teams |
+| Participants | All members + Product Owner |
+| Format | Demo of completed stories: US-36 (containerization), US-12 + US-13 (seller orders), US-04 (profile), US-14 + US-15 (seller application + admin approval), US-03 (social login frontend) |
 
 ### Sprint Retrospective - 2026-11-10
-- Padlet board review.
+
+| Field | Value |
+|-------|-------|
+| Date | 2026-11-10 |
+| Duration | 20 minutes |
+| Location | Microsoft Teams |
+| Facilitator | Alejandro Botina (@CodeWithBotinaOficial) |
+| Format | Padlet (Asynchronous) + Team Interaction |
+
+**Link to Padlet:** TBD (Alejandro to create and share before Nov 10).
+
+## Definition of Done — Sprint 5
+
+The Definition of Done from Sprint 4 applies with these Sprint 5 additions:
+
+### Base DoD (unchanged from Sprint 4)
+- Code reviewed and merged by at least one other team member.
+- Unit tests pass (Jasmine for frontend, Vitest for backend).
+- Integration tests pass where applicable.
+- Acceptance criteria verified manually.
+- No critical or high-severity bugs.
+
+### Sprint 5 Additions
+- **Design system compliance:** every new UI screen uses the global `.q-btn` variants (primary, outline, neutral, ghost) and `.q-glass-panel` utility. No ad-hoc button classes.
+- **Visual matrix coverage:** every new route (`/checkout`, `/profile`, `/seller/orders`, `/seller/apply`, `/admin/seller-applications`, `/auth/callback`) must be added to `scripts/visual-matrix.mjs` and pass 48+/48+ combinations.
+- **OpenAPI contract sync:** if a story consumes or produces an endpoint not yet in `openapi.yaml`, add it before merging the PR.
+- **US-36 specific:** the containerization PR must pass `docker compose up` on a fresh clone with only `.env.example` copied to `.env`. No manual setup steps beyond `.env` provisioning. GHCR workflow must publish both images on a `v*` test tag.
+- **Documentation:** any new endpoint or breaking change documented in `Architecture/API-Design.md`. Any new container or service documented in `CONTAINERIZATION.md` (both repos).
+
+### Non-Negotiable (External Deadline)
+- **US-36 must be merged and verified before 2026-11-08 23:59 UTC-4.** The DevOps Lab Week 2 evaluation is external and cannot be deferred. If other stories slip to accommodate US-36, that is an acceptable trade-off.
+
+### Story Slip Protocol
+- If a story cannot be finished by the Sprint Review, the owner must flag it during the Daily on 2026-11-09 at the latest.
+- Slipped stories are moved to Sprint 6 with Product Owner approval at the Sprint Review.
+- The Sprint closes with zero undocumented carryover.
+
+## Contract Surface per Story
+
+Quick reference for each implementer: what endpoints your story consumes, what it must not touch, and the gotchas documented in the contract.
+
+| Story | Endpoints Consumed | Endpoints to NOT Touch | Gotchas |
+|-------|-------------------|------------------------|---------|
+| US-03 | `POST /v1/auth/oauth/exchange` | `/v1/auth/{register,login,logout,me,refresh,password}` | The `/auth/callback` page must complete the Supabase PKCE exchange before calling `/oauth/exchange`. Token lives in cookies afterward — no JS-accessible token. See `OAuth-Flow.md` §5. |
+| US-04 | `PATCH /v1/profiles/me`, `POST /v1/profiles/me/avatar`, `PATCH /v1/auth/password` | `POST /v1/auth/{register,login,logout}` | `PATCH /profiles/me` only accepts `full_name`, `bio`, `locale` (NOT `avatar_path`, `email`, `username`). Password change goes through `/auth/password`, NOT through Supabase SDK. |
+| US-12 | `GET /v1/orders`, `GET /v1/profiles/{buyer_id}` (optional) | `POST /v1/orders`, `PATCH /v1/orders/:id/status` | Seller sees only their own `items[]` but `total`/`subtotal` reflect the **full order** (RLS filters items, not header fields). Compute seller revenue from `items[].subtotal`, not from `total`. |
+| US-13 | `PATCH /v1/orders/:id/status` | `POST /v1/orders`, `GET /v1/orders/:id` | Valid transitions are role-scoped. Seller: `pending→confirmed`, `confirmed→shipped`, `shipped→delivered`, `confirmed→cancelled`. `delivered` and `cancelled` are terminal. Invalid transitions return `422 INVALID_STATUS_TRANSITION`. |
+| US-14 | `POST /v1/seller-applications`, `GET /v1/seller-applications/me` | `GET /v1/admin/seller-applications`, `PATCH /v1/admin/seller-applications/:id` | `getMine` returns 404 if never applied. 409 on duplicate pending. 422 on validation (fields: `business_name`, `business_description` — NOT `tax_id`). |
+| US-15 | `GET /v1/admin/seller-applications`, `PATCH /v1/admin/seller-applications/:id` | `POST /v1/seller-applications` | Rejection requires `rejection_reason` (conditionally required when `status: rejected`). Concurrent reviews return `422 ALREADY_REVIEWED` (NOT `INVALID_STATUS_TRANSITION`). |
+| US-36 | None (infra work) | Any API endpoint | No hardcoded values: all config via `.env` with `${VAR:-default}`. Postgres and RabbitMQ must use `expose`, not `ports`, in prod. Migrations on `api` startup via `entrypoint.sh`. |
+
+### Cross-Story Notes
+- **US-12 + US-13** share `OrdersApi` and `OrdersViewModel`. Gabriel owns both.
+- **US-03 + US-04 + US-14** share `AuthApi` and the form components. Agustín owns all three (US-03, US-14) except US-04 which Leonardo owns for continuity.
+- **US-15** consumes the same `SellerApplication` schema as US-14 but from the admin side. Leonardo (US-15) and Agustín (US-14) must agree on the shape during Day 1.
+- **US-36** is independent — no API dependency, only repo structure.
 
 ## References
 - [Sprint 04](Sprints/Sprint-04)
