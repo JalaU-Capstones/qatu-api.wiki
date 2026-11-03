@@ -50,17 +50,17 @@ User stories follow the format: "As a [role], I want [feature], so that [benefit
 
 | Story ID | Epic | User Story | Priority | Estimate (SP) | Status |
 |----------|------|------------|----------|---------------|--------|
-| US-01 | EP-01 | As a visitor, I want to register as a buyer so that I can purchase products. | Must | 3 | To Do |
-| US-02 | EP-01 | As a buyer, I want to log in so that I can access my account. | Must | 2 | To Do |
+| US-01 | EP-01 | As a visitor, I want to register as a buyer so that I can purchase products. | Must | 3 | Done |
+| US-02 | EP-01 | As a buyer, I want to log in so that I can access my account. | Must | 2 | Done |
 | US-03 | EP-01 | As a buyer, I want to log in with a social provider so that I can access my account without a password. | Could | 5 | To Do |
 | US-04 | EP-01 | As a buyer, I want to view and edit my profile so that my information is up to date. | Should | 3 | To Do |
-| US-05 | EP-02 | As a buyer, I want to browse the product catalog so that I can discover products. | Must | 3 | To Do |
-| US-06 | EP-02 | As a buyer, I want to search for products by keyword and filters so that I can find what I need. | Must | 5 | To Do |
-| US-07 | EP-02 | As a buyer, I want to view product details so that I can make an informed purchase decision. | Must | 3 | To Do |
-| US-08 | EP-03 | As a buyer, I want to add products to my cart so that I can purchase multiple items at once. | Must | 3 | To Do |
-| US-09 | EP-03 | As a buyer, I want to update or remove items in my cart so that I can control my order. | Must | 2 | To Do |
-| US-10 | EP-03 | As a buyer, I want to checkout so that I can place an order. | Must | 8 | To Do |
-| US-11 | EP-04 | As a buyer, I want to view my order history so that I can track my purchases. | Must | 3 | To Do |
+| US-05 | EP-02 | As a buyer, I want to browse the product catalog so that I can discover products. | Must | 3 | Done |
+| US-06 | EP-02 | As a buyer, I want to search for products by keyword and filters so that I can find what I need. | Must | 5 | Done |
+| US-07 | EP-02 | As a buyer, I want to view product details so that I can make an informed purchase decision. | Must | 3 | Done |
+| US-08 | EP-03 | As a buyer, I want to add products to my cart so that I can purchase multiple items at once. | Must | 3 | Done |
+| US-09 | EP-03 | As a buyer, I want to update or remove items in my cart so that I can control my order. | Must | 2 | Done |
+| US-10 | EP-03 | As a buyer, I want to checkout so that I can place an order. | Must | 8 | Done |
+| US-11 | EP-04 | As a buyer, I want to view my order history so that I can track my purchases. | Must | 3 | Done |
 | US-12 | EP-04 | As a seller, I want to view orders for my products so that I can fulfill them. | Must | 5 | To Do |
 | US-13 | EP-04 | As a seller, I want to update the order status so that buyers know the progress. | Must | 3 | To Do |
 | US-14 | EP-05 | As a buyer, I want to apply to become a seller so that I can sell products. | Must | 5 | To Do |
@@ -73,14 +73,14 @@ User stories follow the format: "As a [role], I want [feature], so that [benefit
 | US-21 | EP-07 | As a buyer, I want to contact a seller about a product so that I can ask questions. | Should | 5 | To Do |
 | US-22 | EP-07 | As a seller, I want to reply to buyer messages so that I can provide support. | Should | 3 | To Do |
 | US-23 | EP-08 | As a user, I want to receive notifications for order updates and messages so that I stay informed. | Should | 5 | To Do |
-| US-24 | EP-09 | As a security-conscious developer, I want input validation on all endpoints so that the API is protected against injection and malformed data. | Must | 5 | To Do |
+| US-24 | EP-09 | As a security-conscious developer, I want input validation on all endpoints so that the API is protected against injection and malformed data. | Must | 5 | Done |
 | US-25 | EP-09 | As a security-conscious developer, I want RLS policies on all tables so that data access is restricted by role and ownership. | Must | 8 | To Do |
 | US-26 | EP-09 | As a security-conscious developer, I want rate limiting and secure headers so that the API is hardened. | Must | 3 | To Do |
 | US-27 | EP-10 | As a developer, I want to run performance tests with k6 so that I can identify bottlenecks before release. | Should | 5 | To Do |
 | US-28 | EP-11 | As a buyer, I want the frontend to be responsive so that I can use it on any device. | Must | 8 | To Do |
-| US-29 | EP-12 | As a developer, I want a CI/CD pipeline that runs lint, tests, and build so that merges are safe. | Must | 5 | To Do |
-| US-30 | EP-12 | As a developer, I want automated database migrations so that schema changes are applied consistently. | Must | 3 | To Do |
-| US-31 | EP-13 | As a developer, I want an OpenAPI specification so that the API is documented and testable. | Must | 5 | To Do |
+| US-29 | EP-12 | As a developer, I want a CI/CD pipeline that runs lint, tests, and build so that merges are safe. | Must | 5 | Done |
+| US-30 | EP-12 | As a developer, I want automated database migrations so that schema changes are applied consistently. | Must | 3 | Done |
+| US-31 | EP-13 | As a developer, I want an OpenAPI specification so that the API is documented and testable. | Must | 5 | Done |
 | US-32 | EP-13 | As a developer, I want Swagger UI available in development so that I can explore the API. | Must | 2 | To Do |
 | US-33 | EP-14 | As a developer, I want unit tests for all use cases so that regressions are caught early. | Must | 8 | To Do |
 | US-34 | EP-14 | As a developer, I want integration tests with Testcontainers so that database and messaging interactions are verified. | Must | 8 | To Do |

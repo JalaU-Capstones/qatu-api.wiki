@@ -29,6 +29,7 @@ This document contains all user stories for the Qatu Marketplace project with th
 **As a** visitor, **I want** to register as a buyer **so that** I can purchase products.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 3 SP
 **Epic:** EP-01
 **Repository:** api, client
@@ -72,6 +73,7 @@ Scenario: Weak password
 **As a** buyer, **I want** to log in **so that** I can access my account.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 2 SP
 **Epic:** EP-01
 **Repository:** api, client
@@ -176,6 +178,7 @@ Scenario: Update with invalid data
 **As a** security-conscious developer, **I want** the authentication session to use HttpOnly cookies instead of `localStorage` **so that** XSS attacks cannot exfiltrate the session token, and so that the platform meets pre-release security standards.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 5 SP
 **Epic:** EP-01
 **Repository:** api, client
@@ -261,6 +264,7 @@ Scenario: Cookie flags are enforced
 **As a** buyer, **I want** to browse the product catalog **so that** I can discover products.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 3 SP
 **Epic:** EP-02
 **Repository:** api, client
@@ -295,6 +299,7 @@ Scenario: Pagination
 **As a** buyer, **I want** to search for products by keyword and filters **so that** I can find what I need.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 5 SP
 **Epic:** EP-02
 **Repository:** api, client
@@ -337,6 +342,7 @@ Scenario: No results
 **As a** buyer, **I want** to view product details **so that** I can make an informed purchase decision.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 3 SP
 **Epic:** EP-02
 **Repository:** api, client
@@ -367,6 +373,7 @@ Scenario: Unpublished product
 **As a** buyer, **I want** to add products to my cart **so that** I can purchase multiple items at once.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 3 SP
 **Epic:** EP-03
 **Repository:** api, client
@@ -406,6 +413,7 @@ Scenario: Unauthenticated user
 **As a** buyer, **I want** to update or remove items in my cart **so that** I can control my order.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 2 SP
 **Epic:** EP-03
 **Repository:** api, client
@@ -439,6 +447,7 @@ Scenario: Clear cart
 **As a** buyer, **I want** to checkout **so that** I can place an order.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 8 SP
 **Epic:** EP-03
 **Repository:** api, client
@@ -494,6 +503,7 @@ Scenario: Transaction failure
 **As a** buyer, **I want** to view my order history **so that** I can track my purchases.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 3 SP
 **Epic:** EP-04
 **Repository:** api, client
@@ -926,6 +936,7 @@ Scenario: Mark all as read
 **As a** security-conscious developer, **I want** input validation on all endpoints **so that** the API is protected against injection and malformed data.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 5 SP
 **Epic:** EP-09
 **Repository:** api
@@ -1092,6 +1103,7 @@ Scenario: Touch interactions
 **As a** developer, **I want** a CI/CD pipeline that runs lint, tests, and build **so that** merges are safe.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 5 SP
 **Epic:** EP-12
 **Repository:** api, client
@@ -1122,6 +1134,7 @@ Scenario: Failed pipeline
 **As a** developer, **I want** automated database migrations **so that** schema changes are applied consistently.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 3 SP
 **Epic:** EP-12
 **Repository:** api
@@ -1154,6 +1167,7 @@ Scenario: Seeders run in staging
 **As a** developer, **I want** an OpenAPI specification **so that** the API is documented and testable.
 
 **Priority:** Must
+**Status:** Done
 **Estimate:** 5 SP
 **Epic:** EP-13
 **Repository:** api

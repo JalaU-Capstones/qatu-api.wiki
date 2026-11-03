@@ -2442,17 +2442,17 @@ This table summarizes the fields needed for creating each Issue. Use it as a che
 
 | Story ID | Title | Type | Primary Repo | Labels | Epic | SP |
 |----------|-------|------|--------------|--------|------|-----|
-| US-01 | US-01: Buyer Registration | Issue | api | type::feature, priority::must, status::todo, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-01 | 3 |
-| US-02 | US-02: Buyer Login | Issue | api | type::feature, priority::must, status::todo, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::2 | EP-01 | 2 |
+| US-01 | US-01: Buyer Registration | Issue | api | type::feature, priority::must, status::done, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-01 | 3 |
+| US-02 | US-02: Buyer Login | Issue | api | type::feature, priority::must, status::done, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::2 | EP-01 | 2 |
 | US-03 | US-03: Social Login | Issue | client | type::feature, priority::could, status::todo, epic::authentication, repo::client, component::frontend, estimate::5 | EP-01 | 5 |
 | US-04 | US-04: Profile Management | Issue | api | type::feature, priority::should, status::todo, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-01 | 3 |
-| US-05 | US-05: Browse Catalog | Issue | api | type::feature, priority::must, status::todo, epic::catalog, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-02 | 3 |
-| US-06 | US-06: Search Products | Issue | api | type::feature, priority::must, status::todo, epic::catalog, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-02 | 5 |
-| US-07 | US-07: View Product Detail | Issue | api | type::feature, priority::must, status::todo, epic::catalog, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-02 | 3 |
-| US-08 | US-08: Add to Cart | Issue | api | type::feature, priority::must, status::todo, epic::cart, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-03 | 3 |
-| US-09 | US-09: Update or Remove Cart Items | Issue | api | type::feature, priority::must, status::todo, epic::cart, repo::api, repo::client, component::backend, component::frontend, estimate::2 | EP-03 | 2 |
-| US-10 | US-10: Checkout | Issue | api | type::feature, priority::must, status::todo, epic::cart, repo::api, repo::client, component::backend, component::frontend, component::database, estimate::8 | EP-03 | 8 |
-| US-11 | US-11: View Order History | Issue | api | type::feature, priority::must, status::todo, epic::orders, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-04 | 3 |
+| US-05 | US-05: Browse Catalog | Issue | api | type::feature, priority::must, status::done, epic::catalog, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-02 | 3 |
+| US-06 | US-06: Search Products | Issue | api | type::feature, priority::must, status::done, epic::catalog, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-02 | 5 |
+| US-07 | US-07: View Product Detail | Issue | api | type::feature, priority::must, status::done, epic::catalog, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-02 | 3 |
+| US-08 | US-08: Add to Cart | Issue | api | type::feature, priority::must, status::done, epic::cart, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-03 | 3 |
+| US-09 | US-09: Update or Remove Cart Items | Issue | api | type::feature, priority::must, status::done, epic::cart, repo::api, repo::client, component::backend, component::frontend, estimate::2 | EP-03 | 2 |
+| US-10 | US-10: Checkout | Issue | api | type::feature, priority::must, status::done, epic::cart, repo::api, repo::client, component::backend, component::frontend, component::database, estimate::8 | EP-03 | 8 |
+| US-11 | US-11: View Order History | Issue | api | type::feature, priority::must, status::done, epic::orders, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-04 | 3 |
 | US-12 | US-12: Seller View Orders | Issue | api | type::feature, priority::must, status::todo, epic::orders, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-04 | 5 |
 | US-13 | US-13: Update Order Status | Issue | api | type::feature, priority::must, status::todo, epic::orders, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-04 | 3 |
 | US-14 | US-14: Apply as Seller | Issue | api | type::feature, priority::must, status::todo, epic::seller, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-05 | 5 |
@@ -2465,14 +2465,14 @@ This table summarizes the fields needed for creating each Issue. Use it as a che
 | US-21 | US-21: Contact Seller | Issue | api | type::feature, priority::should, status::todo, epic::ratings, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-07 | 5 |
 | US-22 | US-22: Reply to Buyer Messages | Issue | api | type::feature, priority::should, status::todo, epic::ratings, repo::api, repo::client, component::backend, component::frontend, estimate::3 | EP-07 | 3 |
 | US-23 | US-23: Receive Notifications | Issue | api | type::feature, priority::should, status::todo, epic::notifications, repo::api, repo::client, component::backend, component::frontend, component::infrastructure, estimate::5 | EP-08 | 5 |
-| US-24 | US-24: Input Validation | Issue | api | type::feature, priority::must, status::todo, epic::security, repo::api, component::backend, security, estimate::5 | EP-09 | 5 |
+| US-24 | US-24: Input Validation | Issue | api | type::feature, priority::must, status::done, epic::security, repo::api, component::backend, security, estimate::5 | EP-09 | 5 |
 | US-25 | US-25: Row Level Security Policies | Issue | api | type::feature, priority::must, status::todo, epic::security, repo::api, component::backend, component::database, security, estimate::8 | EP-09 | 8 |
 | US-26 | US-26: Rate Limiting and Secure Headers | Issue | api | type::feature, priority::must, status::todo, epic::security, repo::api, component::backend, security, estimate::3 | EP-09 | 3 |
 | US-27 | US-27: Performance Tests | Issue | api | type::task, priority::should, status::todo, epic::performance, repo::api, component::backend, component::infrastructure, estimate::5 | EP-10 | 5 |
 | US-28 | US-28: Responsive Design | Issue | client | type::feature, priority::must, status::todo, epic::frontend, repo::client, component::frontend, estimate::8 | EP-11 | 8 |
-| US-29 | US-29: CI/CD Pipeline | Issue | api | type::task, priority::must, status::todo, epic::devops, repo::api, repo::client, component::infrastructure, component::backend, component::frontend, estimate::5 | EP-12 | 5 |
-| US-30 | US-30: Automated Migrations | Issue | api | type::task, priority::must, status::todo, epic::devops, repo::api, component::infrastructure, component::backend, component::database, estimate::3 | EP-12 | 3 |
-| US-31 | US-31: OpenAPI Specification | Issue | api | type::documentation, priority::must, status::todo, epic::documentation, repo::api, component::backend, estimate::5 | EP-13 | 5 |
+| US-29 | US-29: CI/CD Pipeline | Issue | api | type::task, priority::must, status::done, epic::devops, repo::api, repo::client, component::infrastructure, component::backend, component::frontend, estimate::5 | EP-12 | 5 |
+| US-30 | US-30: Automated Migrations | Issue | api | type::task, priority::must, status::done, epic::devops, repo::api, component::infrastructure, component::backend, component::database, estimate::3 | EP-12 | 3 |
+| US-31 | US-31: OpenAPI Specification | Issue | api | type::documentation, priority::must, status::done, epic::documentation, repo::api, component::backend, estimate::5 | EP-13 | 5 |
 | US-32 | US-32: Swagger UI | Issue | api | type::documentation, priority::must, status::todo, epic::documentation, repo::api, component::backend, estimate::2 | EP-13 | 2 |
 | US-33 | US-33: Unit Tests | Issue | api | type::task, priority::must, status::todo, epic::testing, repo::api, repo::client, component::backend, component::frontend, technical-debt, estimate::8 | EP-14 | 8 |
 | US-34 | US-34: Integration Tests | Issue | api | type::task, priority::must, status::todo, epic::testing, repo::api, component::backend, component::database, component::infrastructure, technical-debt, estimate::8 | EP-14 | 8 |
