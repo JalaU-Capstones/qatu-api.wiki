@@ -135,10 +135,10 @@ graph LR
 
 | Task ID | Title | Estimate (hours) | Owner |
 |---------|-------|------------------|-------|
-| T-16 | Create SP-12 and ADR-012 for HttpOnly cookie sessions | 2 | @Gadrilee |
-| T-17 | Create US-35 GitLab issue with full acceptance criteria | 1 | @Gadrilee |
-| T-18 | Update `Home.md` and Wiki indexes with Sprint 4 + new ADR + new Spike | 1 | @Gadrilee |
-| T-19 | Prepare Sprint 4 Planning notes in Wiki | 1 | @Gadrilee |
+| T-16 | Create SP-12 and ADR-012 for HttpOnly cookie sessions | 2 | @CodeWithBotinaOficial |
+| T-17 | Create US-35 GitLab issue with full acceptance criteria | 1 | @CodeWithBotinaOficial |
+| T-18 | Update `Home.md` and Wiki indexes with Sprint 4 + new ADR + new Spike | 1 | @CodeWithBotinaOficial |
+| T-19 | Prepare Sprint 4 Planning notes in Wiki | 1 | @CodeWithBotinaOficial |
 
 ## Definition of Ready and Definition of Done
 
