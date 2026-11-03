@@ -22,37 +22,40 @@ Owners are **proposed** based on carryover continuity and Sprint 4 experience. T
 
 | Story ID | Title | Estimate (SP) | Proposed Owner | Continuity From |
 |----------|-------|---------------|----------------|-----------------|
-| US-10 | Checkout (Frontend) | 8 | @Gadrilee | US-10 backend (Sprint 4) |
 | US-03 | Social Login (Frontend) | 5 | @agusmounier | US-03 backend (Sprint 4, merged) |
 | US-04 | Profile Management | 3 | @agusmounier | US-04 (in development) |
 | US-12 | Seller View Orders | 5 | @Leotopo | US-11 Orders (Sprint 4, merged) |
 | US-13 | Update Order Status | 3 | @Leotopo | US-12 (same Orders module) |
 | US-14 | Apply as Seller | 5 | @agusmounier | Auth/Profile adjacency |
-| US-15 | Approve/Reject Seller Application | 5 | @Gadrilee | Admin actions, similar to US-10 review |
+| US-15 | Approve/Reject Seller Application | 5 | @Gadrilee | Admin actions, approval workflow |
 
 **Rationale for proposed ownership:**
 - **Leonardo** continues the Orders module (US-11 was merged in Sprint 4). US-12 and US-13 are the seller-side counterpart of US-11, so he already has the `OrdersApi` / `OrdersViewModel` context.
 - **Agustín** closes the Auth/Profile epic (US-03, US-04, US-14 are all user-facing forms that reuse `AuthApi` and `ProfileApi`).
-- **Gabriel** owns the two heaviest backend-adjacent stories (US-10 frontend integration and US-15 admin approval) because he already shipped US-10 backend and reviewed US-03 backend.
+- **Gabriel** owns the admin approval story (US-15) because he already reviewed US-03 backend and has the strongest integration context for the approval flow.
+
+**Capacity released:** Gabriel's 8 SP from US-10 are reallocated to the containerization work item (assignee TBD at Sprint Planning). All other ownership assignments remain as proposed.
 
 ## Sprint Goal
 **Close the remaining authentication and checkout carryover, and deliver the Seller Workflow (EP-05).**
 
+> **Note on US-10:** US-10 (Checkout) was closed in Sprint 4 and is **not** carried over. The 8 SP previously reserved for it are reallocated to the containerization work item (see Story Ownership).
+
 By the end of Sprint 5, the team will have:
-- Finalized the Checkout flow (US-10) — Frontend integration.
 - Completed the Profile Management UI (US-04) — including the new OAuth account handling.
 - Completed the Social Login frontend integration (US-03).
 - Delivered the Seller Management suite (US-12, US-13, US-14, US-15) allowing buyers to apply and admins to approve.
 
 ## Carryover from Sprint 4
 
+> **Historical note:** US-10 (Checkout) was planned as carryover but was closed during Sprint 4 Review. It does NOT appear below.
+
 | Story ID | Title | Estimate (SP) | Reason |
 |----------|-------|---------------|--------|
-| US-10 | Checkout | 8 | Backend in review; Frontend pending. |
-| US-03 | Social Login | 5 | Backend implemented; Frontend in planning. |
-| US-04 | Profile Management | 3 | In development. |
+| US-03 | Social Login | 5 | Backend merged in Sprint 4; Frontend pending. |
+| US-04 | Profile Management | 3 | In development at Sprint 4 close. |
 
-**Total carryover:** 16 SP
+**Total carryover:** 8 SP
 
 ## New Stories (Sprint 5 Focus)
 
@@ -69,27 +72,17 @@ By the end of Sprint 5, the team will have:
 
 | Category | Stories | Total SP |
 |----------|---------|----------|
-| Carryover | US-10, US-03, US-04 | 16 |
+| Carryover | US-03, US-04 | 8 |
 | Seller Workflow | US-12, US-13, US-14, US-15 | 18 |
-| **Total committed** | | **34 SP** |
+| **Subtotal committed** | | **26 SP** |
+| Containerization (new work item) | TBD | **+8 SP capacity available** |
+| **Provisional total** | | **26 SP committed, 8 SP to allocate** |
 
-**Capacity reality check:** 34 SP is above the historical velocity (13-16 SP). The team must prioritize the Seller Workflow (US-12 to US-15) as it represents the new feature value for the sprint. US-10 and US-04 are mandatory, while US-03 can be deferred if capacity is insufficient.
+> **Capacity note:** The 8 SP released by US-10 closing in Sprint 4 are reserved for the containerization work item (DevOps Lab Week 2). The exact story point breakdown will be confirmed at Sprint Planning on 2026-11-03.
 
 ## Sub-tasks per Story
 
 Sub-tasks are **implementation-level deliverables**, not velocity items. They help the implementer track progress without inflating the story point estimates.
-
-### US-10 — Checkout (Frontend) [8 SP]
-
-Blocked by: US-10 backend MR (in review).
-
-- **T-20**: Create `CheckoutView` and `CheckoutViewModel` (MVVM). Route `/checkout`.
-- **T-21**: Shipping address form (validates against `shipping_address` schema).
-- **T-22**: `OrdersApi.createOrder(shippingAddress)` — POST /v1/orders.
-- **T-23**: Confirmation page at `/orders/:id` reusing `OrderDetailComponent` from US-11.
-- **T-24**: Handle 422 `INSUFFICIENT_STOCK` with a friendly message and inline cart refresh.
-- **T-25**: Handle 401 `REFRESH_REQUIRED` via existing `apiFetch` retry.
-- **T-26**: Unit tests + visual matrix coverage for `/checkout` and `/orders/:id`.
 
 ### US-03 — Social Login (Frontend) [5 SP]
 
@@ -161,7 +154,6 @@ Blocked by: US-14 (needs applications to review).
 
 | Story | DoR Met? | Notes |
 |-------|----------|-------|
-| US-10 | Yes (conditional) | Backend must be merged before frontend work begins. Tracked as Sprint 5 blocker. |
 | US-03 | Yes | Backend merged. Contract in `OAuth-Flow.md` + `auth.yaml`. |
 | US-04 | Yes (conditional) | `PATCH /v1/auth/password` and `POST /v1/profiles/me/avatar` must be implemented in `api/` before US-04 frontend work begins. |
 | US-12 | Yes | `GET /v1/orders` merged. Contract notes in `orders.yaml` clarify seller semantics. |
@@ -169,14 +161,13 @@ Blocked by: US-14 (needs applications to review).
 | US-14 | Yes | `POST /v1/seller-applications` and `GET /v1/seller-applications/me` merged. |
 | US-15 | Yes | `GET /v1/admin/seller-applications` and `PATCH /v1/admin/seller-applications/:id` merged. |
 
-**Two conditional DoRs:**
-- **US-10**: If the backend MR is not merged by Day 2 of Sprint 5, US-10 frontend slips. Gabriel must flag this at the Daily.
+**One conditional DoR:**
 - **US-04**: The password and avatar endpoints are **contract-only** as of 2026-11-02. Their backend implementations are part of the `api/` Sprint 5 work. If they slip, the password change form and avatar upload form must be dropped from US-04 (the profile edit — name, bio, locale — can ship independently via `PATCH /v1/profiles/me`).
 
 ## Technical Notes & Dependencies
 - **OAuth / Account Management:** The decision in ADR-015 means US-04 (Profile) will only handle profile fields, not account linking. No extra UI is needed.
 - **US-04 (Profile):** Includes editing `full_name`, `bio`, `locale`, and `avatar_path` via `PATCH /v1/profiles/me`. It ALSO requires a new endpoint `PATCH /v1/auth/password` (see ADR-015 addendum) to handle password changes securely without exposing JWTs to the frontend.
-- **US-10 (Checkout):** Requires backend to be merged. Frontend needs to integrate the `/v1/orders` endpoint and the `?include=product` cart flow.
+- **Checkout:** Requires backend to be merged. Frontend needs to integrate the `/v1/orders` endpoint and the `?include=product` cart flow.
 - **US-14 / US-15:** Requires a new `Admin` view. The team should leverage the `.q-btn` and `.q-glass-panel` design system.
 
 ## Ceremonies

@@ -4,7 +4,7 @@ title: Sprint-04
 # Sprint 04
 
 ## Status
-In Progress. US-06, US-07, US-09, US-11, and US-35 are **Done**; US-10 backend is in review and frontend is pending; US-03 is in planning; US-04 is in development.
+Closed on 2026-11-03. US-06, US-07, US-09, US-10, US-11, and US-35 are **Done**. US-03 (Social Login frontend) and US-04 (Profile Management) are carried over to Sprint 5.
 
 ## Sprint Details
 
@@ -49,12 +49,14 @@ See [Sprint 3](Sprints/Sprint-03) for the full review.
 | US-06 | Search Products (frontend) | 5 | Feature | **Done** |
 | US-07 | View Product Detail (frontend) | 3 | Feature | **Done** |
 | US-09 | Update or Remove Cart Items | 2 | Feature | **Done** |
-| US-10 | Checkout | 8 | Feature | Backend in Review, Frontend pending |
+| US-10 | Checkout | 8 | Feature | **Done** — delivered before Sprint 4 close |
 | US-11 | View Order History | 3 | Feature | **Done** |
 
 **Total carryover estimate:** 21 SP
 
 **Mandatory:** These 5 stories MUST be closed in Sprint 4. Deferring any of them is not allowed.
+
+> **Closure record (2026-11-03):** US-10 was completed during Sprint 4 by Gabriel (@Gadrilee) and closed at the Sprint 4 Review. The 5 mandatory carryover stories (US-06, US-07, US-09, US-10, US-11) are all Done. US-03 and US-04 slip to Sprint 5.
 
 ## Security Hardening (continuing)
 
