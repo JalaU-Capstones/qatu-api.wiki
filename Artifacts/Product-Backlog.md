@@ -84,6 +84,8 @@ User stories follow the format: "As a [role], I want [feature], so that [benefit
 | US-32 | EP-13 | As a developer, I want Swagger UI available in development so that I can explore the API. | Must | 2 | To Do |
 | US-33 | EP-14 | As a developer, I want unit tests for all use cases so that regressions are caught early. | Must | 8 | To Do |
 | US-34 | EP-14 | As a developer, I want integration tests with Testcontainers so that database and messaging interactions are verified. | Must | 8 | To Do |
+| US-35 | EP-01 | As a security-conscious developer, I want the authentication session to use HttpOnly cookies instead of `localStorage` so that XSS attacks cannot exfiltrate the session token. | Must | 5 | Done |
+| US-36 | EP-12 | As a developer, I want the full stack containerized with multi-stage Dockerfiles, dev/prod compose topology, and GHCR-published images so that builds are reproducible and the DevOps Lab Week 2 requirements are met. | Must | 8 | To Do |
 
 *Estimate (SP): Story Points (1, 2, 3, 5, 8, 13). These are initial estimates and will be refined during Sprint Planning.*
 

@@ -1279,6 +1279,78 @@ Scenario: Integration tests in CI
 
 ---
 
+### US-36: Containerize api + client for DevOps Lab Week 2
+
+**As a** developer of Qatu Marketplace, **I want** the full stack (api, client, database, broker) to be containerized with multi-stage Dockerfiles, a dev/prod compose topology, and GHCR-published images, **so that** the team has reproducible builds, prod parity, secure-by-default configuration, and satisfies the DevOps Lab Week 2 requirements.
+
+**Priority:** Must
+**Status:** To Do
+**Estimate:** 8 SP
+**Epic:** EP-12
+**Repository:** api, client
+**Issue:** [#37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api/-/work_items/37)
+
+**Acceptance Criteria:**
+
+```gherkin
+Scenario: Dev environment is reproducible
+  Given a fresh clone of `api` and `client`
+  When the developer runs `cp .env.example .env` in both repos and `docker compose -f docker-compose.yml -f docker-compose.dev.yml up`
+  Then all containers (api, client, postgres, rabbitmq) start healthy
+  And the api is reachable at http://localhost:3000/v1
+  And the client is reachable at http://localhost:5173
+  And postgres is reachable only via pgAdmin at http://localhost:8080
+  And rabbitmq management is reachable only at http://localhost:15672
+
+Scenario: Prod environment serves the SPA via nginx
+  Given the built multi-stage images
+  When the operator runs `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`
+  Then nginx serves the SPA on port 80
+  And nginx proxies `/v1/` to `api:3000`
+  And postgres and rabbitmq are NOT reachable from the host (only `expose`)
+  And migrations run automatically before the api accepts traffic
+
+Scenario: Images are small and secure
+  Given the built images
+  When I run `docker images`
+  Then the api image is under 200 MB
+  And the client image is under 40 MB
+  And neither image contains build tools (TypeScript compiler, dev dependencies)
+  And both containers run as non-root users
+  And both containers have `security_opt: no-new-privileges` and `cap_drop: ALL`
+
+Scenario: Configuration is externalized
+  Given the running containers
+  When I grep for hardcoded ports, hosts, or secrets in Dockerfiles, compose files, and source
+  Then no hardcoded values are found
+  And every configuration value comes from `.env` with a sensible default (`${VAR:-default}`)
+  And a `.env.example` exists in both repos documenting every variable
+
+Scenario: Images are published to GHCR
+  Given the `publish-image.yml` workflow in both repos
+  When a `v*` tag is pushed
+  Then the workflow builds and pushes `ghcr.io/jala-university1/qatu-api:<tag>` and `ghcr.io/jala-university1/qatu-client:<tag>`
+  And the same images are also tagged `:latest`
+  And `docker pull ghcr.io/jala-university1/qatu-api:latest` works
+```
+
+**Technical Notes:**
+- Design decisions: [SP-16](../../Methodology/Spikes-and-PoC/SP-16-Containerization) and [ADR-016](../../Architecture/ADR/ADR-016-Containerization).
+- Deadline: 2026-11-08, 23:59 UTC-4.
+- Runtime images: `node:22-alpine` (api), `nginx:1.27-alpine` (client).
+- Migrations automated via `api/docker/entrypoint.sh`.
+- Full deliverables and best-practice checklist: [issue #37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api/-/work_items/37).
+
+**Definition of Done:**
+- Code reviewed and merged.
+- Both Dockerfiles build.
+- Dev and prod compose topologies verified end-to-end.
+- Migrations run on api startup against an empty DB.
+- GHCR workflow produces both images.
+- `api/.docs/CONTAINERIZATION.md` and `client/.docs/CONTAINERIZATION.md` exist.
+
+---
+
 ## Summary
 
 | Epic | Stories | Total SP |

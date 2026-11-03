@@ -2476,6 +2476,8 @@ This table summarizes the fields needed for creating each Issue. Use it as a che
 | US-32 | US-32: Swagger UI | Issue | api | type::documentation, priority::must, status::todo, epic::documentation, repo::api, component::backend, estimate::2 | EP-13 | 2 |
 | US-33 | US-33: Unit Tests | Issue | api | type::task, priority::must, status::todo, epic::testing, repo::api, repo::client, component::backend, component::frontend, technical-debt, estimate::8 | EP-14 | 8 |
 | US-34 | US-34: Integration Tests | Issue | api | type::task, priority::must, status::todo, epic::testing, repo::api, component::backend, component::database, component::infrastructure, technical-debt, estimate::8 | EP-14 | 8 |
+| US-35 | US-35: Auth Session Refactor (HttpOnly Cookies) | Issue | api | type::feature, priority::must, status::done, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-01 | 5 |
+| US-36 | US-36: Containerize api + client (DevOps Lab Week 2) | Issue | api | type::feature, priority::must, status::todo, epic::devops, repo::api, repo::client, component::infrastructure, estimate::8 | EP-12 | 8 |
 
 ## Notes
 
