@@ -70,6 +70,7 @@ The following spikes are required by the project constraints:
 | SP-13 | OAuth Social Login | How should Google OAuth via Supabase hand off to the HttpOnly cookie session? |
 | SP-14 | Message Broker Reliability | How should RabbitMQ events be persisted, retried, deduplicated, and dead-lettered? |
 | SP-15 | Account Management | How should we handle user identities when supporting both Email/Password and Google OAuth? |
+| SP-16 | Containerization | How should we containerize the full stack (dev + prod) with multi-stage builds, secure networking, and GHCR publishing? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

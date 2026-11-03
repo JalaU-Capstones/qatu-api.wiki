@@ -28,6 +28,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-013 | OAuth Social Login | Accepted | 2026-10-31 |
 | ADR-014 | Message Broker (RabbitMQ + Transactional Outbox) | Accepted | 2026-10-31 |
 | ADR-015 | Account Management | Accepted | 2026-11-02 |
+| ADR-016 | Containerization | Accepted | 2026-11-02 |
 
 ## ADR Template
 
@@ -101,3 +102,6 @@ The team migrates the auth session from `localStorage` bearer tokens to HttpOnly
 
 ### ADR-015: Account Management
 The team adopts Supabase's automatic identity linking for matching verified email addresses and excludes manual account linking from the MVP. `auth.users` is the single source of truth. Supabase may link identities with matching verified email addresses to the same user, so the `handle_new_user` trigger only runs on the initial `INSERT` and linked identities share one `profiles` row. Linking does not create a password credential for a Google-only account. Profile Management (US-04) covers editing profile fields, not account linking.
+
+### ADR-016: Containerization
+The team adopts multi-stage Alpine Dockerfiles, `.env`-driven configuration with defaults, a split compose topology (base + dev/prod overrides), and GHCR-based image publishing. PostgreSQL and RabbitMQ are internal-only in production (`expose`, not `ports`); pgAdmin and RabbitMQ Management are dev-only. Migrations run on `api` startup via `entrypoint.sh`. All app containers run non-root with `security_opt: no-new-privileges`, `cap_drop: ALL`, and `read_only: true` where applicable.

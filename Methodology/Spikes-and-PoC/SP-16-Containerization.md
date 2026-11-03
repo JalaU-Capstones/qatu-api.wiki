@@ -1,0 +1,175 @@
+---
+title: SP-16-Containerization
+---
+# Spike SP-16: Containerization Strategy for Qatu Marketplace
+
+## Objective
+Define the containerization strategy for the full Qatu Marketplace stack (frontend, backend, database, message broker) for both development and production. Resolve: multi-stage build structure, base image choices, dev vs prod compose topology, secrets management via `.env`, database and broker network isolation, automatic migrations, and CI/CD image publishing to GHCR.
+
+## Timebox
+- Start: 2026-11-02 20:00
+- End: 2026-11-02 21:30
+- Duration: 90 minutes (parallel to Sprint 5 planning)
+
+## Participants
+- Alejandro Botina (@CodeWithBotinaOficial) — DevOps lead, integrator
+- Gabriel Mamani (@Gadrilee) — API owner
+- Agustin Mounier (@agusmounier) — Client owner
+- Leonardo Pitre (@Leotopo) — Reviewer
+
+## Context
+The DevOps 4 course (parallel to Software Development 4) mandates containerizing the capstone project. Requirements from the lab PDF:
+- Docker Engine (not Docker Desktop) on the dev machine.
+- Multi-stage Dockerfile for the backend, with the runtime image not containing build/dev dependencies.
+- Images pushed to a container registry (GHCR in our case).
+- Same for the frontend.
+- A database container (PostgreSQL for us).
+- A user-defined Docker network so containers resolve each other by name.
+- Configuration via environment variables passed with `-e` (we extend this to `.env` files).
+
+Additionally, the project has these non-negotiables:
+- PostgreSQL and RabbitMQ must NOT be reachable from the host in production. Only admin tools (pgAdmin, RabbitMQ Management) can access them, and only in development.
+- Migrations must run automatically on `api` startup.
+- Production frontend must be served via nginx, not Vite dev server.
+- No secrets in images. Everything via `.env`.
+- GitHub Actions publishes images to GHCR on release.
+
+## Options Considered
+
+### Option 1 — Single-stage Dockerfiles (rejected)
+- One `FROM node:22` for both build and runtime.
+- **Why rejected:** build tools and dev dependencies ship in the final image; images are 3–5x larger; attack surface increases; violates lab requirement "no dev libraries in final image."
+
+### Option 2 — Multi-stage Dockerfiles with Alpine base (chosen)
+- Backend: `node:22-alpine` for build → `node:22-alpine` for runtime (or `dumb-init` + `node` for signal handling).
+- Frontend: `node:22-alpine` build → `nginx:1.27-alpine` runtime.
+- **Pros:** small final images, no dev dependencies, predictable CVE surface, aligns with lab requirements.
+- **Cons:** slightly longer initial build time (acceptable; cached on subsequent builds).
+
+### Option 3 — Distroless images (rejected)
+- `gcr.io/distroless/nodejs22` and `gcr.io/distroless/static` for frontend nginx.
+- **Why rejected:** harder to debug in a student environment, no shell for troubleshooting, steep learning curve for the team. Revisit in Phase 3.
+
+### Option 4 — Nginx alternatives (Caddy, Traefik) for prod reverse proxy (rejected)
+- **Why rejected:** overkill for a single-service SPA + API. nginx is the canonical Vite production setup, well documented, and matches the team's existing knowledge.
+
+### Option 5 — Docker Hub instead of GHCR (rejected)
+- **Why rejected:** requires separate credentials, rate limits on the free tier, and duplication of auth. GHCR uses the existing GitHub identity and integrates natively with GitHub Actions.
+
+## Investigation
+
+### Base image choices
+| Service | Build stage | Runtime stage | Image size (approx) |
+|---|---|---|---|
+| API (Node.js) | `node:22-alpine` | `node:22-alpine` | ~120 MB (deps) |
+| Client (Vite) | `node:22-alpine` | `nginx:1.27-alpine` | ~25 MB (static) |
+| PostgreSQL | — | `postgres:16-alpine` | ~230 MB |
+| RabbitMQ | — | `rabbitmq:3.13-management-alpine` | ~180 MB |
+| pgAdmin (dev only) | — | `dpage/pgadmin4:8` | ~350 MB |
+
+Tags are **pinned** (no `:latest`). Renovate or Dependabot handles updates.
+
+### Layer caching strategy (both repos)
+```
+COPY package.json pnpm-lock.yaml ./   # ← cached until deps change
+RUN pnpm install --frozen-lockfile    # ← cached until deps change
+COPY . .                              # ← invalidated on every code change
+RUN pnpm build                        # ← only re-runs when source changes
+```
+
+### Non-root user
+- Backend: `USER node` (UID 1001, pre-existing in `node:22-alpine`).
+- Frontend: `USER nginx` (UID 101, pre-existing in `nginx:1.27-alpine`).
+- No custom UID needed. No chmod 777 fallbacks.
+
+### Dev vs prod topology
+| Concern | Development | Production |
+|---|---|---|
+| API | `node:22-alpine`, `pnpm dev`, source mounted as volume, hot-reload | Multi-stage, `node dist/server.js`, non-root |
+| Client | `node:22-alpine`, `pnpm dev` (Vite), source mounted | Multi-stage, static files served by nginx |
+| Postgres | Exposed on 5432 → pgAdmin (port 8080) | `expose: 5432` only (internal), no host mapping |
+| RabbitMQ | Exposed on 5672 (AMQP) + 15672 (management UI) | `expose: 5672` only, management UI not exposed |
+| Nginx | Not used | Reverse proxy on 80/443 → client + API |
+| Migrations | Manual (`pnpm db:migrate`) | Automatic via `entrypoint.sh` on `api` container |
+| Secrets | `.env` file, mounted | `.env` file via CI/CD secrets, never baked |
+
+### `.env` defaults strategy
+Every service reads from a `.env` file. The compose file uses `${VAR:-default}` syntax so a missing variable gets a sensible default:
+- `POSTGRES_USER=postgres`, `POSTGRES_DB=qatu`, `POSTGRES_PORT=5432`
+- `RABBITMQ_DEFAULT_USER=guest`, `RABBITMQ_DEFAULT_PASS=guest`
+- `API_PORT=3000`, `CLIENT_PORT=5173`
+- `VITE_API_BASE_URL=http://api:3000/v1` (client → api inside network)
+- `SUPABASE_URL=`, `SUPABASE_ANON_KEY=`, `SUPABASE_SERVICE_ROLE_KEY=` (no defaults; required in prod)
+
+A `.env.example` file in each repo lists every variable with its default (or blank for secrets).
+
+### Docker network
+Single user-defined bridge network `qatu-net` shared across all services. Containers resolve each other by service name:
+- `api` → `postgres:5432`
+- `api` → `rabbitmq:5672`
+- `client` (dev) → `api:3000`
+- `nginx` (prod) → `client:80` and `api:3000`
+
+### Security hardening
+- `security_opt: ["no-new-privileges:true"]` on all application containers.
+- `cap_drop: ["ALL"]` on nginx and api; add back only `NET_BIND_SERVICE` (nginx) and `CHOWN` (node runtime if needed).
+- `read_only: true` on nginx (static files; tmpfs for `/var/cache/nginx` and `/var/run`).
+- `depends_on` with `condition: service_healthy` (Postgres and RabbitMQ healthchecks defined).
+- No `privileged: true`.
+- No host network mode.
+
+### Migrations automation
+The `api` container's `entrypoint.sh` runs:
+1. Wait for Postgres (retry loop with healthcheck).
+2. `npx sequelize-cli db:migrate`.
+3. `exec node dist/server.js`.
+
+This guarantees migrations are always applied before the API accepts traffic. `depends_on` with `condition: service_healthy` handles the Postgres readiness; the retry loop covers transient network blips.
+
+### GHCR pipeline
+GitHub Actions workflow `.github/workflows/publish-image.yml` (per repo) triggers on:
+- `push: tags: ['v*']` — release tags.
+- `workflow_dispatch` — manual.
+Builds the multi-stage image, tags it with `ghcr.io/jala-university1/qatu-api:${VERSION}` (or `:latest` on default branch), logs in to GHCR with `${{ secrets.GITHUB_TOKEN }}`, and pushes.
+
+### Documentation deliverable
+Each repo gets a `.docs/CONTAINERIZATION.md` covering:
+- How to build/run in dev.
+- How to build/run in prod.
+- How to add a new service (compose skeleton + network rules).
+- Environment variable reference.
+- Debugging (logs, exec, network inspection).
+
+## Findings
+1. **Multi-stage Alpine is the correct baseline.** Distroless is more secure but blocks the team from debugging during the capstone.
+2. **Nginx is the only prod reverse proxy needed.** Caddy/Traefik add no value at this scale.
+3. **Internal-only exposure is non-negotiable.** Postgres on `expose: 5432` (not `ports`), RabbitMQ on `expose: 5672`. pgAdmin and RabbitMQ Management are dev-only, on a separate `dev-tools` compose override.
+4. **`.env` with defaults via `${VAR:-default}`** keeps local dev frictionless while making prod strict.
+5. **GHCR over Docker Hub** because it eliminates duplicate credentials and integrates with GitHub Actions.
+6. **Migrations on startup** via `entrypoint.sh` is the standard for single-instance deployments. If we ever scale horizontally, we'll move to a dedicated migration job (Phase 3).
+7. **Non-root user is free** on both Alpine images; no need to create a custom UID.
+
+## Recommendation
+Adopt Option 2 (multi-stage Alpine Dockerfiles) with:
+- `nginx:1.27-alpine` as the production frontend runtime.
+- `postgres:16-alpine` and `rabbitmq:3.13-management-alpine` as pinned base images.
+- Two compose files per environment: `docker-compose.yml` (base) + `docker-compose.dev.yml` / `docker-compose.prod.yml` (overrides).
+- pgAdmin and RabbitMQ Management UI in a separate `docker-compose.dev-tools.yml`.
+- GHCR image names `ghcr.io/<org>/qatu-api` and `ghcr.io/<org>/qatu-client`.
+
+## Decision
+**Accepted.** See ADR-016 for the formal decision, security rules, and implementation checklist.
+
+## Date
+2026-11-02
+
+## References
+- [ADR-016: Containerization Architecture](../Architecture/ADR/ADR-016-Containerization)
+- [ADR-001: Backend Language](../Architecture/ADR/ADR-001-Backend-Language)
+- [ADR-002: Database](../Architecture/ADR/ADR-002-Database)
+- [ADR-004: Messaging System](../Architecture/ADR/ADR-004-Messaging-System)
+- [ADR-007: Frontend Build Tool](../Architecture/ADR/ADR-007-Frontend-Build-Tool)
+- DevOps Lab Week 2 (Canvas PDF, deadline 2026-11-08)
+- Docker best practices: https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
+- Multi-stage builds: https://docs.docker.com/build/building/multi-stage/
+- GHCR: https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry

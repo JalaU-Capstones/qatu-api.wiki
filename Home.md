@@ -46,6 +46,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-13: OAuth Social Login](Methodology/Spikes-and-PoC/SP-13-OAuth-Social-Login)
 - [SP-14: Message Broker](Methodology/Spikes-and-PoC/SP-14-Message-Broker)
 - [SP-15: Account Management OAuth](Methodology/Spikes-and-PoC/SP-15-Account-Management-OAuth)
+- [SP-16: Containerization](Methodology/Spikes-and-PoC/SP-16-Containerization)
 
 ## Architecture
 
@@ -78,6 +79,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-013: OAuth Social Login](Architecture/ADR/ADR-013-OAuth-Social-Login)
 - [ADR-014: Message Broker](Architecture/ADR/ADR-014-Message-Broker)
 - [ADR-015: Account Management](Architecture/ADR/ADR-015-Account-Management)
+- [ADR-016: Containerization](Architecture/ADR/ADR-016-Containerization)
 
 ## Sprints
 
