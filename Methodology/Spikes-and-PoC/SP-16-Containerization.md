@@ -140,6 +140,58 @@ Each repo gets a `.docs/CONTAINERIZATION.md` covering:
 - Environment variable reference.
 - Debugging (logs, exec, network inspection).
 
+## Supabase Containerization Decision
+
+The original SP-16 assumed Supabase Cloud in production and `npx supabase start` in dev. Post-implementation review (2026-11-03) refined this based on the DevOps 4 lab requirements and the current repository state.
+
+### The problem with "containerize the CLI"
+
+`npx supabase start` spins up ~10 containers (Kong, GoTrue, PostgREST, Realtime, Storage API, imgproxy, Studio, pg-meta, logflare, vector, Edge Runtime) plus its own PostgreSQL. This is not a "service" you containerize — it's a full local-development stack orchestrated by a CLI. Reimplementing it in `docker-compose.yml` is:
+
+1. **Fragile** — Supabase changes internal image versions and env vars between CLI releases.
+2. **Redundant** — the CLI is the official, maintained tool.
+3. **Overkill** — we only use Auth (GoTrue) + Postgres. We don't use Storage, Realtime, Studio, Edge Functions, or PostgREST (our Express API handles REST).
+
+### The resolution: containerize what we use, not what Supabase ships
+
+The Qatu API only needs two Supabase-provided services:
+
+| Supabase service | Container? | Rationale |
+|---|---|---|
+| **PostgreSQL** | ✅ Yes — `supabase/postgres:17.x.x` | Has the `auth` schema installed. Replaces `postgres:16-alpine` (which was missing `auth.users` — the `references auth.users(id)` migration would fail on a fresh DB). |
+| **GoTrue (Auth)** | ✅ Yes — `supabase/gotrue:v2.x.x` | Handles signup, login, JWT issuance, `auth.users` management. |
+| Kong (API gateway) | ❌ No | Our Express API is the only consumer. Direct HTTP to GoTrue. |
+| PostgREST | ❌ No | We don't use the auto-generated REST API; Sequelize + Express are our data layer. |
+| Studio | ❌ No | Not needed at runtime. Available via `npx supabase start` for debugging. |
+| Realtime | ❌ No | Not used by the app. |
+| Storage API | ❌ No | Avatar/product images use Supabase Storage **Cloud** (managed). |
+| Edge Runtime | ❌ No | No Edge Functions in the app. |
+
+### The 5-container production-adjacent dev topology
+
+| Container | Purpose | Notes |
+|---|---|---|
+| `api` | Express API (our repo) | Multi-stage Node 26. |
+| `postgres` | `supabase/postgres:17.x.x` | Holds `auth.users` + app tables. |
+| `gotrue` | `supabase/gotrue:v2.x.x` | Connects to the `postgres` container. |
+| `rabbitmq` | `rabbitmq:4.1-management-alpine` | Message broker (ADR-014). |
+| `pgadmin` (dev only) | `dpage/pgadmin4` | Admin UI for the database. |
+
+This gives us a minimal but production-adjacent topology without recreating the entire Supabase CLI stack.
+
+### Decision
+
+- We do not containerize `npx supabase start` as a full stack.
+- We do containerize the database and auth services we actually use.
+- The app will point to the Supabase-compatible Postgres instance (`54322` locally via `supabase/config.toml`) when running with Supabase local dev, not to the generic `postgres:16-alpine` service from the old compose file.
+- The old `postgres:16-alpine` setup is only acceptable if the app also creates the `auth` schema manually, which the migration history does not guarantee for a clean install. Therefore, the safe default is to align with `supabase/postgres:17.x.x` and a native Supabase auth layer.
+
+### Operational guidance
+
+- Local development: use `npx supabase start` for the Postgres/Auth services, then point the API to the local Supabase DB if needed.
+- Production / deployment: use the real Supabase project connection strings and environment variables; do not rely on a plain PostgreSQL container for auth-aware migrations.
+- Docker does not replace the supported Supabase CLI for local DB/Auth bootstrap; it complements it by running only the subset of services the app truly needs.
+
 ## Findings
 1. **Multi-stage Alpine is the correct baseline.** Distroless is more secure but blocks the team from debugging during the capstone.
 2. **Nginx is the only prod reverse proxy needed.** Caddy/Traefik add no value at this scale.
