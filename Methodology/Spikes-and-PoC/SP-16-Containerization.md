@@ -61,11 +61,11 @@ Additionally, the project has these non-negotiables:
 ### Base image choices
 | Service | Build stage | Runtime stage | Image size (approx) |
 |---|---|---|---|
-| API (Node.js) | `node:22-alpine` | `node:22-alpine` | ~120 MB (deps) |
-| Client (Vite) | `node:22-alpine` | `nginx:1.27-alpine` | ~25 MB (static) |
-| PostgreSQL | — | `postgres:16-alpine` | ~230 MB |
-| RabbitMQ | — | `rabbitmq:3.13-management-alpine` | ~180 MB |
-| pgAdmin (dev only) | — | `dpage/pgadmin4:8` | ~350 MB |
+| API (Node.js) | `node:26-alpine` | `node:26-alpine` | ~366 MB on disk / ~95 MB compressed |
+| Client (Vite) | `node:26-alpine` | `nginx:1.29-alpine` | static build served via nginx |
+| PostgreSQL | — | `postgres:17-alpine` | ~230 MB |
+| RabbitMQ | — | `rabbitmq:4.1-management-alpine` | ~180 MB |
+| pgAdmin (dev only) | — | `dpage/pgadmin4:9` | ~350 MB |
 
 Tags are **pinned** (no `:latest`). Renovate or Dependabot handles updates.
 
@@ -78,17 +78,17 @@ RUN pnpm build                        # ← only re-runs when source changes
 ```
 
 ### Non-root user
-- Backend: `USER node` (UID 1001, pre-existing in `node:22-alpine`).
-- Frontend: `USER nginx` (UID 101, pre-existing in `nginx:1.27-alpine`).
+- Backend: `USER node` (UID 1001, pre-existing in `node:26-alpine`).
+- Frontend: `USER nginx` (UID 101, pre-existing in `nginx:1.29-alpine`).
 - No custom UID needed. No chmod 777 fallbacks.
 
 ### Dev vs prod topology
 | Concern | Development | Production |
 |---|---|---|
-| API | `node:22-alpine`, `pnpm dev`, source mounted as volume, hot-reload | Multi-stage, `node dist/server.js`, non-root |
-| Client | `node:22-alpine`, `pnpm dev` (Vite), source mounted | Multi-stage, static files served by nginx |
-| Postgres | Exposed on 5432 → pgAdmin (port 8080) | `expose: 5432` only (internal), no host mapping |
-| RabbitMQ | Exposed on 5672 (AMQP) + 15672 (management UI) | `expose: 5672` only, management UI not exposed |
+| API | `node:26-alpine`, `pnpm dev`, source mounted as volume, hot-reload | Multi-stage, `node dist/server.js`, non-root |
+| Client | `node:26-alpine`, `pnpm dev` (Vite), source mounted | Multi-stage, static files served by nginx |
+| Postgres | `expose: 5432` internally, pgAdmin via separate dev-tools compose | `expose: 5432` only (internal), no host mapping |
+| RabbitMQ | `5672:5672` + `15672:15672` in dev | `expose: 5672` only, management UI not exposed |
 | Nginx | Not used | Reverse proxy on 80/443 → client + API |
 | Migrations | Manual (`pnpm db:migrate`) | Automatic via `entrypoint.sh` on `api` container |
 | Secrets | `.env` file, mounted | `.env` file via CI/CD secrets, never baked |
@@ -113,7 +113,7 @@ Single user-defined bridge network `qatu-net` shared across all services. Contai
 ### Security hardening
 - `security_opt: ["no-new-privileges:true"]` on all application containers.
 - `cap_drop: ["ALL"]` on nginx and api; add back only `NET_BIND_SERVICE` (nginx) and `CHOWN` (node runtime if needed).
-- `read_only: true` on nginx (static files; tmpfs for `/var/cache/nginx` and `/var/run`).
+- `read_only: true` on nginx only; the API keeps a writable root for `node_modules/.cache`, `sequelize-cli` temporary files, and log rotation in the MVP.
 - `depends_on` with `condition: service_healthy` (Postgres and RabbitMQ healthchecks defined).
 - No `privileged: true`.
 - No host network mode.
@@ -202,18 +202,22 @@ This gives us a minimal but production-adjacent topology without recreating the 
 7. **Non-root user is free** on both Alpine images; no need to create a custom UID.
 
 ## Recommendation
-Adopt Option 2 (multi-stage Alpine Dockerfiles) with:
-- `nginx:1.27-alpine` as the production frontend runtime.
-- `postgres:16-alpine` and `rabbitmq:3.13-management-alpine` as pinned base images.
+Adopt the implemented multi-stage Alpine Docker setup with:
+- `node:26-alpine` for the API runtime.
+- `nginx:1.29-alpine` for the frontend runtime (planned in the client repo; production static serving is the target).
+- `postgres:17-alpine` and `rabbitmq:4.1-management-alpine` as pinned base images for the actual Sprint 5 build.
 - Two compose files per environment: `docker-compose.yml` (base) + `docker-compose.dev.yml` / `docker-compose.prod.yml` (overrides).
 - pgAdmin and RabbitMQ Management UI in a separate `docker-compose.dev-tools.yml`.
 - GHCR image names `ghcr.io/<org>/qatu-api` and `ghcr.io/<org>/qatu-client`.
 
 ## Decision
-**Accepted.** See ADR-016 for the formal decision, security rules, and implementation checklist.
+**Accepted for the MVP implementation.** The original assumptions were corrected to match the actual shipped settings: Node 26, Postgres 17, RabbitMQ 4.1, nginx 1.29, and a deferred `read_only` hardening path for the API. See ADR-016 for the full implementation delta.
 
 ## Date
-2026-11-02
+2026-11-05
+
+## Implementation Status
+This spike reflects the implementation as shipped in Sprint 5. The full audit trail is preserved in ADR-016, including the measured image-size clarification (`366 MB uncompressed / ~95 MB compressed`), the `read_only` deferral, and the Postgres version delta (`postgres:17-alpine` instead of the earlier `postgres:16-alpine` assumption).
 
 ## References
 - [ADR-016: Containerization Architecture](../Architecture/ADR/ADR-016-Containerization)

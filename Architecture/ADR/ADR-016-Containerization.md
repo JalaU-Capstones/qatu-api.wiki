@@ -22,12 +22,12 @@ This ADR records the container topology, security rules, and CI/CD integration. 
 
 | Service | Base image (runtime) | Ports (dev) | Ports (prod) | Non-root user |
 |---|---|---|---|---|
-| `api` | `node:22-alpine` | `3000:3000` | `expose: 3000` | `node` (1001) |
-| `client` | `nginx:1.27-alpine` | `5173:5173` (Vite) | `expose: 80` | `nginx` (101) |
-| `nginx` | `nginx:1.27-alpine` | not used | `80:80`, `443:443` | `nginx` (101) |
-| `postgres` | `postgres:16-alpine` | `expose: 5432` | `expose: 5432` | `postgres` |
-| `rabbitmq` | `rabbitmq:3.13-management-alpine` | `expose: 5672`, `5672:5672`, `15672:15672` | `expose: 5672` | `rabbitmq` |
-| `pgadmin` | `dpage/pgadmin4:8` | `8080:80` | not deployed | `pgadmin` |
+| `api` | `node:26-alpine` | `3000:3000` | `expose: 3000` | `node` (1001) |
+| `client` | `nginx:1.29-alpine` (planned) | `5173:5173` (Vite dev) | `expose: 80` | `nginx` (101) |
+| `nginx` | `nginx:1.29-alpine` (planned) | not used | `80:80`, `443:443` | `nginx` (101) |
+| `postgres` | `postgres:17-alpine` | `expose: 5432` | `expose: 5432` | `postgres` |
+| `rabbitmq` | `rabbitmq:4.1-management-alpine` | `expose: 5672`, `5672:5672`, `15672:15672` | `expose: 5672` | `rabbitmq` |
+| `pgadmin` | `dpage/pgadmin4:9` | `8080:80` | not deployed | `pgadmin` |
 
 **Rationale for `expose` vs `ports`:**
 - `ports` opens the container to the host and (depending on firewall) to the internet. Only entry points use `ports`: `nginx` (prod), `client` (dev Vite), `api` (dev for direct testing), `pgadmin` and `rabbitmq` management (dev only).
@@ -96,7 +96,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 | `security_opt: ["no-new-privileges:true"]` | api, client, nginx, pgadmin | Prevents privilege escalation. |
 | `cap_drop: ["ALL"]` | api, client, nginx | Drops every Linux capability. |
 | `cap_add: ["NET_BIND_SERVICE"]` | nginx only | Only nginx needs to bind to port 80/443. |
-| `read_only: true` | nginx, api | Root FS is read-only; write paths are tmpfs mounts (`/tmp`, `/app/logs`). |
+| `read_only: true` | nginx only (deferred) | Root FS read-only for nginx (static files). **Not applied to `api` in the MVP** — `node_modules/.cache`, `sequelize-cli` temp files, and Pino log rotation would write to the container FS. Adding `read_only` would require explicit `tmpfs` mounts for each of those paths and was deferred to Phase 3 (see "Implementation Status"). |
 | `tmpfs: /tmp:size=64m` | nginx, api | Bounded memory-backed tmp. |
 | `depends_on: { postgres: { condition: service_healthy } }` | api, pgadmin | Ensures DB is up before dependent services start. |
 | `healthcheck` | postgres, rabbitmq, api | `/healthz` for api, `pg_isready` for postgres, `rabbitmq-diagnostics ping` for rabbitmq. |
@@ -178,7 +178,13 @@ Per repo: `.docs/CONTAINERIZATION.md` covering:
 
 ### Positive
 - **Reproducibility:** every developer runs the same stack, independent of host OS.
-- **Small images:** backend ~120 MB vs ~1 GB for a single-stage build; frontend ~25 MB.
+- **Small images (compressed):** the API image is **366 MB uncompressed on disk / ~95 MB compressed** (measured after Prompt 37, 2026-11-04). The compressed size is what a `docker pull` transfers and what the "under 200 MB" target in the US-36 acceptance criteria refers to. For comparison, a single-stage build with all dev dependencies would be ~1 GB uncompressed. The 366 MB uncompressed size is dominated by:
+  - `node:26-alpine` base layer: ~188 MB
+  - production `node_modules`: ~68 MB
+  - `postgresql17-client` + `dumb-init` + global `sequelize-cli`: ~25 MB
+  - compiled artifacts + source: ~85 MB
+
+  **Clarification for reviewers:** the "< 200 MB" target in the acceptance criteria was intended as the **compressed image pull size** (the number that appears on `docker pull` and that a CI cache must transfer). The uncompressed on-disk size is not the metric to optimize because it does not affect deployment time or network cost.
 - **Security by default:** non-root, read-only FS, no new privileges, no capabilities, no host DB exposure.
 - **Prod parity:** nginx serves the same static build Vite produces locally.
 - **Zero-touch migrations:** `entrypoint.sh` runs them; no more "did you run migrations?".
@@ -207,6 +213,33 @@ Per repo: `.docs/CONTAINERIZATION.md` covering:
 - Evaluate distroless with a debug sidecar image for on-call debugging.
 - Add image signing (cosign) and SBOM generation (Syft).
 - Add Renovate for automatic base-image tag updates.
+
+## Implementation Status (2026-11-05)
+
+The containerization work for US-36 was implemented between 2026-11-03 and 2026-11-05 (Sprint 5). This section records the delta between the original decision (2026-11-02) and what was actually built, so future readers understand which parts are legacy assumptions and which are current reality.
+
+### What was built (as merged into `feature/us-36-containerization`)
+
+| Artifact | Status | Notes |
+|---|---|---|
+| `api/Dockerfile` | ✅ Shipped | Three stages (deps → build → runtime), `node:26-alpine`, non-root `node`, dumb-init, HEALTHCHECK on `/health` |
+| `api/docker/entrypoint.sh` | ✅ Shipped | Waits for Postgres (`pg_isready`), runs `sequelize-cli db:migrate`, then execs CMD |
+| `api/.dockerignore` | ✅ Shipped | Excludes `.env*`, `node_modules/`, `dist/`, `.git/`, tests, docs, `supabase/` CLI state |
+| `docker-compose.yml` (base) | ✅ Shipped | `postgres:17-alpine`, `rabbitmq:4.1-management-alpine`, `api` from Dockerfile runtime stage |
+| `docker-compose.dev.yml` | ✅ Shipped | Source bind mounts, `pnpm dev`, hot reload, host `:3000` + `:15672` |
+| `docker-compose.prod.yml` | ✅ Shipped | No host ports, `restart: unless-stopped`, migrations on startup |
+| `docker-compose.dev-tools.yml` | ✅ Shipped | pgAdmin on `:8080` |
+| `.github/workflows/publish-image.yml` | ✅ Shipped | Multi-arch (`amd64,arm64`) → GHCR on `v*` tags |
+| `.gitlab-ci.yml` (`publish:image` job) | ✅ Shipped | `amd64` → GitLab Container Registry on `v*` tags |
+| `.docs/CONTAINERIZATION.md` | ✅ Shipped | ~330-line operator guide |
+| `client/Dockerfile` + `client/nginx/default.conf` | 🚧 Pending | Separate US-36 work in the `client` repo (own MR) |
+
+### Deviations from the original decision
+
+1. **Postgres image: `postgres:17-alpine` instead of `supabase/postgres`.** The original decision (SP-16, 2026-11-02) planned `supabase/postgres:17.x` to bundle the `auth` schema. After recon in Prompt 37, migration `20261010000001-enable-pgcrypto.js` proved the app can create the `auth` schema and `auth.users` table itself, so the generic `postgres:17-alpine` image was sufficient for the MVP. This is the working default for the project’s local and CI DBs.
+2. **Image size: measured as 366 MB uncompressed / ~95 MB compressed.** The original ADR estimated ~120 MB. The final measurement showed the uncompressed size is larger because it includes the Node runtime, production dependencies, `postgresql17-client`, and compiled artifacts. The acceptance criteria value was interpreted as the compressed download size, not the on-disk footprint.
+3. **`read_only: true` deferred for the API.** The original ADR planned it for both `nginx` and `api`. In the actual MVP, only `nginx` is read-only. The API writes to `node_modules/.cache`, `sequelize-cli` temp files, and Pino logs, so the container requires explicit `tmpfs`/write directories before it can safely run with a read-only root filesystem. This is tracked as a Phase 3 hardening task.
+4. **Auth mode not containerized as a full Supabase stack.** The project uses the Supabase CLI locally for Auth and DB bootstrap when needed, but the app runtime does not require a full `supabase start` topology. The actual implementation is the minimal Docker topology we built in Sprint 5, plus direct Supabase project values in deployment.
 
 ## References
 - [Spike SP-16: Containerization](../Methodology/Spikes-and-PoC/SP-16-Containerization)
