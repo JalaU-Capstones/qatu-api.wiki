@@ -1329,9 +1329,9 @@ Scenario: Configuration is externalized
 Scenario: Images are published to GHCR
   Given the `publish-image.yml` workflow in both repos
   When a `v*` tag is pushed
-  Then the workflow builds and pushes `ghcr.io/jala-university1/qatu-api:<tag>` and `ghcr.io/jala-university1/qatu-client:<tag>`
+  Then the workflow builds and pushes `ghcr.io/jalau-capstones/qatu-api:<tag>` and `ghcr.io/jalau-capstones/qatu-client:<tag>`
   And the same images are also tagged `:latest`
-  And `docker pull ghcr.io/jala-university1/qatu-api:latest` works
+  And `docker pull ghcr.io/jalau-capstones/qatu-api:latest` works
 ```
 
 **Technical Notes:**

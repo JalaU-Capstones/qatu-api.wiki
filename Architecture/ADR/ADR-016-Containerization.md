@@ -23,11 +23,13 @@ This ADR records the container topology, security rules, and CI/CD integration. 
 | Service | Base image (runtime) | Ports (dev) | Ports (prod) | Non-root user |
 |---|---|---|---|---|
 | `api` | `node:26-alpine` | `3000:3000` | `expose: 3000` | `node` (1001) |
-| `client` | `nginx:1.29-alpine` (planned) | `5173:5173` (Vite dev) | `expose: 80` | `nginx` (101) |
-| `nginx` | `nginx:1.29-alpine` (planned) | not used | `80:80`, `443:443` | `nginx` (101) |
+| `client` (dev) | `node:26-alpine` + Vite | `5173:5173` | not used | `node` (1001) |
+| `client` (prod) | `nginx:1.29-alpine` | not used | `${CLIENT_PORT:-8080}:8080` | `nginx` (101) |
 | `postgres` | `postgres:17-alpine` | `expose: 5432` | `expose: 5432` | `postgres` |
 | `rabbitmq` | `rabbitmq:4.1-management-alpine` | `expose: 5672`, `5672:5672`, `15672:15672` | `expose: 5672` | `rabbitmq` |
 | `pgadmin` | `dpage/pgadmin4:9` | `8080:80` | not deployed | `pgadmin` |
+
+**Client split (dev vs prod):** The client ships as two distinct runtime stages of the same Dockerfile. In development, `docker-compose.dev.yml` overrides the service to `target: development`, which runs `pnpm dev --host 0.0.0.0` on port 5173 (Vite HMR). In production, `docker-compose.prod.yml` uses `target: runtime`, which serves the built `dist/` via nginx:1.29-alpine on port 8080. There is **no separate edge nginx** — the client's own nginx is the only entry point in prod and reverse-proxies `/v1/*` to `api:3000` over `qatu-net`.
 
 **Rationale for `expose` vs `ports`:**
 - `ports` opens the container to the host and (depending on firewall) to the internet. Only entry points use `ports`: `nginx` (prod), `client` (dev Vite), `api` (dev for direct testing), `pgadmin` and `rabbitmq` management (dev only).
@@ -153,15 +155,15 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/jala-university1/qatu-${{ github.event.repository.name }}:${{ github.ref_name }}
-            ghcr.io/jala-university1/qatu-${{ github.event.repository.name }}:latest
+            ghcr.io/jalau-capstones/${{ github.event.repository.name }}:${{ github.ref_name }}
+            ghcr.io/jalau-capstones/${{ github.event.repository.name }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 ```
 
 **Image names:**
-- `ghcr.io/jala-university1/qatu-api` (backend).
-- `ghcr.io/jala-university1/qatu-client` (frontend).
+- `ghcr.io/jalau-capstones/qatu-api` (backend; source: https://github.com/JalaU-Capstones/qatu-api).
+- `ghcr.io/jalau-capstones/qatu-client` (frontend; source: https://github.com/JalaU-Capstones/qatu-client).
 
 ### Documentation deliverable
 
@@ -232,7 +234,12 @@ The containerization work for US-36 was implemented between 2026-11-03 and 2026-
 | `.github/workflows/publish-image.yml` | ✅ Shipped | Multi-arch (`amd64,arm64`) → GHCR on `v*` tags |
 | `.gitlab-ci.yml` (`publish:image` job) | ✅ Shipped | `amd64` → GitLab Container Registry on `v*` tags |
 | `.docs/CONTAINERIZATION.md` | ✅ Shipped | ~330-line operator guide |
-| `client/Dockerfile` + `client/nginx/default.conf` | 🚧 Pending | Separate US-36 work in the `client` repo (own MR) |
+| `client/Dockerfile` | ✅ Shipped (branch `feature/us-36-containerization`) | Four stages (deps → build → development → runtime), `node:26-alpine` for build + `nginx:1.29-alpine` for runtime, non-root `nginx` UID 101, listens on 8080 |
+| `client/nginx/default.conf` | ✅ Shipped (branch `feature/us-36-containerization`) | `/healthz` probe, immutable cache for hashed assets, SPA fallback via `try_files`, `/v1/` reverse proxy to `api:3000` via `qatu-net`, `resolver 127.0.0.11 valid=5s` for deferred DNS |
+| `client/docker-compose.{yml,dev.yml,prod.yml}` | ✅ Shipped | Joins external `qatu-net`; dev runs `pnpm dev` on 5173; prod runs nginx on 8080 |
+| `client/.github/workflows/publish-image.yml` | ✅ Shipped | Multi-arch (`amd64,arm64`) → GHCR on `v*` tags |
+| `client/.gitlab-ci.yml` (`publish:image` job) | ✅ Shipped | `amd64` → GitLab Registry on `v*` tags |
+| `client/Makefile` | ✅ Shipped | `docker:build`, `docker:up:dev`, `docker:up:prod`, `docker:down`, `publish-check`, `tag`, `tag-push` |
 
 ### Deviations from the original decision
 
@@ -240,6 +247,9 @@ The containerization work for US-36 was implemented between 2026-11-03 and 2026-
 2. **Image size: measured as 366 MB uncompressed / ~95 MB compressed.** The original ADR estimated ~120 MB. The final measurement showed the uncompressed size is larger because it includes the Node runtime, production dependencies, `postgresql17-client`, and compiled artifacts. The acceptance criteria value was interpreted as the compressed download size, not the on-disk footprint.
 3. **`read_only: true` deferred for the API.** The original ADR planned it for both `nginx` and `api`. In the actual MVP, only `nginx` is read-only. The API writes to `node_modules/.cache`, `sequelize-cli` temp files, and Pino logs, so the container requires explicit `tmpfs`/write directories before it can safely run with a read-only root filesystem. This is tracked as a Phase 3 hardening task.
 4. **Auth mode not containerized as a full Supabase stack.** The project uses the Supabase CLI locally for Auth and DB bootstrap when needed, but the app runtime does not require a full `supabase start` topology. The actual implementation is the minimal Docker topology we built in Sprint 5, plus direct Supabase project values in deployment.
+5. **Client: single nginx (no separate edge nginx).** The original ADR-016 planned a `client:80` static container plus a separate `nginx:80/443` reverse proxy in front. The shipped implementation consolidates both into a single nginx (the client's runtime stage), which serves the SPA and reverse-proxies `/v1/*` to `api:3000` via `qatu-net`. Rationale: fewer containers, no functional loss at capstone scale, and the /v1 proxy is a single `location` block. If a dedicated edge nginx is ever needed (TLS termination, rate limiting at the edge), it can be added without changing the client's runtime stage.
+6. **Client: nginx listens on 8080 instead of 80.** The client's nginx runs as `USER nginx` (UID 101) with no `NET_BIND_SERVICE` capability. Port 80 requires either root or `cap_add`, which we rejected to keep the "no capabilities" hardening. In dev the host maps `CLIENT_DEV_PORT=5173` (Vite); in prod the host maps `CLIENT_PORT=8080` by default, and can be set to 80 in `.env` for real production deployments where the host Docker daemon allows port binding (standard rootful Docker). Same functional result, more secure.
+7. **Client: deferred DNS resolution in nginx `/v1` proxy.** `nginx:1.29-alpine` resolves upstream hostnames at config-parse time, which caused `host not found in upstream "api"` when the client was started standalone (api not yet on `qatu-net`). Fix: `resolver 127.0.0.11 valid=5s;` (Docker embedded DNS) plus a variable `set $api_upstream http://api:3000; proxy_pass $api_upstream$request_uri;`. DNS is now deferred to request time; the client starts cleanly and returns 502 on `/v1/products` when the api is unreachable, instead of crashing. This also makes rolling restarts of the api invisible to the client after the first request.
 
 ## References
 - [Spike SP-16: Containerization](../Methodology/Spikes-and-PoC/SP-16-Containerization)

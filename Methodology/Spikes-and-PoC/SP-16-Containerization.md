@@ -85,11 +85,11 @@ RUN pnpm build                        # ← only re-runs when source changes
 ### Dev vs prod topology
 | Concern | Development | Production |
 |---|---|---|
-| API | `node:26-alpine`, `pnpm dev`, source mounted as volume, hot-reload | Multi-stage, `node dist/server.js`, non-root |
-| Client | `node:26-alpine`, `pnpm dev` (Vite), source mounted | Multi-stage, static files served by nginx |
-| Postgres | `expose: 5432` internally, pgAdmin via separate dev-tools compose | `expose: 5432` only (internal), no host mapping |
-| RabbitMQ | `5672:5672` + `15672:15672` in dev | `expose: 5672` only, management UI not exposed |
-| Nginx | Not used | Reverse proxy on 80/443 → client + API |
+| API | `node:26-alpine`, `pnpm dev` on `3000`, source mounted as volume, hot-reload | Multi-stage `node:26-alpine`, `node dist/server.js`, `expose: 3000`, non-root |
+| Client | `node:26-alpine`, Vite on `5173`, source mounted | `nginx:1.29-alpine` exposing `8080`, serves the SPA and proxies `/v1/` to `api:3000` |
+| Postgres | `postgres:17-alpine`, `expose: 5432`, pgAdmin via separate dev-tools compose | `postgres:17-alpine`, `expose: 5432` only (internal), no host mapping |
+| RabbitMQ | `rabbitmq:4.1-management-alpine`, expose `5672` (and dev management UI on `15672`) | `rabbitmq:4.1-management-alpine`, `expose: 5672` only; management UI not exposed |
+| pgAdmin | Optional `dpage/pgadmin4:9`, `8080` in dev-tools only | Not deployed |
 | Migrations | Manual (`pnpm db:migrate`) | Automatic via `entrypoint.sh` on `api` container |
 | Secrets | `.env` file, mounted | `.env` file via CI/CD secrets, never baked |
 
@@ -130,7 +130,7 @@ This guarantees migrations are always applied before the API accepts traffic. `d
 GitHub Actions workflow `.github/workflows/publish-image.yml` (per repo) triggers on:
 - `push: tags: ['v*']` — release tags.
 - `workflow_dispatch` — manual.
-Builds the multi-stage image, tags it with `ghcr.io/jala-university1/qatu-api:${VERSION}` (or `:latest` on default branch), logs in to GHCR with `${{ secrets.GITHUB_TOKEN }}`, and pushes.
+Builds the multi-stage image, tags it with `ghcr.io/jalau-capstones/qatu-api:${VERSION}` (or `:latest` on default branch), logs in to GHCR with `${{ secrets.GITHUB_TOKEN }}`, and pushes.
 
 ### Documentation deliverable
 Each repo gets a `.docs/CONTAINERIZATION.md` covering:
@@ -171,11 +171,11 @@ The Qatu API only needs two Supabase-provided services:
 
 | Container | Purpose | Notes |
 |---|---|---|
-| `api` | Express API (our repo) | Multi-stage Node 26. |
-| `postgres` | `supabase/postgres:17.x.x` | Holds `auth.users` + app tables. |
-| `gotrue` | `supabase/gotrue:v2.x.x` | Connects to the `postgres` container. |
-| `rabbitmq` | `rabbitmq:4.1-management-alpine` | Message broker (ADR-014). |
-| `pgadmin` (dev only) | `dpage/pgadmin4` | Admin UI for the database. |
+| `api` | Express API (our repo) | `node:26-alpine`, port 3000. |
+| `client` | Marketplace frontend | Dev: `node:26-alpine` with Vite on 5173. Prod: `nginx:1.29-alpine` on 8080, serving the SPA and proxying `/v1/` to `api:3000`. |
+| `postgres` | Application database | `postgres:17-alpine`, expose 5432. |
+| `rabbitmq` | Message broker (ADR-014) | `rabbitmq:4.1-management-alpine`, expose 5672. |
+| `pgadmin` (optional, dev only) | Database admin UI | `dpage/pgadmin4:9`, port 8080; dev-tools only. |
 
 This gives us a minimal but production-adjacent topology without recreating the entire Supabase CLI stack.
 
@@ -200,15 +200,19 @@ This gives us a minimal but production-adjacent topology without recreating the 
 5. **GHCR over Docker Hub** because it eliminates duplicate credentials and integrates with GitHub Actions.
 6. **Migrations on startup** via `entrypoint.sh` is the standard for single-instance deployments. If we ever scale horizontally, we'll move to a dedicated migration job (Phase 3).
 7. **Non-root user is free** on both Alpine images; no need to create a custom UID.
+8. **Client nginx serves as edge proxy.** Consolidating the SPA and `/v1` reverse proxy in one nginx (the client's runtime stage) proved simpler than a separate edge nginx and fully satisfies the demo + production requirements. The 502-on-api-down behavior (via deferred DNS) is a net win for rolling restarts.
+9. **Non-root + unprivileged port is free on nginx Alpine.** `USER nginx` (UID 101) plus `listen 8080` (unprivileged) removes the need for `NET_BIND_SERVICE` / `cap_add` without any functional loss in dev or prod. Host port remap (e.g., `CLIENT_PORT=80:8080`) is a `.env` change, not a Dockerfile change.
+10. **Deferred DNS in nginx is a one-liner.** `resolver 127.0.0.11 valid=5s;` + `proxy_pass $var$request_uri;` eliminates the "host not found in upstream" startup failure. Worth documenting as the default pattern for any service that reverse-proxies to a sibling container.
 
 ## Recommendation
 Adopt the implemented multi-stage Alpine Docker setup with:
 - `node:26-alpine` for the API runtime.
-- `nginx:1.29-alpine` for the frontend runtime (planned in the client repo; production static serving is the target).
+- `nginx:1.29-alpine` for the client runtime (SPA + `/v1` reverse proxy on port 8080, non-root).
+- The `client` Dockerfile mirrors the API's 4-stage pattern (deps → build → development → runtime).
 - `postgres:17-alpine` and `rabbitmq:4.1-management-alpine` as pinned base images for the actual Sprint 5 build.
 - Two compose files per environment: `docker-compose.yml` (base) + `docker-compose.dev.yml` / `docker-compose.prod.yml` (overrides).
 - pgAdmin and RabbitMQ Management UI in a separate `docker-compose.dev-tools.yml`.
-- GHCR image names `ghcr.io/<org>/qatu-api` and `ghcr.io/<org>/qatu-client`.
+- GHCR image names `ghcr.io/jalau-capstones/qatu-api` and `ghcr.io/jalau-capstones/qatu-client`.
 
 ## Decision
 **Accepted for the MVP implementation.** The original assumptions were corrected to match the actual shipped settings: Node 26, Postgres 17, RabbitMQ 4.1, nginx 1.29, and a deferred `read_only` hardening path for the API. See ADR-016 for the full implementation delta.

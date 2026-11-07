@@ -169,7 +169,7 @@ GitLab issue: [#37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.
 - **T-65**: Write `client/Dockerfile` (multi-stage: build with `node:22-alpine`, runtime with `nginx:1.27-alpine`), `client/.dockerignore`, `client/nginx/default.conf` (SPA fallback), `client/.env.example`.
 - **T-66**: Write `docker-compose.yml` (base: services, networks, volumes) + `docker-compose.dev.yml` (bind mounts, `pnpm dev`, exposed pgAdmin/RabbitMQ mgmt ports).
 - **T-67**: Write `docker-compose.prod.yml` (multi-stage images, nginx reverse proxy, migrations auto, `expose`-only for postgres/rabbitmq) + `docker-compose.dev-tools.yml` (pgAdmin on 8080:80).
-- **T-68**: Write `.github/workflows/publish-image.yml` in both repos (trigger on `push: tags: ['v*']` + `workflow_dispatch`; GHCR login via `${{ secrets.GITHUB_TOKEN }}`; push to `ghcr.io/jala-university1/qatu-<repo>:<tag>` and `:latest`).
+- **T-68**: Write `.github/workflows/publish-image.yml` in both repos (trigger on `push: tags: ['v*']` + `workflow_dispatch`; GHCR login via `${{ secrets.GITHUB_TOKEN }}`; push to `ghcr.io/jalau-capstones/qatu-<repo>:<tag>` and `:latest`).
 - **T-69**: Write `api/.docs/CONTAINERIZATION.md` and `client/.docs/CONTAINERIZATION.md` (Prerequisites, Environment setup, Dev workflow, Prod workflow, How to add a new service, Debugging, Env var reference).
 - **T-70**: Verify dev + prod topologies end-to-end (healthcheck pass, migrations run against empty DB, SPA reachable via nginx, postgres/rabbitmq not reachable from host in prod).
 - **T-71**: Verify GHCR workflow with a `v0.1.0-test` tag pushed to a branch; confirm both images pull via `docker pull`.
