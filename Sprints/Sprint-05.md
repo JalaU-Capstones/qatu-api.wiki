@@ -1,7 +1,23 @@
 # Sprint 05
 
 ## Status
-Ready for Sprint Planning on 2026-11-03. Final backlog confirmation during the ceremony.
+**Closed 2026-11-08.** 16/34 SP completed (US-03, US-04, US-36). Carryover to Sprint 6: US-12, US-13, US-14, US-15 (18 SP).
+
+## Sprint Closure Summary
+
+| Story | Status | Owner | SP | Notes |
+|-------|--------|-------|----|-------|
+| US-03 | ✅ Done | @agusmounier | 5 | Social Login (FE) merged to `develop`. |
+| US-04 | ✅ Done | @Leotopo | 3 | Profile Management merged to `develop` (avatar upload included). |
+| US-36 | ✅ Done | @CodeWithBotinaOficial | 8 | Containerization merged; `v1.0.0` released on GHCR + GitLab Registry; GitLab issue `api#37` closed. |
+| US-12 | ⏭ Carryover → Sprint 6 | @Gadrilee | 5 | Seller View Orders — in progress, not completed. |
+| US-13 | ⏭ Carryover → Sprint 6 | @Gadrilee | 3 | Update Order Status — blocked by US-12. |
+| US-14 | ⏭ Carryover → Sprint 6 | @agusmounier | 5 | Apply as Seller — not completed. |
+| US-15 | ⏭ Carryover → Sprint 6 | @Leotopo | 5 | Approve/Reject Seller Application — not completed. |
+
+**Committed:** 34 SP · **Completed:** 16 SP · **Carryover:** 18 SP
+
+**Story Slip Protocol applied:** US-12 through US-15 were flagged as carryover on 2026-11-08 and approved for Sprint 6 in this closure. No undocumented carryover.
 
 ## Sprint Details
 | Field | Value |
@@ -160,7 +176,7 @@ Blocked by: US-14 (needs applications to review).
 
 ### US-36 — Containerization (DevOps Lab Week 2) [8 SP]
 
-Blocked by: none (all base images are public). Design decisions in [SP-16](../../Methodology/Spikes-and-PoC/SP-16-Containerization) and [ADR-016](../../Architecture/ADR/ADR-016-Containerization).
+Blocked by: none (all base images are public). Design decisions in [SP-16](../Methodology/Spikes-and-PoC/SP-16-Containerization) and [ADR-016](../Architecture/ADR/ADR-016-Containerization).
 
 GitLab issue: [#37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api/-/work_items/37).
 
