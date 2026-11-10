@@ -62,6 +62,8 @@ This page is the single source of truth for creating the Product Backlog in GitL
 | US-32 | api | None |
 | US-33 | api | client |
 | US-34 | api | None |
+| US-35 | api | client |
+| US-36 | api | client |
 
 ### How to Create a User Story Issue
 
@@ -378,6 +380,107 @@ Scenario: Update with invalid data
 - `component::backend`
 - `component::frontend`
 - `estimate::3`
+
+**Milestone:** TBD
+
+**Epic:** EP-01: Authentication and User Management
+
+**Assignees:** TBD
+
+---
+
+### US-35: Auth Session Refactor (HttpOnly Cookies)
+
+**Title:** `US-35: Auth Session Refactor (HttpOnly Cookies)`
+
+**Type:** Issue
+
+**Description:**
+## User Story
+As a security-conscious developer, I want the authentication session to use HttpOnly cookies instead of `localStorage` so that XSS attacks cannot exfiltrate the session token, and so that the platform meets pre-release security standards.
+
+## Acceptance Criteria
+
+```gherkin
+Scenario: Login sets HttpOnly cookie
+  Given I am a registered buyer on the login page
+  When I submit valid credentials
+  Then the backend responds with Set-Cookie headers containing the access and refresh tokens
+  And the cookies are HttpOnly, Secure, and SameSite=Strict (or Lax)
+  And no token is exposed in the JSON response body
+  And the frontend stores no token in localStorage or sessionStorage
+
+Scenario: Authenticated requests use the cookie
+  Given I am authenticated with a valid HttpOnly cookie
+  When I make a request to a protected endpoint
+  Then the browser automatically includes the cookie
+  And the backend extracts the token from the cookie instead of the Authorization header
+  And the request succeeds with the correct user identity
+
+Scenario: Access token refresh
+  Given my access token has expired
+  And my refresh token is still valid
+  When I make a request to a protected endpoint
+  Then the backend returns 401 with a REFRESH_REQUIRED code
+  And the frontend calls POST /v1/auth/refresh
+  And the backend issues new access and refresh cookies
+  And the original request is retried automatically
+
+Scenario: Logout clears the session
+  Given I am authenticated with a valid HttpOnly cookie
+  When I call POST /v1/auth/logout
+  Then the backend invalidates the session on Supabase
+  And the response clears both cookies (Set-Cookie with Max-Age=0)
+  And subsequent requests to protected endpoints return 401
+
+Scenario: Current user endpoint
+  Given I have a valid HttpOnly cookie
+  When I call GET /v1/auth/me
+  Then I receive my user profile and roles
+  And the response contains no token (the token lives only in the cookie)
+
+Scenario: Cookie flags are enforced
+  Given a response that sets a session cookie
+  Then the cookie has HttpOnly; Secure; SameSite=Strict; Path=/
+  And the cookie value is not readable from document.cookie
+```
+
+## Technical Notes
+- Backend: add `POST /v1/auth/logout`, `GET /v1/auth/me`, `POST /v1/auth/refresh` endpoints.
+- Backend: replace `authMiddleware` bearer-token extraction with cookie-based extraction (with a fallback to Bearer token backward compatibility during migration).
+- Frontend: remove `localStorage` usage from `authStore` (or repurpose it for non-sensitive UI state).
+- Frontend: use `credentials: 'include'` on all authenticated requests (`apiFetch` helper).
+- Frontend: automatically call `/refresh` on 401 with `REFRESH_REQUIRED` (retry once, then redirect to `/login`).
+- Requires CORS update: `Access-Control-Allow-Credentials: true` + specific origin (no wildcard).
+- CSRF protection required: either double-submit cookie or Origin/Referer validation.
+- See ADR-012 for the decision rationale and SP-12 for the design analysis.
+
+## Definition of Done
+- Code reviewed and merged.
+- Unit tests pass (backend + frontend).
+- Integration test with a real browser (Puppeteer) verifying the full login → refresh → logout cycle.
+- Cookie flags verified in DevTools (HttpOnly, Secure, SameSite).
+- No token present in `localStorage`, `sessionStorage`, or JSON response bodies.
+- OWASP Top 10 CSRF + XSS mitigations verified.
+- API documentation (OpenAPI) updated with the new endpoints and cookie security scheme.
+- Wiki updated with ADR-012 and SP-12.
+
+## References
+- [Artifacts/User-Stories](User-Stories.md)
+- [ADR-012: Auth Session (HttpOnly Cookies)](../Architecture/ADR/ADR-012-Auth-Session-HttpOnly)
+- [SP-12: Auth Session Spike](../Methodology/Spikes-and-PoC/SP-12-Auth-Session-HttpOnly)
+- [GitLab issue api#36](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api/-/work_items/36)
+
+**Labels:**
+- `type::feature`
+- `priority::must`
+- `status::done`
+- `epic::authentication`
+- `repo::api`
+- `repo::client`
+- `component::backend`
+- `component::frontend`
+- `estimate::5`
 
 **Milestone:** TBD
 
@@ -2184,6 +2287,99 @@ Scenario: Seeders run in staging
 
 ---
 
+### US-36: Containerize api + client for DevOps Lab Week 2
+
+**Title:** `US-36: Containerize api + client for DevOps Lab Week 2`
+
+**Type:** Issue
+
+**Description:**
+## User Story
+As a developer of Qatu Marketplace, I want the full stack (api, client, database, broker) to be containerized with multi-stage Dockerfiles, a dev/prod compose topology, and GHCR-published images, so that the team has reproducible builds, prod parity, secure-by-default configuration, and satisfies the DevOps Lab Week 2 requirements.
+
+## Acceptance Criteria
+
+```gherkin
+Scenario: Dev environment is reproducible
+  Given a fresh clone of `api` and `client`
+  When the developer runs `cp .env.example .env` in both repos and `docker compose -f docker-compose.yml -f docker-compose.dev.yml up`
+  Then all containers (api, client, postgres, rabbitmq) start healthy
+  And the api is reachable at http://localhost:3000/v1
+  And the client is reachable at http://localhost:5173
+  And postgres is reachable only via pgAdmin at http://localhost:8080
+  And rabbitmq management is reachable only at http://localhost:15672
+
+Scenario: Prod environment serves the SPA via nginx
+  Given the built multi-stage images
+  When the operator runs `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`
+  Then nginx serves the SPA on port 80
+  And nginx proxies `/v1/` to `api:3000`
+  And postgres and rabbitmq are NOT reachable from the host (only `expose`)
+  And migrations run automatically before the api accepts traffic
+
+Scenario: Images are small and secure
+  Given the built images
+  When I run `docker images`
+  Then the api image is under 200 MB
+  And the client image is under 40 MB
+  And neither image contains build tools (TypeScript compiler, dev dependencies)
+  And both containers run as non-root users
+  And both containers have `security_opt: no-new-privileges` and `cap_drop: ALL`
+
+Scenario: Configuration is externalized
+  Given the running containers
+  When I grep for hardcoded ports, hosts, or secrets in Dockerfiles, compose files, and source
+  Then no hardcoded values are found
+  And every configuration value comes from `.env` with a sensible default (`${VAR:-default}`)
+  And a `.env.example` exists in both repos documenting every variable
+
+Scenario: Images are published to GHCR
+  Given the `publish-image.yml` workflow in both repos
+  When a `v*` tag is pushed
+  Then the workflow builds and pushes `ghcr.io/jalau-capstones/qatu-api:<tag>` and `ghcr.io/jalau-capstones/qatu-client:<tag>`
+  And the same images are also tagged `:latest`
+  And `docker pull ghcr.io/jalau-capstones/qatu-api:latest` works
+```
+
+## Technical Notes
+- Design decisions: [SP-16](../Methodology/Spikes-and-PoC/SP-16-Containerization) and [ADR-016](../Architecture/ADR/ADR-016-Containerization).
+- Deadline: 2026-11-08, 23:59 UTC-4.
+- Runtime images: `node:22-alpine` (api), `nginx:1.27-alpine` (client).
+- Migrations automated via `api/docker/entrypoint.sh`.
+- Full deliverables and best-practice checklist: [issue #37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api/-/work_items/37).
+
+## Definition of Done
+- Code reviewed and merged.
+- Both Dockerfiles build.
+- Dev and prod compose topologies verified end-to-end.
+- Migrations run on api startup against an empty DB.
+- GHCR workflow produces both images.
+- `api/.docs/CONTAINERIZATION.md` and `client/.docs/CONTAINERIZATION.md` exist.
+
+## References
+- [Artifacts/User-Stories](User-Stories.md)
+- [SP-16: Containerization](../Methodology/Spikes-and-PoC/SP-16-Containerization)
+- [ADR-016: Containerization](../Architecture/ADR/ADR-016-Containerization)
+- [GitLab issue api#37](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api/-/work_items/37)
+
+**Labels:**
+- `type::feature`
+- `priority::must`
+- `status::done`
+- `epic::devops`
+- `repo::api`
+- `repo::client`
+- `component::infrastructure`
+- `estimate::8`
+
+**Milestone:** TBD
+
+**Epic:** EP-12: Infrastructure and DevOps
+
+**Assignees:** TBD
+
+---
+
 ## EP-13: Documentation and API Contract
 
 ### US-31: OpenAPI Specification
@@ -2477,7 +2673,7 @@ This table summarizes the fields needed for creating each Issue. Use it as a che
 | US-33 | US-33: Unit Tests | Issue | api | type::task, priority::must, status::todo, epic::testing, repo::api, repo::client, component::backend, component::frontend, technical-debt, estimate::8 | EP-14 | 8 |
 | US-34 | US-34: Integration Tests | Issue | api | type::task, priority::must, status::todo, epic::testing, repo::api, component::backend, component::database, component::infrastructure, technical-debt, estimate::8 | EP-14 | 8 |
 | US-35 | US-35: Auth Session Refactor (HttpOnly Cookies) | Issue | api | type::feature, priority::must, status::done, epic::authentication, repo::api, repo::client, component::backend, component::frontend, estimate::5 | EP-01 | 5 |
-| US-36 | US-36: Containerize api + client (DevOps Lab Week 2) | Issue | api | type::feature, priority::must, status::todo, epic::devops, repo::api, repo::client, component::infrastructure, estimate::8 | EP-12 | 8 |
+| US-36 | US-36: Containerize api + client (DevOps Lab Week 2) | Issue | api | type::feature, priority::must, status::done, epic::devops, repo::api, repo::client, component::infrastructure, estimate::8 | EP-12 | 8 |
 
 ## Notes
 

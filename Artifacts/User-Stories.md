@@ -1366,10 +1366,10 @@ Scenario: Images are published to GHCR
 | EP-09: Security and Compliance | 3 | 16 |
 | EP-10: Performance and Availability | 1 | 5 |
 | EP-11: Responsive Frontend | 1 | 8 |
-| EP-12: Infrastructure and DevOps | 2 | 8 |
+| EP-12: Infrastructure and DevOps | 3 | 16 |
 | EP-13: Documentation and API Contract | 2 | 7 |
 | EP-14: Testing and Quality | 2 | 16 |
-| **Total** | **35** | **159** |
+| **Total** | **36** | **167** |
 
 *Note: Total story points will be refined during Sprint Planning. Some stories may be split further if they exceed 8 SP.*
 
