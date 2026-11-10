@@ -71,6 +71,7 @@ The following spikes are required by the project constraints:
 | SP-14 | Message Broker Reliability | How should RabbitMQ events be persisted, retried, deduplicated, and dead-lettered? |
 | SP-15 | Account Management | How should we handle user identities when supporting both Email/Password and Google OAuth? |
 | SP-16 | Containerization | How should we containerize the full stack (dev + prod) with multi-stage builds, secure networking, and GHCR publishing? |
+| SP-17 | Seller Orders / Status | How should sellers see their order lines, transition shared order status, and notify buyers without breaking dual-role `/orders`? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

@@ -554,6 +554,8 @@ Scenario: Seller cannot see orders without their products
   Then I do not see orders that do not contain my products
 ```
 
+**References:** [SP-17](../Methodology/Spikes-and-PoC/SP-17-Order-Status-and-Seller-Visibility), [ADR-017: Order Status Transitions](../Architecture/ADR/ADR-017-Order-Status-Transitions)
+
 ---
 
 ### US-13: Update Order Status
@@ -585,6 +587,8 @@ Scenario: Update other seller's order
   When I attempt to update an order that does not contain my products
   Then I receive a 403 Forbidden response
 ```
+
+**References:** [SP-17](../Methodology/Spikes-and-PoC/SP-17-Order-Status-and-Seller-Visibility), [ADR-017: Order Status Transitions](../Architecture/ADR/ADR-017-Order-Status-Transitions), [ADR-014: Message Broker](../Architecture/ADR/ADR-014-Message-Broker)
 
 ---
 
