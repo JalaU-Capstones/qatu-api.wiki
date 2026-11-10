@@ -74,12 +74,12 @@ By the end of Sprint 6, the team aims to deliver:
 - `back-end` + `front-end` isolated Docker networks (per ADR-017)
 - `lb` nginx service with TLS 1.2+ termination, HTTP→HTTPS redirect, HSTS
 - Self-signed cert generation script (dev/staging only, git-ignored certs)
-- `Architecture/DevOps.md` + `Architecture/ADR/ADR-017-DevOps-Topology.md` (already merged in `94d4357`)
+- `Architecture/DevOps.md` + `Architecture/ADR/ADR-018-DevOps-Topology.md` (already merged in `94d4357`)
 - Full stack proof: `curl -k https://localhost:8443/v1/products` returns JSON
 
 **References:**
 - [Architecture/DevOps](../Architecture/DevOps)
-- [ADR-017: DevOps Topology](../Architecture/ADR/ADR-017-DevOps-Topology)
+- [ADR-018: DevOps Topology](../Architecture/ADR/ADR-018-DevOps-Topology)
 - [SP-16: Containerization](../Methodology/Spikes-and-PoC/SP-16-Containerization)
 - [ADR-016: Containerization](../Architecture/ADR/ADR-016-Containerization)
 
@@ -216,5 +216,5 @@ The 85-minute slot covers four ceremonies:
 - [Members and Roles](../Team/Members-and-Roles)
 - [Definition of Done](../Project/Definition-of-Done)
 - [Architecture/DevOps](../Architecture/DevOps)
-- [ADR-017: DevOps Topology](../Architecture/ADR/ADR-017-DevOps-Topology)
+- [ADR-018: DevOps Topology](../Architecture/ADR/ADR-018-DevOps-Topology)
 - [DevOps Lab Week 3 tracking: #3](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/3) · [#4](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/4) · [#5](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/5) · [#6](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/6)
