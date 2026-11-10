@@ -30,6 +30,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-015 | Account Management | Accepted | 2026-11-02 |
 | ADR-016 | Containerization | Accepted | 2026-11-02 |
 | ADR-017 | Order Status Transitions and Seller Order Visibility | Accepted | 2026-11-09 |
+| ADR-018 | DevOps Topology | Accepted | 2026-11-09 |
 
 ## ADR Template
 
@@ -106,3 +107,6 @@ The team adopts Supabase's automatic identity linking for matching verified emai
 
 ### ADR-016: Containerization
 The team adopts multi-stage Alpine Dockerfiles, `.env`-driven configuration with defaults, a split compose topology (base + dev/prod overrides), and GHCR-based image publishing. PostgreSQL and RabbitMQ are internal-only in production (`expose`, not `ports`); pgAdmin and RabbitMQ Management are dev-only. Migrations run on `api` startup via `entrypoint.sh`. All app containers run non-root with `security_opt: no-new-privileges`, `cap_drop: ALL`, and `read_only: true` where applicable.
+
+### ADR-018: DevOps Topology
+The team adopts a three-network topology (`front-end` for `lb` + `client`, `back-end` for `api` + `postgres` + `rabbitmq`, `qatu-net` as a cross-repo bridge between `client` and `api`), an `lb` nginx service terminating TLS, a self-signed certificate for dev/staging (CN = local LAN IP, generated via `client/scripts/generate-dev-certs.sh`), HTTP→HTTPS redirect with HSTS, and TLS 1.2+ enforcement. This complements ADR-016 (base containerization) by adding tiered isolation and a single policy point for public traffic. Production replaces the self-signed cert with a CA-signed one without changing the `lb` config.

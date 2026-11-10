@@ -59,6 +59,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Security](Architecture/Security)
 - [Testing Strategy](Architecture/Testing-Strategy)
 - [Deployment and Environments](Architecture/Deployment-and-Environments)
+- [DevOps](Architecture/DevOps)
 - [UI Design System](Architecture/UI-Design-System)
 
 ### Architecture Decision Records
@@ -81,6 +82,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-015: Account Management](Architecture/ADR/ADR-015-Account-Management)
 - [ADR-016: Containerization](Architecture/ADR/ADR-016-Containerization)
 - [ADR-017: Order Status Transitions](Architecture/ADR/ADR-017-Order-Status-Transitions)
+- [ADR-018: DevOps Topology](Architecture/ADR/ADR-018-DevOps-Topology)
 
 ## Sprints
 
