@@ -29,6 +29,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-014 | Message Broker (RabbitMQ + Transactional Outbox) | Accepted | 2026-10-31 |
 | ADR-015 | Account Management | Accepted | 2026-11-02 |
 | ADR-016 | Containerization | Accepted | 2026-11-02 |
+| ADR-017 | Order Status Transitions and Seller Order Visibility | Accepted | 2026-11-09 |
 
 ## ADR Template
 

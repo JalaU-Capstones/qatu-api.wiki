@@ -80,6 +80,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-014: Message Broker](Architecture/ADR/ADR-014-Message-Broker)
 - [ADR-015: Account Management](Architecture/ADR/ADR-015-Account-Management)
 - [ADR-016: Containerization](Architecture/ADR/ADR-016-Containerization)
+- [ADR-017: Order Status Transitions](Architecture/ADR/ADR-017-Order-Status-Transitions)
 
 ## Sprints
 
