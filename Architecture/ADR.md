@@ -32,6 +32,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-017 | Order Status Transitions and Seller Order Visibility | Accepted | 2026-11-09 |
 | ADR-018 | DevOps Topology | Accepted | 2026-11-09 |
 | ADR-019 | Image Delivery URL Strategy | Accepted | 2026-11-13 |
+| ADR-020 | Database Topology and Schema Ownership | Accepted | 2026-11-13 |
 
 ## ADR Template
 
@@ -114,3 +115,6 @@ The team adopts a three-network topology (`front-end` for `lb` + `client`, `back
 
 ### ADR-019: Image Delivery URL Strategy
 The team adopts a client-side nginx reverse proxy (Option A) to serve image URLs from the SPA origin (`{PUBLIC_APP_URL}/{bucket}/{path}`) instead of the Supabase Storage host. The rollout is phased and gated by the `PUBLIC_APP_URL` environment variable: empty (default) preserves the current Supabase URLs; set switches to the SPA-origin scheme. Phase 1 (backend mechanism + env toggle) ships with US-16 backend; Phase 2 (frontend nginx proxy) ships with US-16 frontend; Phase 3 (CDN offload) is future work. No database migration is needed because only paths are stored. This complements ADR-010 (Supabase Storage) and ADR-018 (DevOps topology).
+
+### ADR-020: Database Topology and Schema Ownership
+The team adopts one Postgres database per environment with two schema owners: Supabase owns `auth.*` and `storage.*` (touched only by `supabase/migrations/*.sql` and `supabase/seed.sql`); Sequelize owns `public.*` (touched only by Sequelize migrations and seeders). Cross-schema interaction is limited to FK (`public.profiles.id → auth.users.id`), read-only use of `auth.uid()`/`auth.jwt()` in RLS policies on `public.*`, and exactly one trigger (`handle_new_user`) installed by Supabase migrations and guarded to no-op if `public.profiles` is absent. The `auth` schema shim in `20261010000001-enable-pgcrypto.js` is retired; the default `DATABASE_URL` moves to Modo A (`host.docker.internal:54322`); `supabase/seed.sql` seeds `auth.users` and a new Sequelize seeder provisions their profiles and roles. Bootstrap order (`supabase db reset` → `pnpm db:migrate` → `pnpm db:seed:all`) becomes canonical. This supersedes the implicit "shim" pattern in the current migrations.
