@@ -47,6 +47,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-14: Message Broker](Methodology/Spikes-and-PoC/SP-14-Message-Broker)
 - [SP-15: Account Management OAuth](Methodology/Spikes-and-PoC/SP-15-Account-Management-OAuth)
 - [SP-16: Containerization](Methodology/Spikes-and-PoC/SP-16-Containerization)
+- [SP-18: Image Delivery URL Strategy](Methodology/Spikes-and-PoC/SP-18-Image-Delivery-URL-Strategy)
 
 ## Architecture
 
@@ -83,6 +84,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-016: Containerization](Architecture/ADR/ADR-016-Containerization)
 - [ADR-017: Order Status Transitions](Architecture/ADR/ADR-017-Order-Status-Transitions)
 - [ADR-018: DevOps Topology](Architecture/ADR/ADR-018-DevOps-Topology)
+- [ADR-019: Image Delivery URL Strategy](Architecture/ADR/ADR-019-Image-Delivery-URL-Strategy)
 
 ## Sprints
 

@@ -217,4 +217,6 @@ The 85-minute slot covers four ceremonies:
 - [Definition of Done](../Project/Definition-of-Done)
 - [Architecture/DevOps](../Architecture/DevOps)
 - [ADR-018: DevOps Topology](../Architecture/ADR/ADR-018-DevOps-Topology)
+- [SP-18: Image Delivery URL Strategy](../Methodology/Spikes-and-PoC/SP-18-Image-Delivery-URL-Strategy)
+- [ADR-019: Image Delivery URL Strategy](../Architecture/ADR/ADR-019-Image-Delivery-URL-Strategy)
 - [DevOps Lab Week 3 tracking: #3](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/3) · [#4](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/4) · [#5](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/5) · [#6](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/6)

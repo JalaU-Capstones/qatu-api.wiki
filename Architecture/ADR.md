@@ -31,6 +31,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-016 | Containerization | Accepted | 2026-11-02 |
 | ADR-017 | Order Status Transitions and Seller Order Visibility | Accepted | 2026-11-09 |
 | ADR-018 | DevOps Topology | Accepted | 2026-11-09 |
+| ADR-019 | Image Delivery URL Strategy | Accepted | 2026-11-13 |
 
 ## ADR Template
 
@@ -110,3 +111,6 @@ The team adopts multi-stage Alpine Dockerfiles, `.env`-driven configuration with
 
 ### ADR-018: DevOps Topology
 The team adopts a three-network topology (`front-end` for `lb` + `client`, `back-end` for `api` + `postgres` + `rabbitmq`, `qatu-net` as a cross-repo bridge between `client` and `api`), an `lb` nginx service terminating TLS, a self-signed certificate for dev/staging (CN = local LAN IP, generated via `client/scripts/generate-dev-certs.sh`), HTTP→HTTPS redirect with HSTS, and TLS 1.2+ enforcement. This complements ADR-016 (base containerization) by adding tiered isolation and a single policy point for public traffic. Production replaces the self-signed cert with a CA-signed one without changing the `lb` config.
+
+### ADR-019: Image Delivery URL Strategy
+The team adopts a client-side nginx reverse proxy (Option A) to serve image URLs from the SPA origin (`{PUBLIC_APP_URL}/{bucket}/{path}`) instead of the Supabase Storage host. The rollout is phased and gated by the `PUBLIC_APP_URL` environment variable: empty (default) preserves the current Supabase URLs; set switches to the SPA-origin scheme. Phase 1 (backend mechanism + env toggle) ships with US-16 backend; Phase 2 (frontend nginx proxy) ships with US-16 frontend; Phase 3 (CDN offload) is future work. No database migration is needed because only paths are stored. This complements ADR-010 (Supabase Storage) and ADR-018 (DevOps topology).
