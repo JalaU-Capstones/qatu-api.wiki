@@ -72,6 +72,13 @@ The following spikes are required by the project constraints:
 | SP-15 | Account Management | How should we handle user identities when supporting both Email/Password and Google OAuth? |
 | SP-16 | Containerization | How should we containerize the full stack (dev + prod) with multi-stage builds, secure networking, and GHCR publishing? |
 | SP-17 | Seller Orders / Status | How should sellers see their order lines, transition shared order status, and notify buyers without breaking dual-role `/orders`? |
+| [SP-18](Spikes-and-PoC/SP-18-Image-Delivery-URL-Strategy) | Image Delivery URL Strategy | How should image URLs hide Supabase internals while working in local development and production? |
+| [SP-19](Spikes-and-PoC/SP-19-Supabase-Schema-Ownership) | Supabase Auth Schema Ownership | How should Supabase-managed schemas and the Sequelize-owned `public` schema be separated and bootstrapped? |
+| [SP-20](Spikes-and-PoC/SP-20-Cache-Strategy) | Cache Strategy | Which responses may be cached safely without adding unnecessary operational complexity or weakening consistency? |
+| [SP-21](Spikes-and-PoC/SP-21-Forgot-Password-Flow) | Forgot Password Flow | How should Supabase password recovery work with backend-managed HttpOnly sessions? |
+| [SP-22](Spikes-and-PoC/SP-22-Admin-Reports-Frontend-Tooling) | Admin Reports Frontend Tooling | How should the Vanilla JS frontend present sales, users, and products reports accessibly without a heavy framework? |
+| [SP-23](Spikes-and-PoC/SP-23-Api-Key-Authentication) | API Key Authentication | How should scoped machine credentials be issued, stored, rotated, revoked, and authorized? |
+| [SP-24](Spikes-and-PoC/SP-24-Cloud-Deployment-With-Ansible) | Cloud Deployment with Ansible | How should Qatu containers be deployed repeatably to an authorized cloud VM and rolled back safely? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

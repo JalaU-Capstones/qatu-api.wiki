@@ -50,6 +50,11 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-17: Order Status and Seller Visibility](Methodology/Spikes-and-PoC/SP-17-Order-Status-and-Seller-Visibility)
 - [SP-18: Image Delivery URL Strategy](Methodology/Spikes-and-PoC/SP-18-Image-Delivery-URL-Strategy)
 - [SP-19: Supabase Auth Schema Ownership](Methodology/Spikes-and-PoC/SP-19-Supabase-Schema-Ownership)
+- [SP-20: Cache Strategy](Methodology/Spikes-and-PoC/SP-20-Cache-Strategy)
+- [SP-21: Forgot Password Flow](Methodology/Spikes-and-PoC/SP-21-Forgot-Password-Flow)
+- [SP-22: Admin Reports Frontend Tooling](Methodology/Spikes-and-PoC/SP-22-Admin-Reports-Frontend-Tooling)
+- [SP-23: API Key Authentication](Methodology/Spikes-and-PoC/SP-23-Api-Key-Authentication)
+- [SP-24: Cloud Deployment with Ansible](Methodology/Spikes-and-PoC/SP-24-Cloud-Deployment-With-Ansible)
 
 ## Architecture
 
@@ -57,6 +62,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Backend](Architecture/Backend)
 - [Backend Implementation Guide](Architecture/Backend-Implementation-Guide)
 - [Frontend](Architecture/Frontend)
+- [Checkout and Messaging](Architecture/Checkout-and-Messaging)
+- [OAuth Flow](Architecture/OAuth-Flow)
 - [API Design](Architecture/API-Design)
 - [Data Model](Architecture/Data-Model)
 - [Security](Architecture/Security)
@@ -88,6 +95,11 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-018: DevOps Topology](Architecture/ADR/ADR-018-DevOps-Topology)
 - [ADR-019: Image Delivery URL Strategy](Architecture/ADR/ADR-019-Image-Delivery-URL-Strategy)
 - [ADR-020: Database Topology and Schema Ownership](Architecture/ADR/ADR-020-Database-Topology-and-Schema-Ownership)
+- [ADR-021: Cache Strategy](Architecture/ADR/ADR-021-Cache-Strategy)
+- [ADR-022: Forgot Password Flow](Architecture/ADR/ADR-022-Forgot-Password-Flow)
+- [ADR-023: Admin Reports Frontend Tooling](Architecture/ADR/ADR-023-Admin-Reports-Frontend-Tooling)
+- [ADR-024: API Key Authentication](Architecture/ADR/ADR-024-Api-Key-Authentication)
+- [ADR-025: Cloud Deployment with Ansible](Architecture/ADR/ADR-025-Cloud-Deployment-With-Ansible)
 
 ## Sprints
 

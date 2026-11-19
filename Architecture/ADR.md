@@ -33,6 +33,11 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | ADR-018 | DevOps Topology | Accepted | 2026-11-09 |
 | ADR-019 | Image Delivery URL Strategy | Accepted | 2026-11-13 |
 | ADR-020 | Database Topology and Schema Ownership | Accepted | 2026-11-13 |
+| [ADR-021](ADR/ADR-021-Cache-Strategy) | Cache Strategy | Accepted | 2026-11-18 |
+| [ADR-022](ADR/ADR-022-Forgot-Password-Flow) | Forgot Password Flow | Accepted | 2026-11-18 |
+| [ADR-023](ADR/ADR-023-Admin-Reports-Frontend-Tooling) | Admin Reports Frontend Tooling | Accepted | 2026-11-18 |
+| [ADR-024](ADR/ADR-024-Api-Key-Authentication) | API Key Authentication | Accepted | 2026-11-18 |
+| [ADR-025](ADR/ADR-025-Cloud-Deployment-With-Ansible) | Cloud Deployment with Ansible | Accepted | 2026-11-18 |
 
 ## ADR Template
 
@@ -118,3 +123,18 @@ The team adopts a client-side nginx reverse proxy (Option A) to serve image URLs
 
 ### ADR-020: Database Topology and Schema Ownership
 The team adopts one Postgres database per environment with two schema owners: Supabase owns `auth.*` and `storage.*` (touched only by `supabase/migrations/*.sql` and `supabase/seed.sql`); Sequelize owns `public.*` (touched only by Sequelize migrations and seeders). Cross-schema interaction is limited to FK (`public.profiles.id → auth.users.id`), read-only use of `auth.uid()`/`auth.jwt()` in RLS policies on `public.*`, and exactly one trigger (`handle_new_user`) installed by Supabase migrations and guarded to no-op if `public.profiles` is absent. The `auth` schema shim in `20261010000001-enable-pgcrypto.js` is retired; the default `DATABASE_URL` moves to Modo A (`host.docker.internal:54322`); `supabase/seed.sql` seeds `auth.users` and a new Sequelize seeder provisions their profiles and roles. Bootstrap order (`supabase db reset` → `pnpm db:migrate` → `pnpm db:seed:all`) becomes canonical. This supersedes the implicit "shim" pattern in the current migrations.
+
+### ADR-021: Cache Strategy
+The team adopts short-lived HTTP caching only for explicitly public, non-personalized catalog and category GET responses. Authenticated or personalized responses are private or uncached; admin reports, auth/session state, mutations, checkout, orders, payments, and inventory availability are not cached in the MVP. Redis and in-process application caches are deferred until measured load and an invalidation design justify them. Based on SP-20.
+
+### ADR-022: Forgot Password Flow
+The team adopts backend-mediated Supabase Auth recovery with an exact allowlisted callback, one-time and expiring recovery credentials, generic request responses, and backend-managed HttpOnly session cookies. Recovery credentials are not stored in browser storage or logs; password update is CSRF-protected and distinct from the ordinary current-password flow. Based on SP-21 and consistent with ADR-012.
+
+### ADR-023: Admin Reports Frontend Tooling
+The team adopts Vanilla JS report views with semantic tables, summary cards, and simple native CSS/SVG visual summaries. No dashboard framework or charting dependency is added for US-18; existing `.q-btn`, `.q-glass-panel`, and design tokens remain the visual standard. Based on SP-22.
+
+### ADR-024: API Key Authentication
+The team adopts high-entropy, scoped API keys as a separate future machine-to-machine principal, gated by a concrete integration use case. Keys are shown once, stored as cryptographic digests, accepted only in a redacted `X-API-Key` header, and subject to scopes, per-key/IP limits, rotation, revocation, audit, endpoint authorization, and RLS. No admin, personal, order, payment, or mutation access is granted by default. Based on SP-23 and complementary to ADR-012.
+
+### ADR-025: Cloud Deployment with Ansible
+The team adopts Ansible to configure and deploy the existing containerized Qatu topology onto an authorized Ubuntu LTS VM. Cloud provisioning remains conditional on account permissions. Playbooks use apt-based Docker installation, protected secrets, health checks, persistent-data safeguards, TLS and ingress gates, immutable release images, and rollback to the prior known-good image. Based on SP-24 and aligned with ADR-016, ADR-018, and DevOps Lab Week 4 issues #7–#10.
