@@ -47,6 +47,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-14: Message Broker](Methodology/Spikes-and-PoC/SP-14-Message-Broker)
 - [SP-15: Account Management OAuth](Methodology/Spikes-and-PoC/SP-15-Account-Management-OAuth)
 - [SP-16: Containerization](Methodology/Spikes-and-PoC/SP-16-Containerization)
+- [SP-17: Order Status and Seller Visibility](Methodology/Spikes-and-PoC/SP-17-Order-Status-and-Seller-Visibility)
 - [SP-18: Image Delivery URL Strategy](Methodology/Spikes-and-PoC/SP-18-Image-Delivery-URL-Strategy)
 - [SP-19: Supabase Auth Schema Ownership](Methodology/Spikes-and-PoC/SP-19-Supabase-Schema-Ownership)
 
@@ -96,6 +97,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Sprint 04](Sprints/Sprint-04)
 - [Sprint 05](Sprints/Sprint-05)
 - [Sprint 06](Sprints/Sprint-06)
+- [Sprint 07](Sprints/Sprint-07)
 
 ## Artifacts
 
@@ -111,6 +113,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Sprint 2 Retrospective](Artifacts/Retrospectives/Sprint-02-Retrospective)
 - [Sprint 3 Retrospective](Artifacts/Retrospectives/Sprint-03-Retrospective)
 - [Sprint 4 Retrospective](Artifacts/Retrospectives/Sprint-04-Retrospective)
+- [Sprint 5 Retrospective](Artifacts/Retrospectives/Sprint-05-Retrospective)
+- [Sprint 6 Retrospective](Artifacts/Retrospectives/Sprint-06-Retrospective)
 - [Mockups Guide](Artifacts/Design/Mockups-Guide)
 
 ## Resources

@@ -121,6 +121,9 @@ The Definition of Done from Sprint 5 applies unchanged, with these Sprint 6 addi
 - **OpenAPI contract sync:** any endpoint consumed by a Sprint 6 story that is not yet in `openapi.yaml` must be added before merging the PR.
 - **US-25 specific (if implemented):** RLS policy changes require a migration in `supabase/migrations/` (Supabase DB, not `src/infrastructure/persistence/migrations/`) AND an integration test proving cross-tenant access is denied.
 - **Documentation:** each story updates `.docs/` in the relevant repo (`SELLER-ORDERS.md`, `SELLER-APPLICATION.md`, `ADMIN-SELLER-APPLICATIONS.md`, `SELLER-PRODUCT.md`, `ADMIN-REPORTS.md`, `ADMIN-CATEGORIES.md`, `RLS-POLICIES.md`).
+- **Team reduction:** Leonardo's departure reduced the effective
+  Sprint 6 capacity by ~15 SP. The resulting scope gap is documented
+  above (Closure Notes) and the affected stories were reassigned.
 
 ### DevOps Lab Week 3 Additions (non-negotiable — external rubric)
 - `docker compose -f docker-compose.yml -f docker-compose.prod.yml config` passes in both `api` and `client` repos.
@@ -207,6 +210,42 @@ The 85-minute slot covers four ceremonies:
 | US-18 | `GET /v1/admin/reports/sales`, `GET /v1/admin/reports/users`, `GET /v1/admin/reports/products` | Any mutation endpoint | Admin-only. All three reports are read-only. |
 | US-19 | `GET /v1/categories`, `POST /v1/admin/categories`, `PATCH /v1/admin/categories/:id`, `DELETE /v1/admin/categories/:id` | Any non-category endpoint | Delete returns error if category has products. |
 | US-25 | None (infra / DB migration) | Any code outside `supabase/migrations/` | RLS policies go in `supabase/migrations/` (Supabase DB, port 54322), NOT `src/infrastructure/persistence/migrations/` (App DB, port 5432). |
+
+## Sprint 6 Closure Notes
+
+### Team changes
+- **Leonardo ("@Leotopo") left the team** during Sprint 6 for
+  personal reasons. His Sprint 6 commitments (US-15, US-18, DevOps
+  issue #5) were redistributed as documented below.
+- **Official roster for Sprint 7:** Alejandro Botina
+  (@CodeWithBotinaOficial), Agustín Mounier (@agusmounier), Gabriel
+  Mamani (@Gadrlee). Team size: 3.
+
+### Carryover closures
+All Sprint 5 carryover stories closed in Sprint 6:
+- US-12 (Seller View Orders) — merged.
+- US-13 (Update Order Status) — merged.
+- US-14 (Apply as Seller) — merged by @agusmounier.
+- US-15 (Approve or Reject Seller Application) — merged by
+  @agusmounier (Leonardo's original story, reassigned after his
+  departure).
+
+### DevOps Lab Week 3
+All four issues closed:
+- #3 (Backend Compose Hardening) — @Gadrlee.
+- #4 (Frontend LB) — @agusmounier.
+- #5 (SSL cert + TLS termination) — originally @Leotopo, delivered
+  by @CodeWithBotinaOficial in addition to his own #6 (double load).
+- #6 (Wiki DevOps + ADR-017 + integration test) —
+  @CodeWithBotinaOficial.
+
+### Carryover to Sprint 7
+- **US-18 (View Reports)** — not completed in S6, carries over to
+  S7. New owner: @Gadrlee.
+- **US-19 (Manage Categories)** — not completed in S6, carries over
+  to S7. New owner: @agusmounier.
+- **US-25 (RLS Policies)** — was OPTIONAL stretch in S6, not
+  started. Carries over to S7 as a committed story.
 
 ## References
 - [Sprint 05](Sprint-05)
