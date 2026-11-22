@@ -249,3 +249,145 @@ docker volume ls | grep -E 'postgres_data|rabbitmq_data'
 - [Security](Security)
 - DevOps Lab Week 3 source: `Laboratorio_Semana_3-Contenerización_II.pdf`
 - Tracking issues: [#3](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/3) · [#4](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/4) · [#5](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/5) · [#6](https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/devops/tracking/-/work_items/6)
+
+## Semantic Versioning & Release Process
+
+Qatu uses **Semantic Versioning 2.0.0 (SemVer)** for its releases.
+
+### Version number format
+
+`MAJOR.MINOR.PATCH` (e.g., `2.0.0`).
+
+| Component | Increment when |
+|-----------|---------------|
+| MAJOR | Breaking changes: API contract, DB schema, deployment topology, session/auth model |
+| MINOR | New features, backward compatible |
+| PATCH | Bug fixes, backward compatible |
+
+### Version history
+
+| Tag | Highlights |
+|-----|-----------|
+| `v1.0.0` | First public-facing release — auth, catalog, cart, checkout, seller applications, seller product CRUD, admin surface. |
+| `v2.0.0` | **MAJOR** bump. Breaking infrastructure changes (see below). |
+
+### v2.0.0 — Why MAJOR (not MINOR/PATCH)
+
+The team introduced infrastructure-breaking changes since `v1.0.0`:
+
+1. **ADR-012 — HttpOnly cookies:** Session storage moved from Bearer
+   tokens (client-accessible) to HttpOnly cookies (server-managed).
+   Any client relying on localStorage tokens must upgrade.
+2. **ADR-018 — Three-network isolation:** Docker Compose topology
+   split into `front-end`, `back-end`, and `qatu-net`. Affects
+   deployment configuration and inter-service discovery.
+3. **ADR-019 — Image URL strategy:** API responses now resolve image
+   paths to full URLs at read time (`resolveImageUrl()` inside DTOs).
+   Previously raw paths were returned. Clients that resolved paths
+   themselves must adapt to receiving full URLs.
+4. **ADR-020 — Database topology:** Single Postgres, two schema
+   owners (Supabase owns `auth`/`storage`; Sequelize owns `public`).
+   Affects migrations, bootstrap sequence, and CI test setup.
+
+Per SemVer, breaking changes increment MAJOR → `2.0.0`.
+
+### Release workflow
+
+```bash
+# 1. From develop, create the release branch
+git checkout develop && git pull origin develop
+git checkout -b release/vX.Y.Z
+
+# 2. Bump package.json version (0.x.y → X.Y.Z)
+#    Both api and client repos must use the SAME version.
+
+# 3. Commit and push the release branch
+git add package.json
+git commit -m "chore(release): bump version to X.Y.Z"
+git push origin release/vX.Y.Z
+git push github release/vX.Y.Z   # api only; client has its own remotes
+
+# 4. Wait for branch CI green on both remotes
+
+# 5. Create and push the tag
+git tag vX.Y.Z -m "Release vX.Y.Z"
+git push origin vX.Y.Z
+git push github vX.Y.Z
+# → CI pipeline push-image job publishes:
+#    • DEV-X.Y.Z (Lab 4 naming) to GitLab Container Registry
+#    • vX.Y.Z + latest to GitLab Container Registry
+#    • vX.Y.Z + latest to GHCR (via GitHub Actions publish-image.yml)
+
+# 6. Wait for tag pipelines green on both remotes
+
+# 7. Create release notes on both remotes
+glab release create vX.Y.Z --notes-file release-notes.md
+gh release create vX.Y.Z --notes-file release-notes.md
+
+# 8. Open MR/PR release/vX.Y.Z → main (both remotes)
+#    Requires ≥1 approval before merge.
+
+# 9. Sync main back to develop (GitLab only)
+git checkout main && git pull origin main
+git checkout -b sync/main-to-develop main
+# (open MR main → develop, merge)
+
+# 10. Decide next-cycle version on develop
+#     Either leave at X.Y.Z until next release branch, or bump to
+#     X.(Y+1).0-SNAPSHOT. Team convention: leave at X.Y.Z until the
+#     next release/vX.Y.Z branch is created.
+```
+
+### Container image tags per release
+
+Every release publishes 3 tags per registry:
+
+| Tag | Format | Mutability | Registry |
+|-----|--------|-----------|----------|
+| `DEV-X.Y.Z` | `DEV-2.0.0` | Immutable | GitLab Container Registry |
+| `vX.Y.Z` | `v2.0.0` | Immutable | Both registries |
+| `latest` | `latest` | Mutable | Both registries |
+
+The `DEV-` prefix satisfies the DevOps Lab Week 4 naming convention.
+The `vX.Y.Z` tag is the SemVer-canonical name and is also published
+for backward compatibility with clients that expect it. `latest`
+always points to the newest release.
+
+The version is computed **at pipeline runtime** from
+`$CI_COMMIT_TAG` (primary source) and cross-checked against
+`package.json` (drift guard). If the tag and package.json disagree,
+the pipeline fails — this prevents accidental version drift between
+git tags and the manifest.
+
+### Rollback
+
+If a release is broken:
+
+```bash
+# 1. Delete tag locally
+git tag -d vX.Y.Z
+
+# 2. Delete tag on both remotes
+git push origin :refs/tags/vX.Y.Z
+git push github :refs/tags/vX.Y.Z
+
+# 3. Fix the issue on a new commit (do NOT amend the existing one)
+# 4. Push fix, wait for branch CI green
+# 5. Re-create the tag and re-push
+#    (annotated tag will point to the fix commit)
+
+# Do NOT force-push tags — always delete + re-create.
+```
+
+For containers: delete the `latest` and `DEV-X.Y.Z` tags from both
+registries via the web UI, then re-publish from the corrected commit
+(which happens automatically on tag re-push).
+
+### References
+
+- [ADR-012: Auth Session (HttpOnly Cookies)](ADR/ADR-012-Auth-Session-HttpOnly)
+- [ADR-018: DevOps Topology](ADR/ADR-018-DevOps-Topology)
+- [ADR-019: Image Delivery URL Strategy](ADR/ADR-019-Image-Delivery-URL-Strategy)
+- [ADR-020: Database Topology and Schema Ownership](ADR/ADR-020-Database-Topology-and-Schema-Ownership)
+- CI pipeline details: see `.docs/CI.md` in the `api` repo
+
