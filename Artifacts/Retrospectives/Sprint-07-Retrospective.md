@@ -12,12 +12,13 @@ title: Sprint-07-Retrospective
 | Facilitator | Gabriel Mamani (@Gadrlee) |
 | Participants | All team members + Product Owner |
 | Format | Padlet (asynchronous) + team interaction |
-| Padlet | [Pendiente: link al Padlet — Gabriel to add before archiving] |
+| Padlet | [Retrospective Grupo 2 Sprint 7](https://padlet.com/gadrielsandovalc/retrospective-sprint-7-s025riu6gpzt43okzqzg) |
 | Board image | `Sprint-07-Retrospective.png` |
 
 ## Ceremony Recording
 
-[Pendiente: link a la grabación de la ceremonia — agregar tras la reunión del 2026-11-24]
+[Sprint 7 Review + Retrospective Recording](https://jalauniv-my.sharepoint.com/:v:/r/personal/alejandro_botina0125_jala_edu/Documents/Grabaciones/Sprint%20Ceremonies-20261124_095945-Meeting%20Recording.mp4?d=w52bb8513527b497fb7dc87085e645515&csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=GGZVIj)
+
 
 ## Retrospective Board
 
