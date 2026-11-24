@@ -12,8 +12,8 @@ title: Sprint-07-Retrospective
 | Facilitator | Gabriel Mamani (@Gadrlee) |
 | Participants | All team members + Product Owner |
 | Format | Padlet (asynchronous) + team interaction |
-| Padlet | [Pendiente: link al Padlet — agregar tras la ceremonia] |
-| Board image | `Sprint-07-Retrospective.png` [Pendiente: agregar PNG tras la ceremonia] |
+| Padlet | [Pendiente: link al Padlet — Gabriel to add before archiving] |
+| Board image | `Sprint-07-Retrospective.png` |
 
 ## Ceremony Recording
 
@@ -25,15 +25,46 @@ title: Sprint-07-Retrospective
 
 ## What went well
 
-[Pendiente: contenido del Padlet — columna "What went well" — completar tras la ceremonia del 2026-11-24]
+**Final Development** — Agus Mounier
+
+> The final development to be in time with the project is working well.
+
+**Team Effort** — Gabriel Mamani Sandoval
+
+> The team put real effort into every part of the project.
+
+**Major UI refactor completed successfully** — Alejandro Botina Herrera
+
+> This was undoubtedly the most significant achievement of the sprint.
+> The entire seller product management interface was redesigned and
+> unified, including the product list, create/edit modal, status
+> transitions, and responsive behavior across all device sizes. Visual
+> consistency across the application improved dramatically, and the
+> foundation is now much cleaner for future features.
 
 ## What should be improved
 
-[Pendiente: contenido del Padlet — columna "What should be improved" — completar tras la ceremonia del 2026-11-24]
+**Technical debt management** — Alejandro Botina Herrera
+
+> Earlier sprints focused heavily on delivering minimum functionality,
+> which left gaps, incomplete implementations, and decisions that were
+> not properly documented. This created extra rework and uncertainty
+> during this sprint. Going forward, we should allocate small portions
+> of each sprint to gradually close those gaps and document decisions
+> clearly.
+
+**More effort needed** — Gabriel Mamani Sandoval
+
+> We should put in a little more effort now that the project is almost
+> finished.
 
 ## Action items
 
-[Pendiente: contenido del Padlet — columna "Action Items" — completar tras la ceremonia del 2026-11-24]
+**Schedule pre-spike research before each sprint** — Alejandro Botina Herrera
+
+> Identify decisions that require research or design choices at the
+> start of sprint planning, so work begins on solid ground rather than
+> catching up later.
 
 ## Notes
 
@@ -56,21 +87,6 @@ title: Sprint-07-Retrospective
   tags in GitLab Container Registry.
 - **Team reduction context:** Leonardo left the team in Sprint 6.
   3-person team delivered 7 sprints end-to-end.
-
-### Post-ceremony fill-in checklist (for the team)
-
-After today's ceremony, replace the bracketed placeholders with the
-actual Padlet content:
-
-1. [ ] Add the Padlet link to the Sprint Details table
-2. [ ] Add the recording link to `## Ceremony Recording`
-3. [ ] Save the Padlet board as `Sprint-07-Retrospective.png` and
-       commit it alongside this file
-4. [ ] Fill `## What went well` (target: 3 items, same format as
-       Sprint 5/6 — bold headline + author + quote)
-5. [ ] Fill `## What should be improved` (target: 2 items)
-6. [ ] Fill `## Action items` (target: 1 item)
-7. [ ] Remove this checklist section once all placeholders are gone
 
 ## References
 
