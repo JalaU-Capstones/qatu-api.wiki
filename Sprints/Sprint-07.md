@@ -171,6 +171,126 @@ The Definition of Done from Sprint 6 applies unchanged, with these Sprint 7 addi
 | US-33 | `(endpoint TBD — Sprint 7 to add)` | — | Unit-test coverage is implementation-level rather than an API contract. |
 | US-34 | `(endpoint TBD — Sprint 7 to add)` | — | Integration-test coverage is implementation-level; Testcontainers interactions need the API contract. |
 
+## Sprint 7 — Actual Status (as of 2026-11-24)
+
+> **Note:** This section documents the **actual delta** from the
+> original Sprint 7 plan. The planning tables above remain as the
+> historical record of what was committed on 2026-11-18. This section
+> captures what actually happened by the end of week 1.
+
+### Delivery extension
+
+The team has decided to extend active delivery from **2026-11-25**
+(original Sprint Review) to **2026-12-02** (project closure). The
+extension is **NOT for new features** — it is exclusively for bug
+fixes, end-to-end testing, visual polish, and closing code-review
+pending items. No new scope will be added after **2026-11-29**.
+
+**Rationale (team message):**
+> More important than delivering every ticket is ensuring that what
+> we have is **functional, secure, and efficient**. When completing
+> your remaining tickets, please test the entire system end-to-end —
+> how the backend and frontend interact. Do not rush to deliver;
+> prioritize **quality over completeness**.
+
+### Story status by category
+
+#### Closed (delivered to `main` via v2.0.0)
+
+| Story | Title | Delivered in | Evidence |
+|-------|-------|--------------|----------|
+| US-18 | View Reports | v2.0.0 (`develop` at `ce58ea5` → `main`) | Merge `feat/us-18-admin-reports` |
+
+*Note: US-25 (Row Level Security Policies) and US-26 (Rate Limiting and Secure Headers) — verify status with Product Owner.*
+
+#### In code review (MR open, awaiting merge)
+
+| Story | Title | Owner | MR |
+|-------|-------|-------|-----|
+| US-19 | Manage Categories | @agusmounier | `<paste MR URL>` |
+| US-21 | Contact Seller | @agusmounier | `<paste MR URL>` |
+| US-33 | Unit Tests | all-hands | `<paste MR URL>` |
+
+#### In progress
+
+| Story | Title | Owner | Notes |
+|-------|-------|-------|-------|
+| US-27 | Performance Tests | all-hands | k6 scenarios, thresholds pending |
+| US-32 | Swagger UI | all-hands | `/api-docs` route — endpoint wired, UI polish pending |
+| US-34 | Integration Tests | all-hands | Testcontainers scenarios expanding |
+
+#### To do (not started)
+
+| Story | Title | Owner | Deferral reason |
+|-------|-------|-------|-----------------|
+| US-20 | Rate Product or Seller | @CodeWithBotinaOficial | Blocked by team-wide refactor (see below) |
+| US-22 | Reply to Buyer Messages | @Gadrlee | Owner prioritized RLS + US-18 |
+| US-23 | Receive Notifications | @CodeWithBotinaOficial | Blocked by team-wide refactor (see below) |
+
+#### Deferred to extension week (2026-11-25 → 2026-12-02)
+
+| Item | Title | Owner | Note |
+|------|-------|-------|------|
+| DevOps Lab W4 #A3 | Front-End CI — Stages + Project Docs + Wiki | @agusmounier | Was NOT mandatory in Sprint 7 (optional). Delivered in the extension week. |
+
+### Team-wide refactor (unplanned, high-impact)
+
+**@CodeWithBotinaOficial** dedicated the bulk of Sprint 7 to a
+**global end-to-end refactor** of both the `api` and `client` repos,
+with the primary focus on the frontend. Scope of the refactor:
+
+- **Cross-repo consistency pass:** searched and aligned patterns
+  across presentation, application, and domain layers
+- **Visual improvement pass aligned to Figma mockups:** the official
+  "final visual" sprint, applying the design system uniformly to
+  every page and component (catalog, seller products, cart, checkout,
+  auth, profile, admin)
+- **Composition-root cleanup:** eliminated duplicate instances,
+  unified `authStore` subscription patterns (fix for the infinite
+  re-render loop in `FeaturedProductsView`, commit `29b1446`)
+- **Extended deadline:** ongoing through **2026-11-29**
+- **Trade-off:** US-20 + US-23 (his assigned tickets) were deferred,
+  prioritized behind the refactor because the visual + structural
+  improvements to the existing system were deemed higher value than
+  starting new features on an inconsistent base
+
+### Sprint 7 metrics (as of 2026-11-24)
+
+| Category | Committed | Delivered | In review | In progress | To do | % complete |
+|----------|-----------|-----------|-----------|-------------|-------|-----------|
+| Product stories | 28 SP (5 stories) | 0 closed end-to-end | 2 (US-19, US-21) | 0 | 3 (US-20, US-22, US-23) | 40% |
+| Non-functional | 15 SP (5 stories) | 0 closed | 1 (US-33) | 3 (US-27, US-32, US-34) | 1 (US-26?) | 20% |
+| Carryover | 11 SP (2 stories) | 1 closed (US-18) | 1 (US-19) | 0 | 0 | 50% |
+| DevOps Lab W4 | 4 issues | 3 merged (#A1, #A2, #W) | 0 | 0 | 1 (#A3) | 75% |
+
+> **Honest status:** The team is prioritizing **quality and integration
+> testing** over raw story completion. Most remaining tickets are in
+> code review or in progress, and none are blocked by external
+> dependencies. The extension through 2026-12-02 provides buffer to
+> close them AND run end-to-end verification across the system.
+
+### What still needs to happen (2026-11-25 → 2026-12-02)
+
+- **By 2026-11-29:** close all code-review items (US-19, US-21, US-33)
+- **By 2026-11-29:** complete in-progress items (US-27, US-32, US-34)
+- **By 2026-11-30:** feature-freeze — no new code unless it's a bug fix
+- **By 2026-12-02:** full-system E2E test, security review, final documentation
+- **Pre-delivery checklist:**
+  - [ ] All merged items pass CI on `main` (backend + frontend)
+  - [ ] Manual E2E: buyer → cart → checkout → order → seller delivery
+  - [ ] Manual E2E: seller → create product → images → publish → unpublish
+  - [ ] Admin: user reports, sales reports, category management
+  - [ ] Rate limiting + secure headers active in production config
+  - [ ] Swagger UI accessible at `/api-docs`
+  - [ ] All 4 DevOps Lab Week 4 issues closed (including #A3)
+
+### Status note for this section
+
+**This table is a live snapshot.** It will be updated daily from
+2026-11-25 through 2026-12-02 as items move between columns. Final
+version freezes on 2026-12-02 as part of the Project Closure Report
+(`Project/Closure-Report.md`).
+
 ## References
 
 - [Sprint 06](Sprint-06)

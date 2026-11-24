@@ -16,6 +16,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Definition of Ready](Project/Definition-of-Ready)
 - [Definition of Done](Project/Definition-of-Done)
 - [Risk Register](Project/Risk-Register)
+- [Closure Report](Project/Closure-Report)
 
 ## Team
 
@@ -127,6 +128,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Sprint 4 Retrospective](Artifacts/Retrospectives/Sprint-04-Retrospective)
 - [Sprint 5 Retrospective](Artifacts/Retrospectives/Sprint-05-Retrospective)
 - [Sprint 6 Retrospective](Artifacts/Retrospectives/Sprint-06-Retrospective)
+- [Sprint 7 Retrospective](Artifacts/Retrospectives/Sprint-07-Retrospective)
 - [Mockups Guide](Artifacts/Design/Mockups-Guide)
 
 ## Resources
