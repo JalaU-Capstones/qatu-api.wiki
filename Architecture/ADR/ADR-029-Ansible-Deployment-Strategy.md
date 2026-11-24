@@ -4,7 +4,7 @@ title: ADR-029-Ansible-Deployment-Strategy
 # ADR-029: Ansible Deployment Strategy
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-11-24
@@ -27,7 +27,7 @@ Adopt a **role-based modular Ansible structure combined with target-side Docker 
   - `sonarqube`: Templates Compose for `sonarqube:10.7-community` on `qatu-edge` with `SONAR_WEB_CONTEXT=/sonar`, starts the service, and verifies the "Qatu Way" gate.
   - `qatu-rabbitmq`: Templates Compose for `rabbitmq:4.1-management-alpine` on the internal `back-end` network without host port publishing.
   - `qatu-api`: Renders `/opt/qatu/.env` with `0600` permissions via Ansible Vault, manages `qatu-net`, starts the backend (`v2.1.0`), runs migrations via container entrypoint, and waits for `/healthz`.
-  - `qatu-client`: Joins `qatu-edge` and `qatu-net`, templates Compose for the frontend (`v2.0.0`), and starts client nginx proxying `/v1/*` to `api:3000`.
+  - `qatu-client`: Joins `qatu-edge` and `qatu-net`, templates Compose for the frontend (`v2.0.0`), and starts client nginx proxying `/v1/*` to `api:3000`. Per ADR-018 and ADR-027, the `lb` reverse proxy forwards `/v1/*` traffic directly to `client:8080`, and the `client` container's nginx proxies `/v1/*` to `api:3000` across `qatu-net`.
 
 - **Quality gate provisioning:**
   Adopt a documented mandatory manual operator step combined with an automated playbook pre-flight verification task. Due to SonarQube 10.x requiring interactive admin password changes on first startup, the operator configures the "Qatu Way" gate per ADR-028 via the web interface. An Ansible task in the playbook queries `GET /sonar/api/qualitygates/show?name=Qatu%20Way` and halts deployment if the gate is absent.

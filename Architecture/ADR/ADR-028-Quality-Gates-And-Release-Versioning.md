@@ -4,7 +4,7 @@ title: ADR-028-Quality-Gates-And-Release-Versioning
 # ADR-028: Quality Gates and Release Versioning
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-11-24

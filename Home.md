@@ -56,6 +56,10 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-22: Admin Reports Frontend Tooling](Methodology/Spikes-and-PoC/SP-22-Admin-Reports-Frontend-Tooling)
 - [SP-23: API Key Authentication](Methodology/Spikes-and-PoC/SP-23-Api-Key-Authentication)
 - [SP-24: Cloud Deployment with Ansible](Methodology/Spikes-and-PoC/SP-24-Cloud-Deployment-With-Ansible)
+- [SP-25: Environment Variable Management](Methodology/Spikes-and-PoC/SP-25-Environment-Variable-Management)
+- [SP-26: Deployment Architecture](Methodology/Spikes-and-PoC/SP-26-Deployment-Architecture)
+- [SP-27: Quality Gates and Release Versioning](Methodology/Spikes-and-PoC/SP-27-Quality-Gates-And-Release-Versioning)
+- [SP-28: Ansible Deployment Strategy](Methodology/Spikes-and-PoC/SP-28-Ansible-Deployment-Strategy)
 
 ## Architecture
 
@@ -101,6 +105,10 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-023: Admin Reports Frontend Tooling](Architecture/ADR/ADR-023-Admin-Reports-Frontend-Tooling)
 - [ADR-024: API Key Authentication](Architecture/ADR/ADR-024-Api-Key-Authentication)
 - [ADR-025: Cloud Deployment with Ansible](Architecture/ADR/ADR-025-Cloud-Deployment-With-Ansible)
+- [ADR-026: Environment Variable Management](Architecture/ADR/ADR-026-Environment-Variable-Management)
+- [ADR-027: Deployment Architecture](Architecture/ADR/ADR-027-Deployment-Architecture)
+- [ADR-028: Quality Gates and Release Versioning](Architecture/ADR/ADR-028-Quality-Gates-And-Release-Versioning)
+- [ADR-029: Ansible Deployment Strategy](Architecture/ADR/ADR-029-Ansible-Deployment-Strategy)
 
 ## Sprints
 

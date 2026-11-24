@@ -38,6 +38,10 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | [ADR-023](ADR/ADR-023-Admin-Reports-Frontend-Tooling) | Admin Reports Frontend Tooling | Accepted | 2026-11-18 |
 | [ADR-024](ADR/ADR-024-Api-Key-Authentication) | API Key Authentication | Accepted | 2026-11-18 |
 | [ADR-025](ADR/ADR-025-Cloud-Deployment-With-Ansible) | Cloud Deployment with Ansible | Accepted | 2026-11-18 |
+| [ADR-026](ADR/ADR-026-Environment-Variable-Management) | Environment Variable Management | Accepted | 2026-11-24 |
+| [ADR-027](ADR/ADR-027-Deployment-Architecture) | Deployment Architecture | Accepted | 2026-11-24 |
+| [ADR-028](ADR/ADR-028-Quality-Gates-And-Release-Versioning) | Quality Gates and Release Versioning | Accepted | 2026-11-24 |
+| [ADR-029](ADR/ADR-029-Ansible-Deployment-Strategy) | Ansible Deployment Strategy | Accepted | 2026-11-24 |
 
 ## ADR Template
 
@@ -138,3 +142,15 @@ The team adopts high-entropy, scoped API keys as a separate future machine-to-ma
 
 ### ADR-025: Cloud Deployment with Ansible
 The team adopts Ansible to configure and deploy the existing containerized Qatu topology onto an authorized Ubuntu LTS VM. Cloud provisioning remains conditional on account permissions. Playbooks use apt-based Docker installation, protected secrets, health checks, persistent-data safeguards, TLS and ingress gates, immutable release images, and rollback to the prior known-good image. Based on SP-24 and aligned with ADR-016, ADR-018, and DevOps Lab Week 4 issues #7–#10.
+
+### ADR-026: Environment Variable Management
+The team adopts a hybrid environment variable and secrets management strategy utilizing Ansible Vault for host deployment (`group_vars/all/vault.yml` decrypted to `/opt/qatu/.env` with mode `0600`), GitLab CI/CD masked/protected variables for pipelines, and `.env.example` templates for local development. Naming conventions enforce `QATU_*` for backend configuration, `SONAR_*` for quality analysis, `vault_*` for encrypted variables, and `VITE_*` for public client build-time variables. Based on SP-25.
+
+### ADR-027: Deployment Architecture
+The team adopts a containerized nginx `lb` reverse proxy attached to a shared external `qatu-edge` Docker network, terminating TLS with university CA certificates at `/opt/qatu/certs/` (mode `0640`, `root:qatu`) and publishing only host ports 80 and 443. SonarQube is integrated via path-based routing at `https://codigorotosa.devops.jala.edu/sonar/` using `SONAR_WEB_CONTEXT=/sonar`. The `lb` proxies `/v1/*` to `client:8080`, which proxies to `api:3000` across `qatu-net`, keeping backend and database tiers isolated. Based on SP-26.
+
+### ADR-028: Quality Gates and Release Versioning
+The team adopts a single custom "Qatu Way" Quality Gate shared across backend and frontend (mandating 80% line coverage for new and overall code, A-grade ratings, 100% security hotspot review, and <= 3% duplication) with "Previous Version" as the New Code baseline. Release versions advance via an asymmetric bump to Backend `v2.1.0` (MINOR) and Frontend `v2.0.0` (MAJOR), standardizing tag publication (`DEV-X.Y.Z`, `vX.Y.Z`, `latest`) and CI execution via `sonar-scanner-cli:11`. Based on SP-27.
+
+### ADR-029: Ansible Deployment Strategy
+The team adopts a modular 7-role Ansible architecture (`common`, `docker`, `reverse-proxy`, `sonarqube`, `qatu-rabbitmq`, `qatu-api`, `qatu-client`) orchestrating target-side Docker Compose deployments driven from operator workstations. Secrets and university CA certificates are encrypted via Ansible Vault and deployed with strict permissions (`0600` and `0640`). Playbooks enforce mandatory quality gate pre-flight verification, healthcheck gating, zero-changed-task idempotency, production linting profiles, and dual rollback procedures. Based on SP-28 and refining ADR-025.

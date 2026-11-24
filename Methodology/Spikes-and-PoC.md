@@ -79,6 +79,10 @@ The following spikes are required by the project constraints:
 | [SP-22](Spikes-and-PoC/SP-22-Admin-Reports-Frontend-Tooling) | Admin Reports Frontend Tooling | How should the Vanilla JS frontend present sales, users, and products reports accessibly without a heavy framework? |
 | [SP-23](Spikes-and-PoC/SP-23-Api-Key-Authentication) | API Key Authentication | How should scoped machine credentials be issued, stored, rotated, revoked, and authorized? |
 | [SP-24](Spikes-and-PoC/SP-24-Cloud-Deployment-With-Ansible) | Cloud Deployment with Ansible | How should Qatu containers be deployed repeatably to an authorized cloud VM and rolled back safely? |
+| [SP-25](Spikes-and-PoC/SP-25-Environment-Variable-Management) | Environment Variable Management | How should environment variables and secrets be managed securely across local development, GitLab CI/CD, and Ansible server provisioning? |
+| [SP-26](Spikes-and-PoC/SP-26-Deployment-Architecture) | Deployment Architecture | How should the reverse proxy topology, TLS certificates, edge networking, and path-based routing for SonarQube be structured? |
+| [SP-27](Spikes-and-PoC/SP-27-Quality-Gates-And-Release-Versioning) | Quality Gates and Release Versioning | What Quality Gate conditions, coverage tooling, scanner CI pipeline, and release versioning should be adopted for the upcoming release? |
+| [SP-28](Spikes-and-PoC/SP-28-Ansible-Deployment-Strategy) | Ansible Deployment Strategy | What concrete Ansible role structure, secret flow, certificate delivery, idempotency guarantees, and rollback procedures should govern VM deployment? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

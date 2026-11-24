@@ -4,7 +4,7 @@ title: ADR-027-Deployment-Architecture
 # ADR-027: Deployment Architecture
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-11-24
