@@ -36,6 +36,10 @@ Qatu Marketplace is scheduled for deployment onto an authorized Ubuntu LTS VM vi
 - **Pros:** Automatic TLS certificate issuance and dynamic container routing discovery.
 - **Cons:** ACME cannot issue certificates under university-owned `*.devops.jala.edu` without external DNS/HTTP challenge control; conflicts with mandatory university-provided CA certificates; introduces unnecessary runtime complexity.
 
+### Option 5 — L4 Port Forwarding via University Gateway Subdomains ✅ **Selected**
+- **Pros:** Each service gets a clean, dedicated subdomain (`dev-codigorotosa`, `devapi-codigorotosa`, `sonar-codigorotosa` under `.devops.jala.edu`); TLS termination and certificate management handled entirely by the university gateway; `lb` nginx is reduced to a simple client-serving container on port 80; no `SONAR_WEB_CONTEXT` path prefix needed; GitLab runners reach SonarQube directly at its own subdomain.
+- **Cons:** Gateway routing rules are university-controlled; staging environments require university-allocated additional subdomains and NAT rules; three host ports (`80`, `5000`, `9000`) are exposed.
+
 ## Investigation
 
 ### Findings
@@ -109,7 +113,17 @@ Qatu Marketplace is scheduled for deployment onto an authorized Ubuntu LTS VM vi
     - If certificate files are corrupted, restore backup files from `/opt/qatu/certs.bak/` and reload nginx via `docker exec qatu-lb nginx -s reload`.
 
 ## Recommendation
-Adopt **Option 2 (Team-managed containerized nginx `lb` service on a shared external `qatu-edge` network)** with path-based routing for SonarQube (`https://codigorotosa.devops.jala.edu/sonar/` with `SONAR_WEB_CONTEXT=/sonar`). Expose only ports 80 and 443 on the host, place university TLS certs at `/opt/qatu/certs/` (mode `0640`), maintain backend network isolation, and enforce TLS 1.2+ with HSTS.
+Adopt **Option 5 (L4 Port Forwarding via University Gateway Subdomains)** as it reflects the actual infrastructure provided by the university. The gateway routes each service to a dedicated first-level subdomain and host port:
+
+| External DNS (HTTPS) | Host Port | Container |
+|---|---|---|
+| `https://dev-codigorotosa.devops.jala.edu` | `80` | `client` (nginx on `8080`) |
+| `https://devapi-codigorotosa.devops.jala.edu` | `5000` | `api` (Node on `3000`) |
+| `https://sonar-codigorotosa.devops.jala.edu` | `9000` | `sonarqube` (on `9000`) |
+
+This eliminates the need for complex path-based routing in our own nginx `lb` container, removes the `SONAR_WEB_CONTEXT=/sonar` requirement, and delegates TLS/certificate management entirely to the university. The `lb` container is simplified to serve only the client SPA on port 80. Client nginx proxies `/v1` to `http://qatu-api:3000` to avoid CORS on API calls from the browser. `FRONTEND_URL` and `ALLOWED_ORIGINS` are set to `https://dev-codigorotosa.devops.jala.edu` for API CORS compliance.
+
+> **Note:** Options 1–4 from the original spike remain documented above for historical context. Option 2 (team-managed `lb` path-based routing) was the original recommendation but is superseded by Option 5 upon receipt of university infrastructure details.
 
 This recommendation serves as the basis for [ADR-027: Deployment Architecture](../../Architecture/ADR/ADR-027-Deployment-Architecture).
 
