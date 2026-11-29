@@ -43,6 +43,7 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | [ADR-028](ADR/ADR-028-Quality-Gates-And-Release-Versioning) | Quality Gates and Release Versioning | Accepted | 2026-11-24 |
 | [ADR-029](ADR/ADR-029-Ansible-Deployment-Strategy) | Ansible Deployment Strategy | Accepted | 2026-11-24 |
 | [ADR-030](ADR/ADR-030-Time-Zone-Handling) | Time Zone Handling | Accepted | 2026-11-29 |
+| [ADR-031](ADR/ADR-031-Audit-Logging) | Audit Logging | Accepted | 2026-11-29 |
 
 ## ADR Template
 
@@ -158,3 +159,6 @@ The team adopts a modular 7-role Ansible architecture (`common`, `docker`, `reve
 
 ### ADR-030: Time Zone Handling
 The team preserves timestamps as UTC instants and returns ISO-8601 UTC strings with a `Z` suffix from APIs. The web client formats values with a shared formatter using the user's valid profile locale (or browser locale, then `en`) and explicit IANA time zone (or browser-resolved zone, then `UTC`). Locale does not imply a time zone; invalid preferences fall back safely, and daylight-saving behavior follows IANA rules. Based on SP-29.
+
+### ADR-031: Audit Logging
+The team adopts a dual-sink audit design: transactional, append-only database records are authoritative, with sanitized structured JSON Lines mirrored to a rotated file stream. An explicit event allowlist captures security-, state-, and admin-sensitive events while excluding health checks, static assets, routine reads and polling, and high-frequency telemetry. Audit queries and exports require the server-verified `admin` role; authenticated non-admins receive `403 Forbidden`. Passwords, tokens, cookies, authorization headers, raw secrets, and raw payloads are never logged. Based on SP-30.

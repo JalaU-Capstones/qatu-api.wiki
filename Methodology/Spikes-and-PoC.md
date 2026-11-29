@@ -84,6 +84,7 @@ The following spikes are required by the project constraints:
 | [SP-27](Spikes-and-PoC/SP-27-Quality-Gates-And-Release-Versioning) | Quality Gates and Release Versioning | What Quality Gate conditions, coverage tooling, scanner CI pipeline, and release versioning should be adopted for the upcoming release? |
 | [SP-28](Spikes-and-PoC/SP-28-Ansible-Deployment-Strategy) | Ansible Deployment Strategy | What concrete Ansible role structure, secret flow, certificate delivery, idempotency guarantees, and rollback procedures should govern VM deployment? |
 | [SP-29](Spikes-and-PoC/SP-29-Time-Zone-Handling) | Time Zone Handling | How should timestamps remain canonical in UTC while being presented consistently for user locales and time zones? |
+| [SP-30](Spikes-and-PoC/SP-30-Audit-Logging) | Audit Logging | How should security- and state-sensitive events be recorded safely across durable database and operational file sinks? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.
