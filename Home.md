@@ -60,6 +60,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-26: Deployment Architecture](Methodology/Spikes-and-PoC/SP-26-Deployment-Architecture)
 - [SP-27: Quality Gates and Release Versioning](Methodology/Spikes-and-PoC/SP-27-Quality-Gates-And-Release-Versioning)
 - [SP-28: Ansible Deployment Strategy](Methodology/Spikes-and-PoC/SP-28-Ansible-Deployment-Strategy)
+- [SP-29: Time Zone Handling](Methodology/Spikes-and-PoC/SP-29-Time-Zone-Handling)
 
 ## Architecture
 
@@ -109,6 +110,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-027: Deployment Architecture](Architecture/ADR/ADR-027-Deployment-Architecture)
 - [ADR-028: Quality Gates and Release Versioning](Architecture/ADR/ADR-028-Quality-Gates-And-Release-Versioning)
 - [ADR-029: Ansible Deployment Strategy](Architecture/ADR/ADR-029-Ansible-Deployment-Strategy)
+- [ADR-030: Time Zone Handling](Architecture/ADR/ADR-030-Time-Zone-Handling)
 
 ## Sprints
 

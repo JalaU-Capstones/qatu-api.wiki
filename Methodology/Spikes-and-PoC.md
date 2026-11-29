@@ -83,6 +83,7 @@ The following spikes are required by the project constraints:
 | [SP-26](Spikes-and-PoC/SP-26-Deployment-Architecture) | Deployment Architecture | How should the reverse proxy topology, TLS certificates, edge networking, and path-based routing for SonarQube be structured? |
 | [SP-27](Spikes-and-PoC/SP-27-Quality-Gates-And-Release-Versioning) | Quality Gates and Release Versioning | What Quality Gate conditions, coverage tooling, scanner CI pipeline, and release versioning should be adopted for the upcoming release? |
 | [SP-28](Spikes-and-PoC/SP-28-Ansible-Deployment-Strategy) | Ansible Deployment Strategy | What concrete Ansible role structure, secret flow, certificate delivery, idempotency guarantees, and rollback procedures should govern VM deployment? |
+| [SP-29](Spikes-and-PoC/SP-29-Time-Zone-Handling) | Time Zone Handling | How should timestamps remain canonical in UTC while being presented consistently for user locales and time zones? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.
