@@ -143,6 +143,13 @@ Authorization is enforced at the database level using PostgreSQL Row Level Secur
 | GET | /admin/reports/users | User statistics | Admin |
 | GET | /admin/reports/products | Product statistics | Admin |
 
+### Admin Audit Logs
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | /admin/audit-logs | Query sanitized audit records with actor, action/event, resource, time-range, and pagination filters | Admin |
+
+See the [Audit Logging OpenAPI Contract](Audit-Logging-OpenAPI-Contract) for query parameters, response schemas, and `401`/`403`/`400`/`500` behavior. The endpoint is read-only and authorization is enforced server-side.
+
 ## Request and Response Format
 
 ### Request Headers
@@ -268,4 +275,7 @@ The documentation includes:
 ## References
 - ADR-001: Backend Language
 - ADR-005: Backend Architecture
+- [Audit Logging OpenAPI Contract](Audit-Logging-OpenAPI-Contract)
+- [Audit Logging Implementation Plan](Audit-Logging-Implementation-Plan)
+- ADR-031: Audit Logging
 - OpenAPI Specification: https://spec.openapis.org/oas/v3.0.3

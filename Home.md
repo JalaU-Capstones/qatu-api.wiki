@@ -72,6 +72,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Checkout and Messaging](Architecture/Checkout-and-Messaging)
 - [OAuth Flow](Architecture/OAuth-Flow)
 - [API Design](Architecture/API-Design)
+- [Audit Logging OpenAPI Contract](Architecture/Audit-Logging-OpenAPI-Contract)
+- [Audit Logging Implementation Plan](Architecture/Audit-Logging-Implementation-Plan)
 - [Data Model](Architecture/Data-Model)
 - [Security](Architecture/Security)
 - [Testing Strategy](Architecture/Testing-Strategy)

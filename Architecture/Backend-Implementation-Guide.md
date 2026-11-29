@@ -151,6 +151,10 @@ graph TD
   - Clean up after each suite.
 - **Reference:** ADR-006, `Architecture/Testing-Strategy`.
 
+## Audit Logging Vertical Slice
+
+Implement the administrator audit query and dual-sink event path using the [Audit Logging Implementation Plan](Audit-Logging-Implementation-Plan) and [Audit Logging OpenAPI Contract](Audit-Logging-OpenAPI-Contract). Extend the existing `audit_logs` model and migration rather than creating a second table. Keep database audit writes transactional with required state changes; file-sink failures are reported operationally but must not break a committed business transaction.
+
 ## Sprint Mapping
 
 The following table maps the backend build order to the 7 sprints. Frontend work happens in parallel.
@@ -278,6 +282,8 @@ If the publish fails, log it and retry. Do not roll back the order.
 - Architecture/API-Design
 - Architecture/Security
 - Architecture/Testing-Strategy
+- Architecture/Audit-Logging-OpenAPI-Contract
+- Architecture/Audit-Logging-Implementation-Plan
 - Project/Use-Cases
 - ADR-001 to ADR-008
 - Artifacts/Design/Mockups-Guide
