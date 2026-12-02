@@ -62,6 +62,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-28: Ansible Deployment Strategy](Methodology/Spikes-and-PoC/SP-28-Ansible-Deployment-Strategy)
 - [SP-29: Time Zone Handling](Methodology/Spikes-and-PoC/SP-29-Time-Zone-Handling)
 - [SP-30: Audit Logging](Methodology/Spikes-and-PoC/SP-30-Audit-Logging)
+- [SP-31: Production Readiness Gap Analysis](Methodology/Spikes-and-PoC/SP-31-Production-Readiness-Gap-Analysis)
 
 ## Architecture
 
