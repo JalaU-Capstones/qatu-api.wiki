@@ -86,6 +86,7 @@ The following spikes are required by the project constraints:
 | [SP-29](Spikes-and-PoC/SP-29-Time-Zone-Handling) | Time Zone Handling | How should timestamps remain canonical in UTC while being presented consistently for user locales and time zones? |
 | [SP-30](Spikes-and-PoC/SP-30-Audit-Logging) | Audit Logging | How should security- and state-sensitive events be recorded safely across durable database and operational file sinks? |
 | [SP-31](Spikes-and-PoC/SP-31-Production-Readiness-Gap-Analysis) | Production Readiness Gap Analysis | Which production and dual-CI gaps must be closed before production deployment? |
+| [SP-32](Spikes-and-PoC/SP-32-Frontend-Build-Time-Configuration) | Frontend Build-Time Configuration & Security | How should environment-specific public frontend configuration be supplied at runtime for one immutable image? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.

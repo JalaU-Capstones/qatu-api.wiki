@@ -44,6 +44,8 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | [ADR-029](ADR/ADR-029-Ansible-Deployment-Strategy) | Ansible Deployment Strategy | Accepted | 2026-11-24 |
 | [ADR-030](ADR/ADR-030-Time-Zone-Handling) | Time Zone Handling | Accepted | 2026-11-29 |
 | [ADR-031](ADR/ADR-031-Audit-Logging) | Audit Logging | Accepted | 2026-11-29 |
+| [ADR-032](ADR/ADR-032-Dual-CI-Architecture) | Dual-CI Architecture | Accepted | 2026-12-02 |
+| [ADR-033](ADR/ADR-033-CD-Pipeline-And-LTS-Tagging) | CD Pipeline and LTS Tagging | Proposed | 2026-12-02 |
 
 ## ADR Template
 
