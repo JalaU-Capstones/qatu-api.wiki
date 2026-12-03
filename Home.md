@@ -64,6 +64,7 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-30: Audit Logging](Methodology/Spikes-and-PoC/SP-30-Audit-Logging)
 - [SP-31: Production Readiness Gap Analysis](Methodology/Spikes-and-PoC/SP-31-Production-Readiness-Gap-Analysis)
 - [SP-32: Frontend Build-Time Configuration & Security](Methodology/Spikes-and-PoC/SP-32-Frontend-Build-Time-Configuration)
+- [SP-33: Acceptance Testing Strategy](Methodology/Spikes-and-PoC/SP-33-Acceptance-Testing-Strategy)
 
 ## Architecture
 
@@ -119,6 +120,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-031: Audit Logging](Architecture/ADR/ADR-031-Audit-Logging)
 - [ADR-032: Dual-CI Architecture](Architecture/ADR/ADR-032-Dual-CI-Architecture) — Accepted
 - [ADR-033: CD Pipeline & LTS Tagging](Architecture/ADR/ADR-033-CD-Pipeline-And-LTS-Tagging) — Proposed
+- [ADR-034: Production Deployment & Data Provisioning](Architecture/ADR/ADR-034-Production-Deployment)
+- [ADR-035: Frontend Runtime Configuration](Architecture/ADR/ADR-035-Frontend-Runtime-Configuration)
 
 ## Sprints
 

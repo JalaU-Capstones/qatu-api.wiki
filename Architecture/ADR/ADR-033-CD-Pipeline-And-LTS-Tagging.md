@@ -25,7 +25,7 @@ GHCR is public and used for deployment. The GitLab Container Registry is private
 2. **Acceptance Testing:**
    After the development environment is updated with `DEV-X.Y.Z`, a CD job runs automatically on both CI platforms. It checks at least six API endpoints using `curl`, retries, and timeouts to allow for container startup. The endpoint list and expected status for each request must be maintained with the API contract.
 
-   Initial examples include `GET /v1/health` and `GET /v1/products` expecting HTTP 200, and an unauthenticated `POST /v1/auth/login` expecting HTTP 401. The configured checks pass only when every endpoint returns its expected status; the endpoint list must be validated against the current API routes before implementation.
+   The endpoint list, expected status codes, and retry behavior are defined in [SP-33: Acceptance Testing Strategy](../../Methodology/Spikes-and-PoC/SP-33-Acceptance-Testing-Strategy). The health endpoint is `GET /health` and returns HTTP 200; an empty login request returns HTTP 400. The checks pass only when every endpoint returns its expected status.
 
 3. **LTS Promotion:**
    Only after acceptance checks pass may the exact tested image digest be retagged from `DEV-X.Y.Z` to `LTS-X.Y.Z`. Publish that LTS tag to public GHCR and the private GitLab Container Registry, keeping their manifest digests synchronized. LTS tags represent production-ready artifacts and must not be overwritten with a different digest; the publishing job must fail if an existing LTS tag points to another digest.
