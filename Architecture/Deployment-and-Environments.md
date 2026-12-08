@@ -3,170 +3,138 @@ title: Deployment-and-Environments
 ---
 # Deployment and Environments
 
-## Overview
-The Qatu Marketplace system is deployed as a set of services: a backend API, a frontend static site, a PostgreSQL database, a RabbitMQ message broker, and Supabase Auth. This document describes the environments, deployment pipeline, and operational procedures.
+## Environment Model
 
-## Environments
+| Environment | Purpose | Public routing | Database/Auth | RabbitMQ | SonarQube |
+|---|---|---|---|---|---|
+| Local | Developer implementation | localhost ports | Supabase CLI or Dev project | Docker broker | Optional local |
+| Development | Pre-production integration | `dev.<PUBLIC_HOSTNAME>` / `devapi.<PUBLIC_HOSTNAME>` | Separate Dev Supabase project | Internal container | Enabled on host port 9000 |
+| Production | Live marketplace | `<PUBLIC_HOSTNAME>` / `api.<PUBLIC_HOSTNAME>` | Separate Prod Supabase project | Internal container | Disabled |
 
-| Environment | Purpose | URL | Database | RabbitMQ | Supabase |
-|-------------|---------|-----|----------|----------|----------|
-| Development | Local development | http://localhost:3000 (API), http://localhost:5173 (frontend) | Local PostgreSQL (Docker) | Local RabbitMQ (Docker) | Supabase project (dev) |
-| Test | Automated testing | N/A | Testcontainers (ephemeral) | Testcontainers (ephemeral) | Mocked or Supabase project (test) |
-| Staging | Pre-production verification | https://staging-api.qatu.example.com | Render PostgreSQL (staging) | Render RabbitMQ (staging) | Supabase project (staging) |
-| Production | Live system | https://api.qatu.example.com | Render PostgreSQL (production) | Render RabbitMQ (production) | Supabase project (production) |
+No live target IP or institutional hostname is stored in Wiki or source examples.
 
-## Deployment Platform
+## L4 Routing
 
-- **Backend API:** Render (Node.js web service).
-- **Frontend:** Render (static site).
-- **Database:** Render PostgreSQL (managed).
-- **Message Broker:** Render RabbitMQ (managed) or CloudAMQP.
-- **Authentication:** Supabase (managed).
-- **CI/CD:** GitLab CI/CD.
+The university gateway performs TLS and NAT forwarding:
 
-## CI/CD Pipeline
+| Environment | Service | External subdomain | VM host port | Container |
+|---|---|---|---|---|
+| Dev | Frontend | `dev.<PUBLIC_HOSTNAME>` | 80 | `qatu-client:8080` |
+| Dev | API | `devapi.<PUBLIC_HOSTNAME>` | 5000 | `qatu-api:3000` |
+| Dev | SonarQube | `sonar.<PUBLIC_HOSTNAME>` | 9000 | `qatu-sonarqube:9000` |
+| Prod | Frontend | `<PUBLIC_HOSTNAME>` | 80 | `qatu-client:8080` |
+| Prod | API | `api.<PUBLIC_HOSTNAME>` | 5000 | `qatu-api:3000` |
 
-The GitLab CI pipeline consists of the following stages:
+RabbitMQ publishes no public port. Its management UI is accessed through an SSH tunnel.
 
-1. **Lint**
-   - Run ESLint on backend and frontend.
-   - Run Prettier check.
-   - Fail if any linting or formatting errors are found.
+## CI/CD Stages
 
-2. **Test**
-   - Backend unit tests: Vitest.
-   - Frontend unit tests: Jasmine.
-   - Backend integration tests: Vitest + Supertest + Testcontainers.
-   - Publish test coverage reports.
+### Pull and merge requests
 
-3. **Build**
-   - Backend: Install production dependencies, no build step (Node.js).
-   - Frontend: Vite build, output to `dist/`.
-   - Store build artifacts.
+- lint, test, build, and Sonar checks;
+- frontend and API Docker build validation;
+- Ansible YAML and playbook syntax validation.
 
-4. **Security Scan**
-   - Run `npm audit` on backend and frontend.
-   - Fail on high-severity vulnerabilities.
+### Development publication
 
-5. **Deploy to Staging**
-   - Triggered on merge to `develop` branch.
-   - Deploy backend to Render staging.
-   - Deploy frontend to Render staging.
-   - Run database migrations.
-   - Run smoke tests.
+- release tag produces `DEV-X.Y.Z`, `vX.Y.Z`, and `latest`;
+- Ansible deploys the approved Development artifact;
+- six API acceptance checks run before LTS promotion;
+- recovery smoke tests are added for the Password Recovery live flow.
 
-6. **Deploy to Production**
-   - Triggered on merge to `main` branch.
-   - Manual approval required.
-   - Deploy backend to Render production.
-   - Deploy frontend to Render production.
-   - Run database migrations.
-   - Run smoke tests.
+### LTS promotion
 
-## Environment Variables
+Only exact-tested image digests move to `LTS-X.Y.Z`. GHCR and GitLab Container Registry copies must resolve to the same manifest digest.
 
-Environment variables are managed differently per environment:
+### Production publication
 
-- **Development:** `.env` file, not committed. `.env.example` lists required variables.
-- **CI/CD:** GitLab CI/CD protected variables. Masked in logs.
-- **Staging/Production:** Render environment variables. Secrets are encrypted at rest.
+- protected/manual approval;
+- pull exact `LTS-X.Y.Z` API and client images;
+- execute Ansible against `inventories/prod/hosts.yml`;
+- run external frontend/API smoke checks;
+- switch traffic to Green after [ADR-036](ADR/ADR-036-Lab-7-Blue-Green-Deployment) is implemented;
+- roll back to the previous LTS on failure.
 
-Required variables:
-```text
-NODE_ENV
-PORT
-DATABASE_URL
-SUPABASE_URL
-SUPABASE_ANON_KEY
-SUPABASE_SERVICE_ROLE_KEY
-RABBITMQ_URL
-JWT_SECRET
-FRONTEND_URL
-```
+## Image and Registry Contract
 
-## Database Migrations
+| Tag | Purpose |
+|---|---|
+| `vX.Y.Z` | Human-readable release |
+| `DEV-X.Y.Z` | Development-tested artifact |
+| `latest` | Development convenience only |
+| `LTS-X.Y.Z` | Immutable production-ready artifact |
 
-- Sequelize migrations are stored in `src/infrastructure/persistence/migrations`.
-- Migrations run automatically on deployment via a release command:
-  ```bash
-  npx sequelize-cli db:migrate
-  ```
-- Rollback: `npx sequelize-cli db:migrate:undo`
-- Seeders populate initial data (roles, categories, admin user) and run only in development and staging.
+Production never uses `DEV-X.Y.Z`, `latest`, or a rebuild. Tag names are not deployment proof; the manifest digest is the immutable identity.
 
-## RabbitMQ Provisioning
+## Secrets and Configuration
 
-- Development: Docker container `rabbitmq:3-management`.
-- Staging/Production: Render RabbitMQ or CloudAMQP.
-- Queues and exchanges are declared idempotently at application startup.
-- Dead-letter queues are configured for failed message processing.
+| Surface | Local | CI | Server |
+|---|---|---|---|
+| App secrets | `.env`, git-ignored | masked/protected variables | Ansible Vault |
+| Vault password | operator file | separate protected CI variable | not stored in the inventory |
+| Supabase public values | `.env.example` plus local project | environment variables | prod/dev Vault and `/config.js` |
+| Supabase service role | local secret only | protected server side | Vault only |
+| Registry writes | Docker login | least-privilege token per platform | not required for public pulls |
+| CA or gateway | university managed | no local certificate needed | host access and Vault where applicable |
 
-## Supabase Auth Provisioning
+The frontend reads `window.APP_CONFIG` first, with local `import.meta.env` fallback. Production `/config.js` is regenerated at startup and has `Cache-Control: no-store`.
 
-- One Supabase project per environment (dev, staging, production).
-- Row Level Security policies are applied via SQL migrations.
-- JWT secret is configured in the backend environment variables.
-- Social login providers are configured in the Supabase dashboard.
+## Database and Supabase
 
-## Monitoring and Logging
+- Separate Supabase projects for Dev and Production.
+- Supabase owns `auth.*` and `storage.*`.
+- Sequelize owns application tables in `public.*`.
+- API startup runs migrations.
+- Production `RUN_SEEDS=false` and a seeder allowlist prevent sample data.
+- Verified role and category seeders may be run explicitly.
+- Admin bootstrap uses `scripts/create-admin.js` once with the service-role credential.
 
-- **Backend:** Pino logs to stdout. Render captures logs and provides a dashboard. Alerts on error rate and response time.
-- **Frontend:** No server-side logging. Client-side errors can be sent to a logging service (optional).
-- **Database:** Render PostgreSQL metrics (CPU, memory, connections, slow queries).
-- **RabbitMQ:** Render RabbitMQ metrics (queue depth, message rate, consumers).
-- **Uptime:** Render health checks and external uptime monitoring (e.g., UptimeRobot).
+Password recovery callbacks use separate Supabase Redirect URL allowlists and exact environment `FRONTEND_URL` values.
 
-## Rollback Strategy
+## Rollback Runbook
 
-- **Backend:** Render supports instant rollback to a previous deploy.
-- **Frontend:** Render supports instant rollback to a previous deploy.
-- **Database:** Migrations are reversible. If a migration causes issues, run `db:migrate:undo` and redeploy the previous version.
-- **Feature flags:** Not implemented. Features are deployed behind code branches and merged when ready.
+1. Record the failed release tag and manifest digest.
+2. Confirm the previous `LTS-X.Y.Z` is health-compatible with the database.
+3. Redeploy the previous API and frontend tags through Ansible.
+4. Verify `GET /health`, frontend HTML, `/config.js`, and external API routes.
+5. Re-run database-compatible smoke checks.
+6. Restore external traffic to the prior slot when ADR-036 is active.
+7. Record the operator, timestamp, digest, and evidence.
+
+Do not automatically run migration undo. Database reversibility must be designed and tested before release. If a migration is not backward-compatible, block LTS promotion or stop deployment.
 
 ## Disaster Recovery
 
-- **Database backups:** Render PostgreSQL provides automated daily backups with 7-day retention. Point-in-time recovery is available on paid plans.
-- **RabbitMQ:** Messages are persisted. If the broker fails, it is restarted and messages are recovered.
-- **Supabase Auth:** Managed by Supabase with built-in backups and redundancy.
-- **Recovery time objective (RTO):** 1 hour.
-- **Recovery point objective (RPO):** 24 hours (daily backups).
+| Component | Backup or source | Recovery action |
+|---|---|---|
+| API/client | GHCR and GitLab Registry | Redeploy previous immutable digest |
+| PostgreSQL/Auth/Storage | Supabase backup/PITR | Restore provider resources and validate RLS |
+| RabbitMQ | Docker named volume | Restart and inspect durable queues/dead letters |
+| Secrets | Ansible Vault backup | Re-render environment files and rotate exposed credentials |
+| Runtime frontend config | inventory and Vault | Recreate `/config.js` and restart client |
+| Supabase redirect/SMTP | project configuration export | Restore exact allowlists and sender settings |
 
-## Local Development Setup
+The team must test restore procedures and document measured RTO/RPO for the live demo.
 
-1. Clone the repositories:
-   ```bash
-   git clone https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/api.git
-   git clone https://gitlab.com/jala-university1/cohort-5/ES.CSSD-245.GA.T2.26.M2/SD/group-b/grupo-2/client.git
-   ```
-2. Start PostgreSQL and RabbitMQ with Docker:
-   ```bash
-   docker-compose up -d
-   ```
-3. Install dependencies:
-   ```bash
-   cd api && npm install
-   cd ../client && npm install
-   ```
-4. Copy `.env.example` to `.env` and fill in values.
-5. Run migrations:
-   ```bash
-   cd api && npx sequelize-cli db:migrate
-   ```
-6. Start the backend:
-   ```bash
-   npm run dev
-   ```
-7. Start the frontend:
-   ```bash
-   cd ../client && npm run dev
-   ```
-8. Access the API at `http://localhost:3000` and the frontend at `http://localhost:5173`.
+## Verification Checklist
+
+- Dev and Prod inventories parse successfully.
+- Sonar is enabled in Dev and disabled in Production.
+- LTS pins resolve to images that exist and have matching registry digests.
+- API health and six acceptance endpoints pass.
+- Frontend health and runtime config pass.
+- Database migrations finish before traffic is accepted.
+- No sample seed runs in Production.
+- Recovery callback, replay, expiry, and CSRF behaviors pass.
+- Rollback to the previous LTS restores user traffic.
+- No secret, target IP, or live credential appears in logs or Wiki.
 
 ## References
-- ADR-001: Backend Language
-- ADR-002: Database
-- ADR-003: Authentication Provider
-- ADR-004: Messaging System
-- ADR-007: Frontend Build Tool
-- Render documentation: https://render.com/docs
-- GitLab CI/CD documentation: https://docs.gitlab.com/ee/ci/
+
+- [DevOps](DevOps)
+- [ADR-027: Deployment Architecture](ADR/ADR-027-Deployment-Architecture)
+- [ADR-029: Ansible Deployment Strategy](ADR/ADR-029-Ansible-Deployment-Strategy)
+- [ADR-033: CD Pipeline and LTS Tagging](ADR/ADR-033-CD-Pipeline-And-LTS-Tagging)
+- [ADR-034: Production Deployment](ADR/ADR-034-Production-Deployment)
+- [ADR-035: Frontend Runtime Configuration](ADR/ADR-035-Frontend-Runtime-Configuration)
+- [ADR-036: Blue/Green Deployment](ADR/ADR-036-Lab-7-Blue-Green-Deployment)

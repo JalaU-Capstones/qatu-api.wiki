@@ -4,7 +4,7 @@ title: ADR-034-Production-Deployment
 # ADR-034: Production Deployment, Supabase Setup, and Safe Migrations
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-02

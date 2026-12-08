@@ -65,6 +65,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [SP-31: Production Readiness Gap Analysis](Methodology/Spikes-and-PoC/SP-31-Production-Readiness-Gap-Analysis)
 - [SP-32: Frontend Build-Time Configuration & Security](Methodology/Spikes-and-PoC/SP-32-Frontend-Build-Time-Configuration)
 - [SP-33: Acceptance Testing Strategy](Methodology/Spikes-and-PoC/SP-33-Acceptance-Testing-Strategy)
+- [SP-34: Blue/Green Deployment Automation](Methodology/Spikes-and-PoC/SP-34-Blue-Green-Deployment-Automation)
+- [SP-35: Password Recovery Deployment](Methodology/Spikes-and-PoC/SP-35-Password-Recovery-Deployment)
 
 ## Architecture
 
@@ -80,8 +82,8 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [Data Model](Architecture/Data-Model)
 - [Security](Architecture/Security)
 - [Testing Strategy](Architecture/Testing-Strategy)
-- [Deployment and Environments](Architecture/Deployment-and-Environments)
-- [DevOps](Architecture/DevOps)
+- [Deployment and Environments](Architecture/Deployment-and-Environments) — Dev/Prod topology, secrets, migrations, and rollback runbooks
+- [DevOps](Architecture/DevOps) — Dual-CI, immutable LTS promotion, Ansible, quality gates, runtime config, and deployment status
 - [UI Design System](Architecture/UI-Design-System)
 
 ### Architecture Decision Records
@@ -119,9 +121,10 @@ This Wiki documents the software development lifecycle for the Qatu Marketplace 
 - [ADR-030: Time Zone Handling](Architecture/ADR/ADR-030-Time-Zone-Handling)
 - [ADR-031: Audit Logging](Architecture/ADR/ADR-031-Audit-Logging)
 - [ADR-032: Dual-CI Architecture](Architecture/ADR/ADR-032-Dual-CI-Architecture) — Accepted
-- [ADR-033: CD Pipeline & LTS Tagging](Architecture/ADR/ADR-033-CD-Pipeline-And-LTS-Tagging) — Proposed
-- [ADR-034: Production Deployment & Data Provisioning](Architecture/ADR/ADR-034-Production-Deployment)
-- [ADR-035: Frontend Runtime Configuration](Architecture/ADR/ADR-035-Frontend-Runtime-Configuration)
+- [ADR-033: CD Pipeline & LTS Tagging](Architecture/ADR/ADR-033-CD-Pipeline-And-LTS-Tagging) — Accepted
+- [ADR-034: Production Deployment & Data Provisioning](Architecture/ADR/ADR-034-Production-Deployment) — Accepted
+- [ADR-035: Frontend Runtime Configuration](Architecture/ADR/ADR-035-Frontend-Runtime-Configuration) — Accepted
+- [ADR-036: Lab 7 Blue/Green Deployment](Architecture/ADR/ADR-036-Lab-7-Blue-Green-Deployment) — Proposed
 
 ## Sprints
 

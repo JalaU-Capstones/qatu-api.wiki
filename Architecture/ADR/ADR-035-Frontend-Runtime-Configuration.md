@@ -4,7 +4,7 @@ title: ADR-035-Frontend-Runtime-Configuration
 # ADR-035: Frontend Runtime Configuration
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-02

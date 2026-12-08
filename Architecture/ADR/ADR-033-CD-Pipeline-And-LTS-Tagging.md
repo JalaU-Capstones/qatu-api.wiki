@@ -4,7 +4,7 @@ title: ADR-033-CD-Pipeline-And-LTS-Tagging
 # ADR-033: CD Pipeline & LTS Tagging
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-02

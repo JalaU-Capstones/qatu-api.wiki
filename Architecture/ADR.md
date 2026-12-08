@@ -45,9 +45,10 @@ Each ADR follows the template below. ADRs are stored as individual pages under `
 | [ADR-030](ADR/ADR-030-Time-Zone-Handling) | Time Zone Handling | Accepted | 2026-11-29 |
 | [ADR-031](ADR/ADR-031-Audit-Logging) | Audit Logging | Accepted | 2026-11-29 |
 | [ADR-032](ADR/ADR-032-Dual-CI-Architecture) | Dual-CI Architecture | Accepted | 2026-12-02 |
-| [ADR-033](ADR/ADR-033-CD-Pipeline-And-LTS-Tagging) | CD Pipeline and LTS Tagging | Proposed | 2026-12-02 |
-| [ADR-034](ADR/ADR-034-Production-Deployment) | Production Deployment & Data Provisioning | Proposed | 2026-12-02 |
-| [ADR-035](ADR/ADR-035-Frontend-Runtime-Configuration) | Frontend Runtime Configuration | Proposed | 2026-12-02 |
+| [ADR-033](ADR/ADR-033-CD-Pipeline-And-LTS-Tagging) | CD Pipeline and LTS Tagging | Accepted | 2026-12-02 |
+| [ADR-034](ADR/ADR-034-Production-Deployment) | Production Deployment & Data Provisioning | Accepted | 2026-12-02 |
+| [ADR-035](ADR/ADR-035-Frontend-Runtime-Configuration) | Frontend Runtime Configuration | Accepted | 2026-12-02 |
+| [ADR-036](ADR/ADR-036-Lab-7-Blue-Green-Deployment) | Lab 7 Blue/Green Deployment | Proposed | 2026-12-08 |
 
 ## ADR Template
 
@@ -166,3 +167,18 @@ The team preserves timestamps as UTC instants and returns ISO-8601 UTC strings w
 
 ### ADR-031: Audit Logging
 The team adopts a dual-sink audit design: transactional, append-only database records are authoritative, with sanitized structured JSON Lines mirrored to a rotated file stream. An explicit event allowlist captures security-, state-, and admin-sensitive events while excluding health checks, static assets, routine reads and polling, and high-frequency telemetry. Audit queries and exports require the server-verified `admin` role; authenticated non-admins receive `403 Forbidden`. Passwords, tokens, cookies, authorization headers, raw secrets, and raw payloads are never logged. Based on SP-30.
+
+### ADR-032: Dual-CI Architecture
+GitHub Actions and GitLab CI validate the same source SHA with equivalent lint, test, build, and quality-gate behavior. Secrets and Vault passwords are independent per provider. The mechanical DEV-to-LTS retag may use one provider only under the documented provider-outage exception.
+
+### ADR-033: CD Pipeline and LTS Tagging
+The team publishes immutable DEV, SemVer, and latest tags, deploys DEV for acceptance, and promotes only the exact accepted image digest to LTS in GHCR and the GitLab Container Registry. Production consumes only LTS tags.
+
+### ADR-034: Production Deployment
+Production uses a separate Supabase Cloud project, Ansible inventory, and Vault. API startup performs migrations, production seeders are allowlisted, sample data is prohibited, and the first Admin is created through a protected bootstrap script.
+
+### ADR-035: Frontend Runtime Configuration
+The immutable frontend reads public runtime values from `/config.js`, generated safely by the nginx entrypoint at container startup. The file is never cached and never receives privileged credentials.
+
+### ADR-036: Lab 7 Blue/Green Deployment
+Development uses Recreate. Production deployment maintains inactive and active API/client slots and switches traffic only after migration and smoke verification. This is the implementation backlog for the explicit Blue/Green requirement.

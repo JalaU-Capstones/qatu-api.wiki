@@ -88,6 +88,8 @@ The following spikes are required by the project constraints:
 | [SP-31](Spikes-and-PoC/SP-31-Production-Readiness-Gap-Analysis) | Production Readiness Gap Analysis | Which production and dual-CI gaps must be closed before production deployment? |
 | [SP-32](Spikes-and-PoC/SP-32-Frontend-Build-Time-Configuration) | Frontend Build-Time Configuration & Security | How should environment-specific public frontend configuration be supplied at runtime for one immutable image? |
 | [SP-33](Spikes-and-PoC/SP-33-Acceptance-Testing-Strategy) | Acceptance Testing Strategy | How do we automate the 6-endpoint acceptance tests in CI? |
+| [SP-34](Spikes-and-PoC/SP-34-Blue-Green-Deployment-Automation) | Blue/Green Deployment Automation | How should API and frontend slots, traffic switching, and rollback be automated? |
+| [SP-35](Spikes-and-PoC/SP-35-Password-Recovery-Deployment) | Password Recovery Deployment | How should environment-specific callbacks and Supabase/SMTP configuration be verified? |
 
 ## PoC Guidelines
 - A PoC must be minimal and focused on demonstrating feasibility.
