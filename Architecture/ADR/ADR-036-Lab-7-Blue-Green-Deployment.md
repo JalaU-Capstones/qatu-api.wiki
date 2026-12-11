@@ -4,7 +4,7 @@ title: ADR-036-Lab-7-Blue-Green-Deployment
 # ADR-036: Lab 7 Blue/Green Deployment
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-08
@@ -19,6 +19,10 @@ Lab Week 7 requires automated Development deployment with Recreate and productio
 3. **Traffic switch:** use host-port/L4 routing or a team-managed proxy switch so requests move to the validated Green slot atomically. The former active slot becomes Blue and remains stopped or idle for a bounded rollback window.
 4. **Rollback:** reroute traffic to the last known-good Green/Blue slot and restore the previous LTS tags or labels. Database rollback is not automatic; migrations must be backward-compatible or require a separately documented data rollback.
 5. **Automation:** GitLab CI is the delivery evidence for Lab 7. GitHub Actions must expose equivalent manual validation if GitLab is unavailable.
+6. **API slot names:** production containers are named `qatu-api-blue` and `qatu-api-green`.
+7. **State persistence:** `/opt/qatu/api/blue-green-state/active-slot` is authoritative for the active slot. `previous-slot`, `active-release.json`, `previous-release.json`, and `candidate-release.json` retain rollback state.
+8. **Gated traffic switch:** the candidate may not receive traffic until Docker health and in-container `/health` readiness pass. `qatu-lb` is updated only after validation.
+9. **Atomic Nginx reload:** Ansible renders the upstream configuration, runs `nginx -t`, then runs `nginx -s reload`. A failed test or reload aborts the deployment; a candidate failure never changes active state.
 
 ## Consequences
 

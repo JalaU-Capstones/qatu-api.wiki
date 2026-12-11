@@ -31,7 +31,21 @@ Use `docker compose up -d --force-recreate` with health checks.
 Use two explicit slots and a controlled traffic switch. Recreate is acceptable only in Development. Rolling or recreate-only behavior is insufficient for the production Lab 7 Blue/Green rubric.
 
 ## Decision
-Create implementation issues for slot-aware Ansible variables/templates, migration guards, acceptance/smoke checks, proxy or gateway switch automation, and prior-LTS rollback. Evidence must include logs and screenshots before, during, and after the switch.
+Use explicit Docker API slots (`qatu-api-blue` and `qatu-api-green`) behind
+`qatu-lb`. Persist the active slot and release metadata under
+`/opt/qatu/api/blue-green-state`. Deploy only to the inactive slot, wait for
+Docker health and in-container `/health`, retain the old slot/release, then
+render the LB upstream, run `nginx -t`, and execute `nginx -s reload`.
+
+GitLab CI and GitHub Actions must use the same sequence:
+compile/build/test/coverage/SonarQube -> migrate -> acceptance -> promote ->
+production Blue/Green deploy. Release and image publication remain tag-only;
+there is no manual publication trigger. The same git SHA is pushed to both
+remotes and verified before release promotion.
+
+A failed candidate leaves the prior active slot and LB unchanged. A
+rollback playbook selects `previous-slot`, restores `previous-release.json`,
+validates the prior container, and performs the same LB reload procedure.
 
 ## References
 - [ADR-033](../../Architecture/ADR/ADR-033-CD-Pipeline-And-LTS-Tagging)
